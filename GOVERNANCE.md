@@ -5,13 +5,13 @@ intentionally lightweight, but it makes ownership and escalation explicit.
 
 ## Roles
 
-| Role               | Responsibilities                                                                                   |
-| ------------------ | -------------------------------------------------------------------------------------------------- |
-| Contributor        | Opens issues and pull requests, responds to review, follows the Code of Conduct.                   |
-| Reviewer           | Reviews changes in an area of expertise; may be a contributor without merge rights.                |
-| Maintainer         | Merges pull requests, manages releases, triages security reports, administers repository settings. |
-| Release manager    | Rotates among maintainers; owns release notes, version tags, and rollback readiness.               |
-| Security responder | Rotates among maintainers; owns private vulnerability reports and incident response.               |
+| Role               | Responsibilities                                                                       |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| Contributor        | Opens issues and pull requests, responds to review, follows the Code of Conduct.       |
+| Reviewer           | Reviews changes in an area of expertise; may be a contributor without merge rights.    |
+| Maintainer         | Merges pull requests, manages releases, triages security reports, reviews deployments. |
+| Release manager    | Rotates among maintainers; owns release notes, version tags, and rollback readiness.   |
+| Security responder | Rotates among maintainers; owns private vulnerability reports and incident response.   |
 
 Current maintainers are listed in [MAINTAINERS.md](MAINTAINERS.md).
 

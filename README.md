@@ -22,7 +22,8 @@ solves operational problems with tailored technology.
 - **Everything is documented.** Architecture decisions, runbooks, and repository settings
   live next to the code.
 - **Least privilege by default.** Workflows use read-only tokens unless a job needs more.
-  Deployment secrets exist only in the protected `production` environment.
+  Deployment secrets are exposed only to trusted deployment jobs; pull request code never
+  receives them, and production still requires environment approval.
 - **No surprises.** Every gate is reproducible locally with `npm ci && npm run lint`.
 
 ## Repository layout
@@ -105,8 +106,8 @@ flowchart LR
 
 ## Deployment
 
-Production deploys to **Cloudflare Pages**. The repository expects two secrets in the
-`production` environment or at repository level:
+Production deploys to **Cloudflare Pages**. The repository expects two repository-level
+secrets so both production and preview deployments can authenticate:
 
 | Secret                  | Purpose                                                     |
 | ----------------------- | ----------------------------------------------------------- |
