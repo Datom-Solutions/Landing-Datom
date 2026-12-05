@@ -56,7 +56,7 @@ solves operational problems with tailored technology.
 
 ## Local development
 
-Requirements: Node.js 20 (see `.nvmrc`) and npm 10.
+Requirements: Node.js 24 (see `.nvmrc`) and npm 11.
 
 ```bash
 npm ci

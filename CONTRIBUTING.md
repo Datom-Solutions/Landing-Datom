@@ -14,7 +14,7 @@ npm run lint
 git switch -c feat/short-description
 ```
 
-Requirements: Git 2.30+, Node.js 20 (`.nvmrc`), npm 10.
+Requirements: Git 2.30+, Node.js 24 (`.nvmrc`), npm 11.
 
 ## Branch naming
 
