@@ -5,7 +5,7 @@
 1. Enable two-factor authentication on GitHub.
 2. Ask a maintainer for write access. Write access always works through pull requests; direct
    pushes to `main` are blocked.
-3. Install Git, Node.js 20, and npm 10.
+3. Install Git, Node.js 24, and npm 11.
 4. Optional: install the GitHub CLI (`gh`) for issues and pull requests.
 
 ## Local setup

@@ -13,8 +13,8 @@
     "url": "https://github.com/Datom-Solutions/Landing-Datom/issues"
   },
   "engines": {
-    "node": ">=20.18.0",
-    "npm": ">=10.0.0"
+    "node": ">=24.0.0",
+    "npm": ">=11.0.0"
   },
   "scripts": {
     "format": "prettier --write .",
@@ -31,12 +31,15 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "cspell": "^9.8.0",
+    "cspell": "^10.7.0",
     "husky": "^9.1.7",
-    "license-checker-rseidelsohn": "^4.4.2",
+    "license-checker-rseidelsohn": "^5.0.1",
     "lint-staged": "^17.6.3",
     "markdownlint-cli2": "^0.24.2",
     "prettier": "^3.10.2",
     "wrangler": "^4.171.0"
+  },
+  "overrides": {
+    "tar": "^8.0.2"
   }
 }
