@@ -1,12 +1,12 @@
 # Maintainers
 
-Maintainers have merge rights, release responsibilities, and administrative access to the
-repository and its deployment environments.
+Maintainers have merge rights, release responsibilities, and review access to protected
+deployment environments. Repository settings remain with the owner.
 
 | Maintainer      | GitHub                                                 | Areas                                            | Role               |
 | --------------- | ------------------------------------------------------ | ------------------------------------------------ | ------------------ |
 | Datom Solutions | [@Datom-Solutions](https://github.com/Datom-Solutions) | Repository owner, releases, security, Cloudflare | Owner / Maintainer |
-| Mahmoud         | [@CRACK-X](https://github.com/CRACK-X)                 | Engineering, CI/CD, security                     | Maintainer         |
+| Mahmoud         | [@CRACK-X](https://github.com/CRACK-X)                 | Engineering, CI/CD, security                     | Maintainer (write) |
 
 ## Responsibilities
 
