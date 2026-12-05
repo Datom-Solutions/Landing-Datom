@@ -1,0 +1,13 @@
+.git
+.ci
+.husky/_
+node_modules
+coverage
+dist
+build
+.next
+out
+.wrangler
+package-lock.json
+sbom.spdx.json
+*.sarif

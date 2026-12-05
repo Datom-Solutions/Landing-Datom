@@ -1,0 +1,28 @@
+Proprietary License
+
+Copyright (c) 2026 Datom Solutions. All rights reserved.
+
+This repository and its contents are proprietary and confidential. They are made
+available publicly for transparency, evaluation, and contribution to Datom Solutions
+projects only.
+
+No permission is granted to use, copy, modify, merge, publish, distribute, sublicense,
+sell, host, or create derivative works from any part of this repository, except:
+
+1. You may view and fork the repository through GitHub for the sole purpose of submitting
+   a contribution to Datom Solutions, subject to the contribution terms in
+   CONTRIBUTING.md.
+2. You may quote short excerpts for review, commentary, or security disclosure, with clear
+   attribution to Datom Solutions.
+3. Datom Solutions retains all rights to the repository and to any contributions, which
+   are assigned to Datom Solutions under the terms of CONTRIBUTING.md.
+
+Any other use requires prior written permission from Datom Solutions.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL DATOM SOLUTIONS BE LIABLE FOR ANY CLAIM,
+DAMAGES, OR OTHER LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR
+THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Contact: datom.solutions@gmail.com

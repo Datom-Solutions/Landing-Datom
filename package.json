@@ -1,0 +1,42 @@
+{
+  "name": "@datom-solutions/landing-datom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Datom Solutions marketing site and repository automation.",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/Datom-Solutions/Landing-Datom#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Datom-Solutions/Landing-Datom.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Datom-Solutions/Landing-Datom/issues"
+  },
+  "engines": {
+    "node": ">=20.18.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "npm run format:check && npm run lint:md && npm run lint:spell",
+    "lint:md": "markdownlint-cli2",
+    "lint:spell": "cspell --no-progress --no-summary \"**/*.{md,yml,yaml,json,jsonc,toml,sh}\"",
+    "lint:links": "lychee --config lychee.toml .",
+    "lint:licenses": "license-checker-rseidelsohn --summary --failOn \"GPL-2.0-only;GPL-2.0-or-later;GPL-3.0-only;GPL-3.0-or-later;AGPL-3.0-only;AGPL-3.0-or-later\"",
+    "audit": "bash scripts/audit.sh",
+    "prepare": "husky",
+    "verify": "npm run lint && npm run audit"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "cspell": "^9.8.0",
+    "husky": "^9.1.7",
+    "license-checker-rseidelsohn": "^4.4.2",
+    "lint-staged": "^17.6.3",
+    "markdownlint-cli2": "^0.24.2",
+    "prettier": "^3.10.2",
+    "wrangler": "^4.171.0"
+  }
+}
