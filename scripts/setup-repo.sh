@@ -100,6 +100,7 @@ gh api --method PUT "repos/${REPO}/environments/production" --input - <<EOF
 {
   "wait_timer": 0,
   "prevent_self_review": true,
+  "can_admins_bypass": false,
   "reviewers": [
     { "type": "User", "id": ${owner_id} },
     { "type": "User", "id": ${maintainer_id} }
