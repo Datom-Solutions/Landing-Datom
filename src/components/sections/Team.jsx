@@ -1,0 +1,103 @@
+import { useRef } from 'react';
+import { useGSAP } from '@gsap/react';
+import { gsap } from '../../animations/gsapConfig';
+import { useLanguage } from '../../hooks/useLanguage';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useMobileScrollReveal } from '../../hooks/useMobileScrollReveal';
+import { BlurInText } from '../ui/BlurInText';
+import { TEAM_MEMBERS } from '../../data/team';
+import './Team.css';
+
+export function Team() {
+  const { t, dir } = useLanguage();
+  const sectionRef = useRef(null);
+  const cardsRef = useRef([]);
+  const reducedMotion = useReducedMotion();
+
+  useMobileScrollReveal(sectionRef, '.team-header');
+
+  useGSAP(
+    () => {
+      if (reducedMotion) return;
+
+      const cards = cardsRef.current.filter(Boolean);
+      const media = gsap.matchMedia();
+
+      media.add('(max-width: 899px)', () => {
+        cards.forEach((card, index) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 18 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.48,
+              delay: Math.min(index * 0.04, 0.12),
+              ease: 'power3.out',
+              scrollTrigger: { trigger: card, start: 'top 88%', once: true, fastScrollEnd: true },
+            },
+          );
+        });
+      });
+
+      media.add('(min-width: 900px)', () => {
+        gsap.fromTo(
+          cards,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 75%',
+              toggleActions: 'play none none none',
+            },
+          },
+        );
+      });
+
+      return () => media.revert();
+    },
+    { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true },
+  );
+
+  return (
+    <section
+      ref={sectionRef}
+      id="team"
+      className="team-section"
+      dir={dir}
+      aria-labelledby="team-title"
+      tabIndex={-1}
+    >
+      <div className="site-wrap">
+        <div className="team-header">
+          <div className="team-header__left">
+            <h2 id="team-title" className="team-title font-display">
+              <BlurInText text={t('team_h')} duration={0.6} stagger={0.05} />
+            </h2>
+          </div>
+          <p className="team-sub font-body">{t('team_sub')}</p>
+        </div>
+
+        <div className="team-grid">
+          {TEAM_MEMBERS.map((member, idx) => (
+            <div key={member.id} ref={(el) => (cardsRef.current[idx] = el)} className="team-card">
+              <div className="team-card__avatar font-mono">
+                <span>{member.initials}</span>
+              </div>
+
+              <div className="team-card__info">
+                <h3 className="team-card__name font-display">{t(member.nameKey)}</h3>
+                <span className="team-card__role font-mono">{t(member.roleKey)}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

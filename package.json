@@ -2,6 +2,7 @@
   "name": "@datom-solutions/landing-datom",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Datom Solutions marketing site and repository automation.",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://github.com/Datom-Solutions/Landing-Datom#readme",
@@ -17,9 +18,14 @@
     "npm": ">=11.0.0"
   },
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "lint": "eslint . && npm run format:check && npm run lint:md && npm run lint:spell",
+    "lint:app": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "npm run format:check && npm run lint:md && npm run lint:spell",
     "lint:md": "markdownlint-cli2",
     "lint:spell": "cspell --no-progress --no-summary \"**/*.{md,yml,yaml,json,jsonc,toml,sh}\"",
     "lint:links": "lychee --config lychee.toml .",
@@ -28,15 +34,34 @@
     "prepare": "husky",
     "verify": "npm run lint && npm run audit"
   },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@hugeicons/core-free-icons": "^4.4.0",
+    "@hugeicons/react": "^1.1.10",
+    "gsap": "^3.15.1",
+    "ogl": "^1.0.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.70.2",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
     "cspell": "^10.7.0",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.13.0",
     "husky": "^9.1.7",
     "license-checker-rseidelsohn": "^4.4.2",
     "lint-staged": "^17.6.3",
     "markdownlint-cli2": "^0.24.2",
     "prettier": "^3.10.2",
+    "vite": "^8.3.6",
     "wrangler": "^4.171.0"
   }
 }
