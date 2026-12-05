@@ -67,10 +67,10 @@ bar when the site lands.
 
 ## Deployment environments
 
-| Environment  | Branches                    | Protection                                    |
-| ------------ | --------------------------- | --------------------------------------------- |
-| `production` | Protected branches (`main`) | Required reviewers, self-review prevented     |
-| `preview`    | Any branch                  | No reviewers; isolated Cloudflare preview URL |
+| Environment  | Branches                    | Protection                                                      |
+| ------------ | --------------------------- | --------------------------------------------------------------- |
+| `production` | Protected branches (`main`) | Required reviewers, self-review prevented, admins cannot bypass |
+| `preview`    | Any branch                  | No reviewers; isolated Cloudflare preview URL                   |
 
 Cloudflare secrets are stored at repository scope so both production and preview
 deployments can authenticate. Production still requires environment approval before the

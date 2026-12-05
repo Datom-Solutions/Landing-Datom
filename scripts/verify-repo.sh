@@ -50,6 +50,14 @@ check "default token read-only" \
 envs="$(gh api "repos/${REPO}/environments" --jq '.environments[].name' | sort | paste -sd ',' -)"
 check "deployment environments" "$envs" "preview,production"
 
+production_env="$(gh api "repos/${REPO}/environments/production")"
+check "production admin bypass" "$(jq -r '.can_admins_bypass' <<<"$production_env")" "false"
+check "production self-review prevented" \
+  "$(jq -r '[.protection_rules[]? | select(.type == "required_reviewers") | .prevent_self_review][0]' <<<"$production_env")" \
+  "true"
+reviewers="$(jq -r '[.protection_rules[]? | select(.type == "required_reviewers") | .reviewers[].reviewer.login] | sort | join(",")' <<<"$production_env")"
+check "production reviewers" "$reviewers" "CRACK-X,Datom-Solutions"
+
 rulesets="$(gh api "repos/${REPO}/rulesets" --jq '.[].name' | sort | paste -sd ',' -)"
 if grep -q "Protect release tags" <<<"$rulesets"; then
   printf 'ok   release tag ruleset\n'
