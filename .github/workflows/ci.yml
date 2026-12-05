@@ -137,7 +137,7 @@ jobs:
         uses: trufflesecurity/trufflehog@f0e85943d890fd2dd7752fa050cad4749bf4a954 # main
         with:
           path: ./
-          extra_args: --only-verified --no-update
+          extra_args: --only-verified
 
   pr-title:
     name: PR Title
