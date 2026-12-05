@@ -1,0 +1,65 @@
+/* ── AntiGravity Text Animation ── */
+
+/* Vertical drift uses em so the motion scales with the type size — subtle
+   on small text, clearly visible on the monumental footer wordmark. */
+@keyframes antiGravityLevitate {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-0.035em) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-0.075em) rotate(0.8deg);
+  }
+  75% {
+    transform: translateY(-0.04em) rotate(1.2deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.antigravity-wrap {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  overflow: visible;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.antigravity-visual {
+  display: inline-flex;
+  align-items: center;
+  white-space: pre;
+  overflow: visible;
+}
+
+.antigravity-char {
+  display: inline-block;
+  will-change: transform;
+  animation-name: antiGravityLevitate;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  transform-origin: center bottom;
+  opacity: 1;
+  transition:
+    filter 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+/* Hover effect on interactive parent link: elevates slightly higher with glowing aura */
+.footer-heroic-link:hover .antigravity-char,
+.antigravity-wrap:hover .antigravity-char {
+  animation-duration: 2.4s;
+  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .antigravity-char {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,921 @@
+/* ─────────────────────────────────────────────────────────────
+   CAPABILITIES SECTION — EventBeds-Inspired Asymmetric Bento
+   Features authentic, interactive-grade HTML/CSS mockups
+   ───────────────────────────────────────────────────────────── */
+
+.capabilities {
+  position: relative;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(59, 134, 247, 0.08), transparent 45%),
+    radial-gradient(circle at 10% 80%, rgba(168, 201, 255, 0.04), transparent 40%), var(--navy-900);
+  overflow: hidden;
+}
+
+/* ── Showcase Grid (Asymmetric Bento) ── */
+.capabilities__showcase {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 960px) {
+  .capabilities__showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cap-feature--wide {
+    grid-column: span 2;
+  }
+}
+
+/* ── Feature Card Container ── */
+.cap-feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-lg);
+  background: rgba(17, 27, 40, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.cap-feature:hover {
+  border-color: rgba(168, 201, 255, 0.35);
+  box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.45);
+  transform: translateY(-3px);
+}
+
+.cap-feature__meta {
+  padding: clamp(1.5rem, 2.8vw, 2.4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cap-feature__tag-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cap-feature__num {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--sky);
+}
+
+.cap-feature__pill {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(59, 134, 247, 0.12);
+  border: 1px solid rgba(59, 134, 247, 0.28);
+  color: var(--blue-200);
+}
+
+.cap-feature__title {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  line-height: 1.18;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+
+.cap-feature__desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--white-70);
+  max-width: 58ch;
+}
+
+/* ── Canvas Area for Mockups ── */
+.cap-feature__canvas {
+  position: relative;
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+  padding-top: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Generic Mockup Shell & Window Chrome
+   ───────────────────────────────────────────────────────────── */
+.cap-mockup {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-dark);
+  background: var(--navy-950);
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.cap-mockup__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.cap-mockup__dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cap-mockup__dots .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dot--red {
+  background: #ff5f56;
+}
+.dot--yellow {
+  background: #ffbd2e;
+}
+.dot--green {
+  background: #27c93f;
+}
+
+.cap-mockup__title-bar {
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  color: var(--white-55);
+}
+
+.cap-mockup__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: #34d399;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.pulse-dot--sky {
+  background: var(--sky);
+  box-shadow: 0 0 8px var(--sky);
+}
+
+.pulse-dot--green {
+  background: #34d399;
+  box-shadow: 0 0 6px #34d399;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Mockup 1: Enterprise ERP & CRM Dashboard
+   ───────────────────────────────────────────────────────────── */
+.cap-erp__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+@media (min-width: 600px) {
+  .cap-erp__metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.cap-erp__metric {
+  background: var(--navy-950);
+  padding: 0.85rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cap-erp__metric-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: var(--white-55);
+}
+
+.cap-erp__metric-val {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.cap-erp__metric-trend {
+  font-size: 0.65rem;
+  color: #34d399;
+}
+
+.cap-erp__metric-tag {
+  font-size: 0.62rem;
+  color: var(--sky);
+}
+
+@media (max-width: 599px) {
+  .cap-erp__metric--hide-mobile {
+    display: none;
+  }
+}
+
+.cap-erp__table-wrap {
+  padding: 0.85rem 1.15rem;
+}
+
+.cap-erp__table-header {
+  display: grid;
+  grid-template-columns: 80px 1fr 100px 75px;
+  gap: 0.75rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--white-55);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(168, 201, 255, 0.08);
+}
+
+.cap-erp__table-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.cap-erp__table-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 100px 75px;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.68rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(168, 201, 255, 0.05);
+}
+
+.cap-erp__ref {
+  color: var(--sky);
+}
+
+.cap-erp__dest {
+  color: var(--white-90);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cap-erp__status {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.cap-erp__status--success {
+  background: rgba(52, 211, 153, 0.12);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.cap-erp__status--active {
+  background: rgba(59, 134, 247, 0.12);
+  color: var(--sky);
+  border: 1px solid rgba(59, 134, 247, 0.25);
+}
+
+.cap-erp__status--queued {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white-70);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.cap-erp__time {
+  color: var(--white-55);
+  font-size: 0.62rem;
+  text-align: end;
+}
+
+@media (max-width: 600px) {
+  .cap-erp__table-header,
+  .cap-erp__table-row {
+    grid-template-columns: 65px 1fr 85px;
+  }
+  .cap-erp__time,
+  .cap-erp__table-header span:last-child {
+    display: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Mockup 2: Web & Mobile Dual Device
+   ───────────────────────────────────────────────────────────── */
+.cap-mockup--dual {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  padding-top: 1.5rem;
+}
+
+.cap-dual__desktop {
+  width: 90%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-dark);
+  background: var(--navy-950);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+.cap-dual__desktop-body {
+  padding: 1.25rem;
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cap-dual__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cap-dual__logo-mock {
+  width: 32px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--cobalt);
+}
+
+.cap-dual__nav-links {
+  display: flex;
+  gap: 8px;
+}
+
+.cap-dual__nav-links span {
+  width: 24px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.cap-dual__hero-mock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 65%;
+}
+
+.cap-dual__heading-line {
+  width: 85%;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--white), var(--sky));
+}
+
+.cap-dual__sub-line {
+  width: 60%;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.cap-dual__cta-mock {
+  align-self: flex-start;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--cobalt);
+  color: var(--white);
+  font-size: 0.65rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+/* Floating overlapping phone */
+.cap-dual__mobile {
+  position: absolute;
+  right: 0%;
+  bottom: -10px;
+  width: 140px;
+  height: 200px;
+  border-radius: 18px;
+  border: 2px solid rgba(168, 201, 255, 0.3);
+  background: #090e17;
+  box-shadow: -8px 12px 30px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+}
+
+[dir='rtl'] .cap-dual__mobile {
+  right: auto;
+  left: 0%;
+  box-shadow: 8px 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+.cap-mobile__notch {
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.cap-mobile__speaker {
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.cap-mobile__lens {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(59, 134, 247, 0.4);
+}
+
+.cap-mobile__screen {
+  padding: 0.5rem 0.6rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cap-mobile__header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.52rem;
+  color: var(--white-55);
+}
+
+.cap-mobile__card {
+  padding: 0.55rem;
+  border-radius: 8px;
+  background: rgba(59, 134, 247, 0.12);
+  border: 1px solid rgba(59, 134, 247, 0.25);
+}
+
+.cap-mobile__badge {
+  font-size: 0.46rem;
+  letter-spacing: 0.08em;
+  color: var(--sky);
+}
+
+.cap-mobile__card h5 {
+  font-size: 0.68rem;
+  color: var(--white);
+  margin-top: 0.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.cap-mobile__bar-fill {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.cap-mobile__bar-fill span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cobalt), var(--sky));
+}
+
+.cap-mobile__tabbar {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cap-mobile__tabbar span {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.cap-mobile__tabbar span.active {
+  background: var(--sky);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Mockup 3: E-Commerce Storefront
+   ───────────────────────────────────────────────────────────── */
+.cap-ecom__badge {
+  font-size: 0.62rem;
+  color: #34d399;
+  letter-spacing: 0.06em;
+}
+
+.cap-ecom__content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+@media (min-width: 500px) {
+  .cap-ecom__content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cap-ecom__product-card {
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(168, 201, 255, 0.08);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cap-ecom__product-img {
+  height: 75px;
+  background: radial-gradient(circle at center, rgba(59, 134, 247, 0.15), transparent 70%);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.cap-ecom__shoe-silhouette {
+  width: 60px;
+  height: 24px;
+  background: linear-gradient(120deg, var(--sky), var(--cobalt));
+  border-radius: 12px 2px 8px 4px;
+  opacity: 0.85;
+}
+
+.cap-ecom__tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.35rem;
+  border-radius: 3px;
+  background: var(--navy-900);
+  color: var(--sky);
+  border: 1px solid var(--line-dark);
+}
+
+[dir='rtl'] .cap-ecom__tag {
+  left: auto;
+  right: 6px;
+}
+
+.cap-ecom__cat {
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: var(--white-55);
+}
+
+.cap-ecom__product-info h5 {
+  font-size: 0.85rem;
+  color: var(--white);
+  margin-top: 0.15rem;
+  margin-bottom: 0.45rem;
+}
+
+.cap-ecom__pricing {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+}
+
+.cap-ecom__price {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.cap-ecom__stock {
+  font-size: 0.6rem;
+  color: #34d399;
+}
+
+.cap-ecom__checkout-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(168, 201, 255, 0.06);
+}
+
+.cap-ecom__summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  color: var(--white-70);
+}
+
+.cap-ecom__highlight {
+  color: var(--sky);
+}
+
+.cap-ecom__btn {
+  margin-top: 0.35rem;
+  padding: 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--cobalt);
+  color: var(--white);
+  border: none;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Mockup 4: AI & Automation Chat Stream
+   ───────────────────────────────────────────────────────────── */
+.cap-ai__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--sky);
+}
+
+.cap-ai__chat {
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cap-ai__bubble {
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.cap-ai__bubble--user {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--white-90);
+  align-self: flex-end;
+  max-width: 85%;
+}
+
+[dir='rtl'] .cap-ai__bubble--user {
+  align-self: flex-start;
+}
+
+.cap-ai__bubble-author {
+  display: block;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: var(--white-55);
+  margin-bottom: 0.25rem;
+}
+
+.cap-ai__bubble--agent {
+  background: rgba(59, 134, 247, 0.08);
+  border: 1px solid rgba(59, 134, 247, 0.22);
+  color: var(--white);
+  align-self: flex-start;
+  max-width: 90%;
+}
+
+[dir='rtl'] .cap-ai__bubble--agent {
+  align-self: flex-end;
+}
+
+.cap-ai__bubble-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.cap-ai__bubble--agent .cap-ai__bubble-author {
+  color: var(--sky);
+}
+
+.cap-ai__latency {
+  font-size: 0.55rem;
+  color: #34d399;
+}
+
+.cap-ai__event-chain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(168, 201, 255, 0.08);
+}
+
+.cap-ai__event {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.62rem;
+  color: var(--white-70);
+}
+
+.cap-ai__event-icon {
+  color: #34d399;
+  font-weight: 700;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Mockup 5: Cloud Architecture & Nodes
+   ───────────────────────────────────────────────────────────── */
+.cap-cloud__latency-pill {
+  font-size: 0.6rem;
+  color: #34d399;
+}
+
+.cap-cloud__body {
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cap-cloud__json {
+  font-size: 0.72rem;
+  line-height: 1.65;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(168, 201, 255, 0.08);
+}
+
+.cap-cloud__key {
+  color: var(--sky);
+}
+
+.cap-cloud__val {
+  color: #fde047;
+}
+
+.cap-cloud__num {
+  color: #38bdf8;
+}
+
+.cap-cloud__bool {
+  color: #4ade80;
+}
+
+.cap-cloud__nodes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.cap-cloud__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(168, 201, 255, 0.06);
+  font-size: 0.58rem;
+  color: var(--white-70);
+}
+
+.cap-cloud__ms {
+  color: #34d399;
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Mockup 6: Continuous Engineering SLA
+   ───────────────────────────────────────────────────────────── */
+.cap-sla__uptime-badge {
+  font-size: 0.62rem;
+  color: #34d399;
+}
+
+.cap-sla__body {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cap-sla__uptime-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cap-sla__uptime-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  color: var(--white-70);
+}
+
+.cap-sla__uptime-num {
+  color: #34d399;
+  letter-spacing: 0.08em;
+}
+
+.cap-sla__bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: var(--radius-xs);
+}
+
+.cap-sla__bar {
+  flex: 1;
+  height: 100%;
+  background: #34d399;
+  border-radius: 1px;
+  opacity: 0.85;
+}
+
+.cap-sla__cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 600px) {
+  .cap-sla__cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cap-sla__card {
+  padding: 0.95rem;
+  border-radius: var(--radius-sm);
+  background: rgba(59, 134, 247, 0.06);
+  border: 1px solid rgba(59, 134, 247, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cap-sla__card-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: var(--sky);
+}
+
+.cap-sla__card p {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.cap-sla__check {
+  color: #34d399;
+}
+
+.cap-sla__card-sub {
+  font-size: 0.65rem;
+  color: var(--white-55);
+}

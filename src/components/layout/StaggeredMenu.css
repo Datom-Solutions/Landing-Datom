@@ -1,0 +1,360 @@
+/* ─────────────────────────────────────────────────────────────
+   Staggered Menu — React Bits structure, Datom skin
+   ───────────────────────────────────────────────────────────── */
+
+/* ── RTL aware number column side ── */
+:root {
+  --sm-num-side: right;
+}
+[dir='rtl'] {
+  --sm-num-side: left;
+}
+
+.staggered-menu-wrapper {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .staggered-menu-wrapper {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: var(--z-menu);
+    pointer-events: none;
+    overflow: hidden;
+  }
+}
+
+.staggered-menu-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--gutter);
+  background: transparent;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.staggered-menu-header > * {
+  pointer-events: auto;
+}
+
+.sm-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--white);
+  user-select: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) ease;
+  direction: ltr;
+}
+
+.sm-logo .brand-logo {
+  border-color: var(--line-dark-strong);
+}
+
+.sm-logo-mark {
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  font-weight: var(--weight-semibold);
+}
+
+.staggered-menu-wrapper[data-open] .sm-logo {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sm-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ── Toggle button (hamburger ↔ close) ── */
+
+.sm-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--white);
+  padding: 8px;
+  line-height: 1;
+  overflow: visible;
+  border-radius: var(--radius-sm);
+}
+
+.sm-toggle:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 6px;
+  border-radius: 3px;
+}
+
+/* ── Hamburger icon — 3 bars → ×  ── */
+.sm-icon {
+  position: relative;
+  width: 22px;
+  height: 16px;
+  flex: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  will-change: transform;
+}
+
+.sm-icon-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: center;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s ease;
+  will-change: transform, opacity;
+}
+
+.sm-icon-line--mid {
+  opacity: 1;
+}
+
+/* Open state — morph to × */
+.staggered-menu-wrapper[data-open] .sm-icon-line--top {
+  transform: translateY(7.5px) rotate(-140deg);
+}
+.staggered-menu-wrapper[data-open] .sm-icon-line--mid {
+  opacity: 1;
+  transform: scaleX(0);
+}
+.staggered-menu-wrapper[data-open] .sm-icon-line--bot {
+  transform: translateY(-7px) rotate(140deg);
+}
+
+/* Legacy text-wrap slots (kept for GSAP text animation, visually hidden) */
+.sm-toggle-textWrap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.sm-toggle-textInner {
+  display: flex;
+  flex-direction: column;
+}
+.sm-toggle-line {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+.sm-panel-itemWrap {
+  position: relative;
+  overflow: hidden;
+  line-height: 1;
+  /* Full-width so the number column aligns consistently */
+  width: 100%;
+  display: flex;
+}
+
+/* ── Layered panels ── */
+
+.sm-prelayers {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 100%;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+}
+
+.staggered-menu-wrapper[data-position='left'] .sm-prelayers {
+  inset: 0 auto 0 0;
+}
+
+.sm-prelayer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+}
+
+.staggered-menu-wrapper[data-position='left'] .sm-prelayer {
+  right: auto;
+  left: 0;
+}
+
+.staggered-menu-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(6.5rem + env(safe-area-inset-top, 0px)) var(--gutter)
+    calc(2rem + env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(circle at 85% 12%, rgba(59, 134, 247, 0.18), transparent 46%), var(--navy-900);
+  border-left: 1px solid var(--line-dark);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 10;
+  pointer-events: auto;
+  opacity: 0;
+}
+
+.staggered-menu-wrapper[data-position='left'] .staggered-menu-panel {
+  right: auto;
+  left: 0;
+  border-left: 0;
+  border-right: 1px solid var(--line-dark);
+}
+
+.sm-panel-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  min-height: 100%;
+}
+
+.sm-panel-kicker {
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white-55);
+}
+
+.sm-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.35rem, 1.4vh, 0.9rem);
+  padding: 0;
+  margin: 0;
+  counter-reset: smItem;
+}
+
+.sm-panel-item {
+  position: relative;
+  /* Full-width + flex: number ::after is a flex child pinned to end */
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 11vw, 3.7rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.sm-panel-item:hover,
+.sm-panel-item:focus-visible,
+.sm-panel-item--active {
+  color: var(--sm-accent, var(--sky));
+}
+
+.sm-panel-itemLabel {
+  display: inline-block;
+  will-change: transform;
+  transform-origin: 50% 100%;
+}
+
+/* Number counter — now a flex child at the end so it always aligns */
+.sm-panel-list[data-numbering] .sm-panel-item::after {
+  counter-increment: smItem;
+  content: counter(smItem, decimal-leading-zero);
+  position: static;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 0.3em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--sm-accent, var(--sky));
+  opacity: var(--sm-num-opacity, 0);
+  pointer-events: none;
+  user-select: none;
+}
+
+.sm-contact {
+  margin-top: auto;
+  padding-top: clamp(1.5rem, 5vh, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.sm-contact-title {
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white-55);
+}
+
+.sm-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  font-size: 0.78rem;
+  color: var(--white-90);
+  transition: color var(--dur-base) ease;
+}
+
+.sm-contact-link:hover {
+  color: var(--sky);
+}
+
+.sm-contact-link--cta {
+  align-self: stretch;
+  justify-content: space-between;
+  min-height: 50px;
+  padding-inline: 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--cobalt);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: var(--weight-semibold);
+}
+
+.sm-contact-link--cta:hover {
+  background: var(--cobalt-deep);
+  color: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-toggle,
+  .sm-panel-item {
+    transition: none;
+  }
+}
