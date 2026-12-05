@@ -117,7 +117,7 @@ Tags are immutable release records.
 | Role        | Members               | Permissions                       |
 | ----------- | --------------------- | --------------------------------- |
 | Owner       | `@Datom-Solutions`    | Admin                             |
-| Maintainer  | `@CRACK-X`            | Admin                             |
+| Maintainer  | `@CRACK-X`            | Write                             |
 | Contributor | Invited collaborators | Write, through pull requests only |
 
 Access is reviewed quarterly. Maintainer responsibilities are in

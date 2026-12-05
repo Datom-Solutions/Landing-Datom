@@ -75,9 +75,9 @@ gh api --method PUT "repos/${REPO}/actions/permissions/workflow" --input - <<EOF
 }
 EOF
 
-# Maintainer collaborator.
+# Maintainer collaborator. Override MAINTAINER_PERMISSION on accounts that allow admin.
 gh api --method PUT "repos/${REPO}/collaborators/${MAINTAINER_USER}" \
-  -f permission=admin >/dev/null
+  -f permission="${MAINTAINER_PERMISSION:-push}" >/dev/null
 
 # Standard labels.
 create_label() {
@@ -128,16 +128,12 @@ gh api --method PUT "repos/${REPO}/branches/${DEFAULT_BRANCH}/protection" --inpu
     "contexts": ["CI Success", "Security Success"]
   },
   "enforce_admins": true,
+  "restrictions": null,
   "required_pull_request_reviews": {
     "required_approving_review_count": 1,
     "dismiss_stale_reviews": true,
     "require_code_owner_reviews": true,
-    "require_last_push_approval": true,
-    "bypass_pull_request_allowances": {
-      "users": [],
-      "teams": [],
-      "apps": []
-    }
+    "require_last_push_approval": true
   },
   "required_linear_history": true,
   "allow_force_pushes": false,
