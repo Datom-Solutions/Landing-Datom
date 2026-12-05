@@ -203,6 +203,6 @@ jobs:
           PREVIEW_URL: ${{ steps.deploy.outputs.url }}
           COMMIT_SHA: ${{ needs.plan.outputs.sha }}
         run: |
-          body="$(printf 'Preview deployed to %s\n\nCommit: `%s`' "$PREVIEW_URL" "$COMMIT_SHA")"
+          body="$(printf 'Preview deployed to %s\n\nCommit: %s' "$PREVIEW_URL" "\`$COMMIT_SHA\`")"
           gh pr comment "$PR_NUMBER" --body "$body" --edit-last \
             || gh pr comment "$PR_NUMBER" --body "$body"
