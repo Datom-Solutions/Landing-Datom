@@ -36,45 +36,45 @@ jobs:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.repository.default_branch }}
         run: |
           set -euo pipefail
-          
+
           # For workflow_dispatch, we need the PR number from input
           if [[ -n "${{ github.event.inputs.pr_number }}" && -z "${PR_NUMBER}" ]]; then
             PR_NUMBER="${{ github.event.inputs.pr_number }}"
           fi
-          
+
           # If no PR number (manual trigger without input), skip
           if [[ -z "${PR_NUMBER}" || "${PR_NUMBER}" == "null" ]]; then
             echo "No PR number provided, skipping duplicate check"
             echo "is_duplicate=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          
+
           # Get list of changed files in this PR
           git diff --name-only "${PR_BASE_SHA}...${PR_HEAD_SHA}" > current_files.txt
-          
+
           # Search for closed/rejected PRs with similar changes in last 30 days
           # Using GitHub API to find PRs by same author with same file patterns
           author="${{ github.event.pull_request.user.login }}"
           repo="${{ github.repository }}"
-          
+
           echo "Checking for duplicates by @${author}..."
-          
+
           # Get recent closed PRs by same author
           closed_prs=$(gh api \
             --paginate \
             -H "Accept: application/vnd.github+json" \
             "repos/${repo}/pulls?state=closed&author=${author}&per_page=20" \
             --jq '.[] | select(.merged_at == null) | "\(.number) \(.head.sha) \(.title)"')
-          
+
           if [[ -z "$closed_prs" ]]; then
             echo "No recent closed PRs by this author"
             echo "is_duplicate=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          
+
           is_duplicate=false
           duplicate_pr=""
-          
+
           while IFS= read -r line; do
             pr_num=$(echo "$line" | cut -d' ' -f1)
             pr_sha=$(echo "$line" | cut -d' ' -f2)
@@ -98,7 +98,7 @@ jobs:
               fi
             fi
           done <<< "$closed_prs"
-          
+
           echo "is_duplicate=${is_duplicate}" >> "$GITHUB_OUTPUT"
           echo "duplicate_pr=${duplicate_pr}" >> "$GITHUB_OUTPUT"
 
