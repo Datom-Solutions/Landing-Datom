@@ -79,7 +79,6 @@ jobs:
 
           while IFS= read -r line; do
             pr_num=$(echo "$line" | cut -d' ' -f1)
-            pr_sha=$(echo "$line" | cut -d' ' -f2)
 
             # Get files changed in that PR
             gh api "repos/${repo}/pulls/${pr_num}/files" \
