@@ -59,9 +59,10 @@
     "husky": "^9.1.7",
     "license-checker-rseidelsohn": "^4.4.2",
     "lint-staged": "^17.6.3",
-    "markdownlint-cli2": "^0.24.2",
+    "markdownlint-cli2": "^0.16.0",
     "prettier": "^3.10.2",
     "vite": "^8.3.6",
+    "vite-plugin-csp": "^1.1.2",
     "wrangler": "^4.171.0"
   }
 }
