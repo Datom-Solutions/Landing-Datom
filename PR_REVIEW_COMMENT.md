@@ -61,7 +61,7 @@ export default defineConfig({
 />
 ```
 
-*(Generate hashes with `openssl dgst -sha384 -binary <file> | openssl base64 -A`)*
+_(Generate hashes with `openssl dgst -sha384 -binary <file> | openssl base64 -A`)_
 
 ---
 
