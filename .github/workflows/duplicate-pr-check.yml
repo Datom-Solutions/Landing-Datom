@@ -80,16 +80,16 @@ jobs:
           while IFS= read -r line; do
             pr_num=$(echo "$line" | cut -d' ' -f1)
             pr_sha=$(echo "$line" | cut -d' ' -f2)
-            
+
             # Get files changed in that PR
             gh api "repos/${repo}/pulls/${pr_num}/files" \
               --jq '.[].filename' > "pr_${pr_num}_files.txt" 2>/dev/null || continue
-            
+
             # Compare file lists (90% similarity threshold)
             current_count=$(wc -l < current_files.txt)
             pr_count=$(wc -l < "pr_${pr_num}_files.txt")
             common_count=$(comm -12 <(sort current_files.txt) <(sort "pr_${pr_num}_files.txt") | wc -l)
-            
+
             if [[ $current_count -gt 0 && $pr_count -gt 0 ]]; then
               similarity=$(( common_count * 100 / current_count ))
               if [[ $similarity -ge 90 ]]; then
@@ -107,7 +107,9 @@ jobs:
       - name: Fail if duplicate detected
         if: steps.duplicate.outputs.is_duplicate == 'true'
         run: |
-          echo "::error::Duplicate PR detected: ${{ steps.duplicate.outputs.duplicate_pr }} has nearly identical changes."
+          msg="Duplicate PR detected: ${{ steps.duplicate.outputs.duplicate_pr }}"
+          msg="${msg} has nearly identical changes."
+          echo "::error::$msg"
           echo "Please fix on the existing branch instead of opening a new PR."
           exit 1
 
