@@ -1,12 +1,12 @@
 ## Security Review — PR #8: feat(site): add the Datom marketing site application
 
-**Overall: ✅ APPROVED — Ready to merge after P1/P2 fixes**
+### Overall: ✅ APPROVED — Ready to merge after P1/P2 fixes
 
 ---
 
 ### 🔴 P1 — Must Fix Before Launch
 
-**1. Add Content Security Policy headers**
+#### 1. Add Content Security Policy headers
 
 ```javascript
 // vite.config.js — add vite-plugin-csp
@@ -44,7 +44,7 @@ export default defineConfig({
 });
 ```
 
-**2. Add Subresource Integrity to external fonts** (`index.html`)
+#### 2. Add Subresource Integrity to external fonts (`index.html`)
 
 ```html
 <link
@@ -61,13 +61,13 @@ export default defineConfig({
 />
 ```
 
-_(Generate hashes with `openssl dgst -sha384 -binary <file> | openssl base64 -A`)_
+*(Generate hashes with `openssl dgst -sha384 -binary <file> | openssl base64 -A`)*
 
 ---
 
 ### 🟡 P2 — Fix This Sprint
 
-**3. Fix devDependency vulnerabilities**
+#### 3. Fix devDependency vulnerabilities
 
 ```bash
 npm audit fix
@@ -75,7 +75,7 @@ npm audit fix
 npm audit fix --force  # Note: downgrades markdownlint-cli2 to 0.16.0
 ```
 
-**4. Align local Node.js with CI (≥24.0.0)**
+#### 4. Align local Node.js with CI (≥24.0.0)
 
 ```bash
 nvm install 24 && nvm use 24
