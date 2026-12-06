@@ -1,0 +1,19 @@
+.dynamic-morph-divider {
+  width: 100%;
+  height: 90px;
+  position: relative;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.dynamic-morph-divider--flipped {
+  transform: scaleY(-1);
+}
+
+.morph-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

@@ -1,0 +1,154 @@
+/* ─────────────────────────────────────────────────────────────
+   DATOM DESIGN TOKENS — v2.1
+   Tonal navy/blue foundation derived from the supplied logo,
+   with a soft analogous sky range and one restrained warm signal.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Surfaces ── */
+  --navy-950: #070b12;
+  --navy-900: #0b111b;
+  --navy-850: #111b28;
+  --navy-800: #172434;
+  --navy-700: #223349;
+  --paper: #f5f8fc;
+  --paper-2: #eaf1f9;
+  --surface: #ffffff;
+
+  /* ── Ink ── */
+  --ink: #0b111b;
+  --ink-2: #35465a;
+  --ink-3: #607083;
+  --white: #ffffff;
+  --white-90: rgba(255, 255, 255, 0.9);
+  --white-70: rgba(255, 255, 255, 0.72);
+  --white-55: rgba(255, 255, 255, 0.56);
+
+  /* ── Brand: tonal blue ramp from the new logo ── */
+  --blue-50: #f3f7ff;
+  --blue-100: #e8f0ff;
+  --blue-200: #cfe1ff;
+  --blue-300: #a8c9ff;
+  --blue-400: #6ea9fb;
+  --blue-500: #3b86f7;
+  --blue-600: #2265d6;
+  --blue-700: #174ea8;
+
+  --cobalt: var(--blue-500);
+  --cobalt-deep: var(--blue-600);
+  --cobalt-soft: var(--blue-100);
+  --sky: var(--blue-300);
+  --coral: #ff9d8a;
+  --coral-soft: #fff1ee;
+
+  /* ── Harmonious gradients ── */
+  --gradient-brand: linear-gradient(120deg, var(--blue-500), var(--blue-300));
+  --gradient-accent: linear-gradient(120deg, var(--blue-500), var(--blue-300) 68%, var(--coral));
+  --gradient-dark:
+    radial-gradient(circle at 80% 0%, rgba(59, 134, 247, 0.15), transparent 44%),
+    radial-gradient(circle at 8% 90%, rgba(168, 201, 255, 0.06), transparent 40%);
+
+  /* ── Lines ── */
+  --line-dark: rgba(168, 201, 255, 0.14);
+  --line-dark-strong: rgba(168, 201, 255, 0.27);
+  --line-light: rgba(11, 17, 27, 0.11);
+  --line-light-strong: rgba(11, 17, 27, 0.2);
+
+  /* ── Semantic aliases (legacy components / shared UI) ── */
+  --bg-deep: var(--navy-900);
+  --bg-surface: var(--surface);
+  --bg-elevated: var(--paper-2);
+  --bg-card: var(--surface);
+  --bg-card-hover: var(--paper);
+  --bg-input: var(--surface);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-3);
+  --text-dim: var(--ink-3);
+  --text-inverse: var(--white);
+  --accent: var(--cobalt);
+  --accent-bright: var(--cobalt-deep);
+  --accent-dim: rgba(59, 134, 247, 0.08);
+  --accent-mid: rgba(59, 134, 247, 0.16);
+  --accent-glow: rgba(59, 134, 247, 0.22);
+  --accent-border: rgba(59, 134, 247, 0.38);
+  --border-subtle: var(--line-light);
+  --border-mid: var(--line-light-strong);
+  --border-light: var(--line-light-strong);
+  --border-strong: var(--ink);
+  --coral-soft-bg: var(--coral-soft);
+  --amber: var(--cobalt);
+  --amber-bright: var(--cobalt-deep);
+  --amber-dim: var(--accent-dim);
+  --amber-mid: var(--accent-mid);
+  --amber-border: var(--accent-border);
+  --cyan: var(--sky);
+  --cyan-dim: rgba(168, 201, 255, 0.12);
+  --cyan-border: rgba(168, 201, 255, 0.28);
+
+  /* ── Type ── */
+  --font-display: 'Expose', 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-ar: 'IBM Plex Sans Arabic', 'General Sans', sans-serif;
+  --font-body-ar: var(--font-ar);
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.65rem, 2.4vw, 2.15rem);
+  --text-3xl: clamp(2.15rem, 3.8vw, 3.25rem);
+  --text-4xl: clamp(2.85rem, 6vw, 5rem);
+  --text-mega: clamp(3.6rem, 9vw, 8.25rem);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ── Spacing / layout ── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --wrap: 1320px;
+  --container-max: var(--wrap);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --container-pad: var(--gutter);
+  --section-py: clamp(4.75rem, 8vw, 8rem);
+
+  /* ── Shape / motion ── */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-precision: var(--ease-out);
+  --ease-smooth: var(--ease-in-out);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 720ms;
+
+  --z-base: 1;
+  --z-elevated: 10;
+  --z-overlay: 40;
+  --z-header: 100;
+  --z-menu: 400;
+  --z-cursor: 999;
+}

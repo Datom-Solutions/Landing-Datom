@@ -1,0 +1,297 @@
+/* ─────────────────────────────────────────────────────────────
+   POSITIONING SECTION (WHY DATOM) — Editorial Architectural
+   ───────────────────────────────────────────────────────────── */
+
+.positioning {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.positioning__statement {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  align-items: start;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--line-light);
+  border-bottom: 1px solid var(--line-light);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.positioning__quote {
+  font-size: clamp(4rem, 8vw, 7.5rem);
+  line-height: 0.65;
+  color: var(--cobalt);
+  user-select: none;
+}
+
+.positioning__statement p {
+  font-size: clamp(1.75rem, 3.6vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  max-width: 26ch;
+}
+
+/* ── 2x2 Architectural Grid ── */
+.positioning__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 860px) {
+  .positioning__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+.positioning-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 340px;
+  padding: clamp(1.6rem, 2.8vw, 2.4rem);
+  background: var(--surface);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 20px rgba(11, 17, 27, 0.04);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.positioning-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cobalt);
+  box-shadow: 0 20px 40px rgba(59, 134, 247, 0.09);
+}
+
+.positioning-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.positioning-card__number {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--cobalt);
+  font-weight: 600;
+}
+
+.positioning-card__pill {
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--blue-100);
+  color: var(--cobalt-deep);
+  border: 1px solid var(--blue-200);
+}
+
+.positioning-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.positioning-card__body h3 {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.positioning-card__body p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+/* Pillar Micro-Visuals */
+.pos-visual {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-light);
+  background: var(--paper-2);
+  padding: 1rem 1.15rem;
+}
+
+/* Visual 1: Architecture Code Snippet */
+.pos-arch__code {
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin-bottom: 0.85rem;
+}
+
+.pos-arch__kw {
+  color: #d946ef;
+  font-weight: 600;
+}
+.pos-arch__type {
+  color: var(--cobalt);
+  font-weight: 600;
+}
+.pos-arch__prop {
+  color: var(--ink);
+}
+.pos-arch__str {
+  color: #059669;
+}
+.pos-arch__val {
+  color: #ea580c;
+  font-weight: 600;
+}
+.pos-arch__line--indent {
+  padding-left: 1.25rem;
+}
+
+[dir='rtl'] .pos-arch__line--indent {
+  padding-left: 0;
+  padding-right: 1.25rem;
+}
+
+.pos-arch__flow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.pos-arch__node {
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  border: 1px solid var(--line-light-strong);
+}
+
+.pos-arch__node--active {
+  background: var(--cobalt);
+  color: var(--white);
+  border-color: var(--cobalt-deep);
+}
+
+.pos-arch__arrow {
+  color: var(--cobalt);
+}
+
+/* Visual 3: Wireframe Canvas */
+.pos-prev__wireframe {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pos-prev__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.6rem;
+  color: var(--ink-3);
+}
+
+.pos-prev__tag {
+  color: var(--cobalt);
+  font-weight: 600;
+}
+
+.pos-prev__canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pos-prev__block--h {
+  width: 50%;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--line-light-strong);
+}
+
+.pos-prev__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.pos-prev__block--card {
+  height: 36px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px dashed var(--line-light-strong);
+}
+
+.pos-prev__block--btn {
+  width: 28%;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--cobalt);
+  opacity: 0.7;
+}
+
+/* Visual 4: Direct Access Terminal */
+.pos-acc__terminal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+}
+
+.pos-acc__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pos-acc__label {
+  color: var(--ink-3);
+  font-size: 0.64rem;
+}
+
+.pos-acc__val {
+  color: var(--cobalt-deep);
+  font-weight: 600;
+}
+
+.pos-acc__zero {
+  color: #059669;
+  font-weight: 700;
+}
+
+.pos-acc__status {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--line-light);
+  font-size: 0.64rem;
+  color: var(--ink-2);
+}
+
+.pos-acc__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #059669;
+}
+
+@media (max-width: 699px) {
+  .positioning__statement {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding-block: 2rem;
+    margin-bottom: 2rem;
+  }
+}

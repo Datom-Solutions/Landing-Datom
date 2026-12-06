@@ -54,9 +54,9 @@ if [[ -f wrangler.toml ]]; then
 fi
 
 if [[ "$has_build" == "true" ]]; then
-  for required in lint test; do
+  for required in has_lint has_test; do
     if [[ "${!required:-false}" != "true" ]]; then
-      missing_scripts="${missing_scripts}${missing_scripts:+,}${required}"
+      missing_scripts="${missing_scripts}${missing_scripts:+,}${required#has_}"
     fi
   done
   if [[ -f tsconfig.json && "$has_typecheck" != "true" ]]; then

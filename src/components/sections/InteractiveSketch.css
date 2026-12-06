@@ -1,0 +1,340 @@
+.sketch-engine {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.sketch-engine__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.25rem;
+}
+
+.sketch-engine__header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sketch-engine__live-beacon {
+  width: 7px;
+  height: 7px;
+  background-color: var(--accent);
+  border-radius: 1px;
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulseBeacon 2s infinite ease-in-out;
+}
+
+.sketch-engine__badge {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  font-weight: var(--weight-medium);
+}
+
+.sketch-engine__tag {
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+}
+
+/* ── Controls ── */
+.sketch-engine__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.sketch-engine__label {
+  font-size: var(--text-2xs);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sketch-engine__input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sketch-engine__input {
+  width: 100%;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-mid);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sketch-engine__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.sketch-engine__clear {
+  position: absolute;
+  right: 0.75rem;
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[dir='rtl'] .sketch-engine__clear {
+  right: auto;
+  left: 0.75rem;
+}
+
+.sketch-engine__clear:hover {
+  color: var(--text-primary);
+}
+
+/* ── Sectors ── */
+.sketch-engine__sectors {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .sketch-engine__sectors {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.sketch-engine__sector-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  color: var(--text-muted);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-align: center;
+}
+
+.sketch-engine__sector-btn:hover {
+  border-color: var(--border-light);
+  color: var(--text-primary);
+}
+
+.sketch-engine__sector-btn--active {
+  background-color: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.sector-btn__indicator {
+  width: 5px;
+  height: 5px;
+  background-color: currentColor;
+  border-radius: 1px;
+}
+
+/* ── Browser Mockup Window ── */
+.sketch-window {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.sketch-window__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.875rem;
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sketch-window__dots {
+  display: flex;
+  gap: 5px;
+}
+
+.browser-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.sketch-window__url {
+  font-size: var(--text-2xs);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--bg-elevated);
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+}
+
+.url-lock {
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.url-domain {
+  color: var(--text-primary);
+}
+
+.sketch-window__ping {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.625rem;
+  color: var(--accent);
+}
+
+.ping-dot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent);
+  border-radius: 1px;
+}
+
+/* ── Viewport ── */
+.sketch-window__content {
+  padding: 1.5rem;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sketch-mock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed var(--border-subtle);
+  margin-bottom: 1.25rem;
+}
+
+.mock-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  font-weight: var(--weight-bold);
+}
+
+.mock-logo__square {
+  width: 10px;
+  height: 10px;
+  background-color: var(--accent);
+  border-radius: 2px;
+}
+
+.mock-nav {
+  display: none;
+  gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .mock-nav {
+    display: flex;
+  }
+}
+
+.mock-nav-item {
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+}
+
+.sketch-mock-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mock-kicker {
+  font-size: var(--text-2xs);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.mock-headline {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.mock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.mock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.85rem;
+  font-size: var(--text-2xs);
+  border-radius: var(--radius-xl);
+  letter-spacing: 0.04em;
+}
+
+.mock-btn--primary {
+  background-color: var(--accent);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.mock-btn--secondary {
+  border: 1px solid var(--border-mid);
+  color: var(--text-secondary);
+}
+
+.mock-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.mock-chip {
+  font-size: 0.625rem;
+  padding: 0.2rem 0.5rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  color: var(--text-muted);
+}
+
+.sketch-engine__footer {
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}

@@ -1,6 +1,7 @@
 max_retries = 3
 retry_wait_time = 2
 accept = ["200", "206", "429"]
+root_dir = "public"
 exclude = [
   "mailto:",
   "https://github.com/Datom-Solutions/Landing-Datom/security/advisories/new",
