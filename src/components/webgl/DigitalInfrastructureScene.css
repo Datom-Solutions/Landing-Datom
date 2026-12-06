@@ -1,0 +1,24 @@
+/* ── WebGL Digital Infrastructure Scene ── */
+.digital-infrastructure-scene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0.75;
+  transition: opacity 0.6s ease;
+}
+
+.digital-infrastructure-scene canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .digital-infrastructure-scene {
+    opacity: 0.45;
+  }
+}

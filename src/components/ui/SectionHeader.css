@@ -1,0 +1,73 @@
+/* ── SectionHeader — Blueprint Terminal ── */
+.sh {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* The reference gives headings room to lead without technical labels. */
+.sh__kicker {
+  display: none;
+}
+
+.sh--left {
+  align-items: flex-start;
+  text-align: left;
+}
+.sh--right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+[dir='rtl'] .sh--left {
+  align-items: flex-end;
+  text-align: right;
+}
+[dir='rtl'] .sh--right {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.sh__kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sh__kicker::before {
+  content: '';
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background-color: var(--amber);
+  flex-shrink: 0;
+}
+
+[dir='rtl'] .sh__kicker::before {
+  display: none;
+}
+[dir='rtl'] .sh__kicker::after {
+  content: '';
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background-color: var(--amber);
+  flex-shrink: 0;
+}
+
+.sh__heading {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-black);
+  color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  max-width: 24ch;
+}
+
+.sh__sub {
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 58ch;
+}
