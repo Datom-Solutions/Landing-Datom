@@ -1,0 +1,118 @@
+name: Duplicate PR Detection
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'PR number to check (optional)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  duplicate-check:
+    name: Check for Duplicate PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout with full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Detect duplicate PR
+        id: duplicate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number || github.event.inputs.pr_number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.repository.default_branch }}
+          PR_INPUT_NUMBER: ${{ github.event.inputs.pr_number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          set -euo pipefail
+
+          # For workflow_dispatch, we need the PR number from input
+          if [[ -n "${PR_INPUT_NUMBER}" && -z "${PR_NUMBER}" ]]; then
+            PR_NUMBER="${PR_INPUT_NUMBER}"
+          fi
+
+          # If no PR number (manual trigger without input), skip
+          if [[ -z "${PR_NUMBER}" || "${PR_NUMBER}" == "null" ]]; then
+            echo "No PR number provided, skipping duplicate check"
+            echo "is_duplicate=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Get list of changed files in this PR
+          git diff --name-only "${PR_BASE_SHA}...${PR_HEAD_SHA}" > current_files.txt
+
+          # Search for closed/rejected PRs with similar changes in last 30 days
+          # Using GitHub API to find PRs by same author with same file patterns
+          author="${PR_AUTHOR}"
+          repo="${{ github.repository }}"
+
+          echo "Checking for duplicates by @${author}..."
+
+          # Get recent closed PRs by same author
+          closed_prs=$(gh api \
+            --paginate \
+            -H "Accept: application/vnd.github+json" \
+            "repos/${repo}/pulls?state=closed&author=${author}&per_page=20" \
+            --jq '.[] | select(.merged_at == null) | "\(.number) \(.head.sha) \(.title)"')
+
+          if [[ -z "$closed_prs" ]]; then
+            echo "No recent closed PRs by this author"
+            echo "is_duplicate=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          is_duplicate=false
+          duplicate_pr=""
+
+          while IFS= read -r line; do
+            pr_num=$(echo "$line" | cut -d' ' -f1)
+
+            # Get files changed in that PR
+            gh api "repos/${repo}/pulls/${pr_num}/files" \
+              --jq '.[].filename' > "pr_${pr_num}_files.txt" 2>/dev/null || continue
+
+            # Compare file lists (90% similarity threshold)
+            current_count=$(wc -l < current_files.txt)
+            pr_count=$(wc -l < "pr_${pr_num}_files.txt")
+            common_count=$(comm -12 <(sort current_files.txt) <(sort "pr_${pr_num}_files.txt") | wc -l)
+
+            if [[ $current_count -gt 0 && $pr_count -gt 0 ]]; then
+              similarity=$(( common_count * 100 / current_count ))
+              if [[ $similarity -ge 90 ]]; then
+                is_duplicate=true
+                duplicate_pr="#${pr_num}"
+                echo "Found duplicate: PR #${pr_num} (${similarity}% file overlap)"
+                break
+              fi
+            fi
+          done <<< "$closed_prs"
+
+          echo "is_duplicate=${is_duplicate}" >> "$GITHUB_OUTPUT"
+          echo "duplicate_pr=${duplicate_pr}" >> "$GITHUB_OUTPUT"
+
+      - name: Fail if duplicate detected
+        if: steps.duplicate.outputs.is_duplicate == 'true'
+        run: |
+          msg="Duplicate PR detected: ${{ steps.duplicate.outputs.duplicate_pr }}"
+          msg="${msg} has nearly identical changes."
+          echo "::error::$msg"
+          echo "Please fix on the existing branch instead of opening a new PR."
+          exit 1
+
+      - name: Report duplicate check passed
+        if: steps.duplicate.outputs.is_duplicate == 'false'
+        run: |
+          echo "No duplicate PR detected"
