@@ -19,11 +19,16 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Release workflow, release notes configuration, Dependabot, issue templates, and
   CODEOWNERS.
 - Architecture Decision Records and operational runbooks.
+- Shared editor settings and extension recommendations for consistent local tooling.
+- Source architecture guide and ADR 0005 defining the test strategy.
 
 ### Changed
 
 - Replaced the documentation-only pipeline with application auto-detection so build, test,
   and deploy jobs activate when a `build` script is added.
+- Reorganized tests into `tests/unit`, `tests/integration`, and `tests/e2e`; the default
+  `npm test` now runs the unit and integration suites.
+- Moved security and review reports under `docs/` and removed unused source assets.
 
 ### Security
 

@@ -8,17 +8,16 @@
 The public marketing site for **Datom Solutions**, a software engineering partner that
 solves operational problems with tailored technology.
 
-> **Repository status:** the delivery pipeline, governance, and security controls are
-> production-ready. The site application will land in a future pull request. CI and CD
-> detect the application automatically and activate the build and Cloudflare Pages
-> deployment as soon as a `build` script and a build output directory exist.
+> **Repository status:** the site application is in place and CI enforces formatting, lint,
+> tests, and build on every pull request. `main` is protected, and production deploys run
+> through a reviewer-approved environment.
 
 ## Principles
 
 - **Trunk-based development.** `main` is always releasable. Work happens in short-lived
   branches and lands through reviewed pull requests.
 - **Everything is checked.** Formatting, documentation, spelling, links, workflows,
-  secrets, vulnerabilities, licenses, and (once present) lint, types, tests, and builds.
+  secrets, vulnerabilities, licenses, lint, tests, and builds.
 - **Everything is documented.** Architecture decisions, runbooks, and repository settings
   live next to the code.
 - **Least privilege by default.** Workflows use read-only tokens unless a job needs more.
@@ -40,8 +39,24 @@ solves operational problems with tailored technology.
 ├── docs/
 │   ├── adr/                       # Architecture Decision Records
 │   ├── runbooks/                  # Deployment, rollback, Cloudflare setup
+│   ├── security/                  # Security assessments
+│   ├── reviews/                   # Pull request review artifacts
+│   ├── architecture.md            # Source layout and conventions
 │   └── repository-settings.md     # Branch protection, environments, secrets
+├── public/                        # Static files served by URL (brand, team, work)
 ├── scripts/                       # Reproducible repository automation
+├── src/
+│   ├── animations/                # GSAP configuration
+│   ├── components/                # layout, sections, ui, reactbits, webgl
+│   ├── context/                   # Theme and language providers
+│   ├── data/                      # Site content
+│   ├── hooks/                     # Reusable React hooks
+│   └── styles/                    # Global styles and design tokens
+├── tests/
+│   ├── unit/                      # Isolated unit tests
+│   ├── integration/               # Cross-module tests
+│   └── e2e/                       # Browser journeys (opt-in)
+├── .vscode/                       # Shared editor settings and extensions
 ├── .editorconfig
 ├── .gitattributes
 ├── .gitignore
@@ -52,6 +67,10 @@ solves operational problems with tailored technology.
 ├── MAINTAINERS.md
 ├── SECURITY.md
 ├── CHANGELOG.md
+├── index.html
+├── package.json
+├── vite.config.js
+├── wrangler.toml
 └── LICENSE
 ```
 
@@ -66,12 +85,12 @@ npm run lint:links    # optional network link check
 npm run format        # apply formatting
 ```
 
-Once the site application exists, the standard scripts are:
+Once dependencies are installed, the standard scripts are:
 
 ```bash
 npm run lint          # lint the app and the repository
 npm run typecheck     # TypeScript, if applicable
-npm test              # CI-safe test suite (must not watch)
+npm test              # unit + integration suite (CI-safe, no watch)
 npm run build         # production build into the configured output directory
 ```
 
