@@ -83,9 +83,8 @@ Direct pushes to `main` are blocked, including for administrators.
 
 ## Definition of done
 
-- [ ] Behavior is covered by tests (when application code exists).
-- [ ] `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` pass as
-      applicable.
+- [ ] Behavior is covered by tests.
+- [ ] `npm run lint`, `npm test`, and `npm run build` pass.
 - [ ] Documentation is updated (README, docs, ADR, or runbook).
 - [ ] No secrets, credentials, or personal data are committed.
 - [ ] Accessibility and responsive behavior were checked for UI changes.
@@ -93,14 +92,21 @@ Direct pushes to `main` are blocked, including for administrators.
 
 ## Application conventions
 
-When the site application lands, CI expects these scripts in `package.json`:
+The site application lives in `src/`. See [Architecture](docs/architecture.md) for the
+responsibility of each folder, and [tests/README.md](tests/README.md) for the test layout.
+
+CI expects these scripts in `package.json`:
 
 | Script      | Contract                                                         |
 | ----------- | ---------------------------------------------------------------- |
 | `lint`      | Non-interactive; exits non-zero on findings.                     |
 | `typecheck` | TypeScript project check, if TypeScript is used.                 |
-| `test`      | Non-interactive, CI-safe test run (no watch mode).               |
+| `test`      | Non-interactive unit + integration run (no watch mode).          |
 | `build`     | Produces the deployable site in the configured output directory. |
+
+Tests are grouped by layer in `tests/unit`, `tests/integration`, and `tests/e2e`. Add unit
+tests in the same pull request as the behavior they cover. End-to-end tests are opt-in and
+run in a dedicated job when browser tooling is added.
 
 The build output directory is read from `wrangler.toml`
 (`pages_build_output_dir`) and defaults to `dist`. Changing it requires updating that

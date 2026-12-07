@@ -50,6 +50,7 @@
     "prepended",
     "provenance",
     "rebase",
+    "reactbits",
     "reproducibility",
     "reproducible",
     "rollbacks",
@@ -86,6 +87,7 @@
     "worktree",
     "wrangler",
     "Wrangler",
+    "webgl",
     "yamllint",
     "zizmor"
   ],
