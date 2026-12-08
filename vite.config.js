@@ -34,6 +34,9 @@ export default defineConfig({
       },
     }),
   ],
+  optimizeDeps: {
+    exclude: ['three'],
+  },
   build: {
     rolldownOptions: {
       output: {
@@ -50,6 +53,10 @@ export default defineConfig({
             {
               name: 'ogl-vendor',
               test: /node_modules[\\/]ogl[\\/]/,
+            },
+            {
+              name: 'three-vendor',
+              test: /node_modules[\\/]three[\\/]/,
             },
           ],
         },

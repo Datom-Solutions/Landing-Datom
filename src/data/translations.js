@@ -424,6 +424,7 @@ export const translations = {
     en: 'Direct access to the founders and engineers building your product. No account-manager middlemen.',
     ar: 'تواصل مباشر مع المؤسسين والمهندسين اللي بيبنوا منتجك، بدون وسطاء.',
   },
+  team_lanyard_hint: { en: 'DRAG · CLICK TO FLIP', ar: 'اسحب · اضغط للقلب' },
 
   con_eyebrow: { en: '07 / START', ar: '٠٧ / ابدأ' },
   con_h2: { en: "Let's design your preview.", ar: 'خلّينا نصمّم معاينتك.' },
