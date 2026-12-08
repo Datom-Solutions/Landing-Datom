@@ -97,6 +97,12 @@
 
 /* Reflective card without external frame */
 
+.engagement__models > .engagement-card--no-frame {
+  border: none;
+  background: rgba(17, 27, 40, 0.6);
+  box-shadow: none;
+}
+
 .reflective-card.engagement-card--no-frame {
   border: none;
   background: transparent;
@@ -396,6 +402,23 @@
   z-index: 1;
   width: 100%;
   height: 100%;
+}
+
+/* Static preview shown while the three.js lanyard chunk loads (or when the
+   visitor has not scrolled this far yet). Prevents an empty hole and keeps
+   the same footprint as the interactive card. */
+.team-card__placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  opacity: 0.55;
+  filter: saturate(0.6) contrast(0.95);
+  pointer-events: none;
+  user-select: none;
 }
 
 /* ── Team HUD & Index ── */

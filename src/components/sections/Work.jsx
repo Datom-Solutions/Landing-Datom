@@ -209,14 +209,13 @@ export function Work() {
             </div>
 
             {/* Project Quick-Selector Pagination */}
-            <div className="work-showcase__nav" role="tablist" aria-label="Projects list">
+            <div className="work-showcase__nav" role="group" aria-label={t('work_projects_list')}>
               <div className="work-showcase__pills">
                 {PORTFOLIO.map((item, idx) => (
                   <button
                     key={item.id}
                     type="button"
-                    role="tab"
-                    aria-selected={activeIndex === idx}
+                    aria-pressed={activeIndex === idx}
                     className={`work-showcase__pill ${activeIndex === idx ? 'work-showcase__pill--active' : ''}`}
                     onClick={() => scrollToProject(idx)}
                   >
@@ -227,7 +226,7 @@ export function Work() {
               </div>
 
               {/* Counter HUD */}
-              <div className="work-showcase__counter font-mono">
+              <div className="work-showcase__counter font-mono" aria-live="polite">
                 <span className="work-showcase__counter-current">0{activeIndex + 1}</span>
                 <span className="work-showcase__counter-sep">/</span>
                 <span className="work-showcase__counter-total">0{PORTFOLIO.length}</span>
@@ -327,13 +326,18 @@ export function Work() {
                           </div>
                         </div>
 
-                        {/* Viewport Frame with Live Site */}
+                        {/* Viewport Frame with a locally hosted site preview */}
                         <div className="work-card__browser-viewport">
-                          <iframe
-                            src={project.url}
-                            title={t(project.altKey)}
-                            className="work-card__site-frame"
+                          <img
+                            src={project.image}
+                            alt={t(project.altKey)}
+                            className="work-card__site-frame work-card__site-shot"
+                            width="1200"
+                            height="675"
                             loading={index === 0 ? 'eager' : 'lazy'}
+                            decoding="async"
+                            fetchPriority={index === 0 ? 'high' : 'auto'}
+                            referrerPolicy="no-referrer"
                           />
                         </div>
                       </div>

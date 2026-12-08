@@ -32,7 +32,7 @@
     "lint:md": "markdownlint-cli2",
     "lint:spell": "cspell --no-progress --no-summary \"**/*.{md,yml,yaml,json,jsonc,toml,sh}\"",
     "lint:links": "lychee --config lychee.toml .",
-    "lint:licenses": "license-checker-rseidelsohn --summary --failOn \"GPL-2.0-only;GPL-2.0-or-later;GPL-3.0-only;GPL-3.0-or-later;AGPL-3.0-only;AGPL-3.0-or-later\"",
+    "lint:licenses": "node scripts/check-licenses.mjs",
     "audit": "bash scripts/audit.sh",
     "prepare": "husky",
     "verify": "npm run lint && npm run audit"
@@ -48,7 +48,6 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.70.2",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
@@ -61,12 +60,14 @@
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.13.0",
     "husky": "^9.1.7",
-    "license-checker-rseidelsohn": "^4.4.2",
-    "lint-staged": "^17.6.3",
+    "lint-staged": "^17.7.0",
     "markdownlint-cli2": "^0.24.2",
     "prettier": "^3.10.2",
-    "vite": "^8.3.6",
+    "vite": "^8.4.2",
     "vite-plugin-csp": "^1.1.2",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.171.1"
+  },
+  "overrides": {
+    "katex": "^0.19.1"
   }
 }
