@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
+
+test('public/_headers enforces a strict, same-origin content security policy', () => {
+  const headers = read('public/_headers');
+
+  // Scripts must never be inline or eval'd.
+  assert.match(headers, /script-src 'self'/, 'script-src must be self-only');
+  assert.doesNotMatch(headers, /script-src[^;]*'unsafe-inline'/i);
+  assert.doesNotMatch(headers, /script-src[^;]*'unsafe-eval'/i);
+
+  // Nothing may frame the site and the site may not frame anything.
+  assert.match(headers, /frame-ancestors 'none'/, 'clickjacking protection is required');
+  assert.match(headers, /frame-src 'none'/, 'third-party frames must stay blocked');
+  assert.match(headers, /object-src 'none'/, 'plugins must be blocked');
+
+  // Transport, sniffing and referrer hardening.
+  assert.match(headers, /Strict-Transport-Security: max-age=31536000; includeSubDomains; preload/);
+  assert.match(headers, /X-Content-Type-Options: nosniff/);
+  assert.match(headers, /X-Frame-Options: DENY/);
+  assert.match(headers, /Referrer-Policy: strict-origin-when-cross-origin/);
+  assert.match(headers, /Cross-Origin-Opener-Policy: same-origin/);
+  assert.match(headers, /Cross-Origin-Resource-Policy: same-origin/);
+  assert.match(headers, /Permissions-Policy: [^\n]*camera=\(\)/);
+  assert.match(headers, /Permissions-Policy: [^\n]*microphone=\(\)/);
+  assert.match(headers, /Permissions-Policy: [^\n]*geolocation=\(\)/);
+
+  // HTML must revalidate; hashed assets may be cached forever.
+  assert.match(
+    headers,
+    /\/\*\n\s+Cache-Control: public, max-age=0, must-revalidate/,
+    'HTML responses must not be cached',
+  );
+  assert.match(headers, /\/assets\/\*\n\s+Cache-Control: public, max-age=31536000, immutable/);
+});
+
+test('the built-in CSP meta policy never allows unsafe script execution', () => {
+  const viteConfig = read('vite.config.js');
+
+  assert.match(viteConfig, /'script-src': \["'self'"\]/);
+  assert.doesNotMatch(viteConfig, /'script-src': \[[^\]]*unsafe-inline/);
+  assert.doesNotMatch(viteConfig, /'script-src': \[[^\]]*unsafe-eval/);
+  assert.match(viteConfig, /'frame-src': \["'none'"\]/);
+  assert.match(viteConfig, /'object-src': \["'none'"\]/);
+  assert.match(viteConfig, /onDev: 'skip'/, 'the CSP plugin must not break dev HMR');
+});
+
+test('third-party frames, videos and broken font integrity are not shipped', () => {
+  const work = read('src/components/sections/Work.jsx');
+  const engagement = read('src/components/sections/Engagement.jsx');
+  const index = read('index.html');
+
+  assert.doesNotMatch(work, /<iframe\b/i, 'project previews must not embed live third-party sites');
+  assert.doesNotMatch(engagement, /\.r2\.dev/, 'remote reflection video must stay removed');
+  assert.doesNotMatch(engagement, /<video\b/i, 'unused remote video elements must not return');
+  assert.doesNotMatch(
+    index,
+    /integrity=/i,
+    'remote stylesheet SRI is fragile and must stay removed',
+  );
+});
+
+test('outbound links and user input are hardened', () => {
+  const contact = read('src/components/sections/Contact.jsx');
+  const footer = read('src/components/layout/Footer.jsx');
+
+  assert.match(contact, /window\.open\(waUrl, '_blank', 'noopener,noreferrer'\)/);
+  assert.match(contact, /maxLength=\{80\}/);
+  assert.match(contact, /maxLength=\{600\}/);
+  assert.doesNotMatch(contact, /window\.open\([^)]*\)\s*(?!.*noopener)/s);
+  assert.match(footer, /rel="noopener noreferrer"/);
+});
+
+test('emergency contact metadata is present and well-formed', () => {
+  const security = read('public/.well-known/security.txt');
+  assert.match(security, /^Contact: mailto:/m);
+  assert.match(security, /^Canonical: https:\/\//m);
+
+  const manifest = JSON.parse(read('public/site.webmanifest'));
+  assert.equal(manifest.lang, 'en');
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 2);
+});

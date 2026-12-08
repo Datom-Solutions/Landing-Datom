@@ -41,11 +41,6 @@ updates:
     commit-message:
       prefix: chore
       include: scope
-    # v5 pulls a dependency tree with more moderate advisories than v4.
-    ignore:
-      - dependency-name: license-checker-rseidelsohn
-        update-types:
-          - version-update:semver-major
     groups:
       development-dependencies:
         dependency-type: development

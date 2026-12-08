@@ -1,14 +1,19 @@
-import { useRef } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useNearViewport } from '../../hooks/useNearViewport';
 import { BlurInText } from '../ui/BlurInText';
-import Lanyard from '../ui/Lanyard';
 import datom from '../../assets/datom-logo.png';
 import { TEAM_MEMBERS } from '../../data/team';
-import ReflectiveCard from '../reactbits/ReflectiveCard';
 import './Engagement.css';
+
+// The reflective card and the hanging lanyards are the heaviest parts of the
+// page (WebGL + three.js). Load them only when the section approaches the
+// viewport instead of shipping them in the initial bundle.
+const Lanyard = lazy(() => import('../ui/Lanyard'));
+const ReflectiveCard = lazy(() => import('../reactbits/ReflectiveCard'));
 
 const MODELS = [
   {
@@ -31,12 +36,39 @@ const MODELS = [
   },
 ];
 
+function ModelBody({ model, t }) {
+  return (
+    <>
+      <div className="engagement-card__top">
+        <div className="engagement-card__tags">
+          <span className="engagement-card__badge font-mono">{t(model.badgeKey)}</span>
+          <span className="engagement-card__tag font-mono">{model.tag}</span>
+        </div>
+        <span className="engagement-card__number font-mono">{model.number}</span>
+      </div>
+      <h3 className="font-display">{t(model.titleKey)}</h3>
+      <p>{t(model.descKey)}</p>
+      <ul role="list">
+        {t(model.pointsKey).map((point) => (
+          <li key={point}>
+            <span className="engagement-card__chk font-mono" aria-hidden="true">
+              ✓
+            </span>
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 export function Engagement() {
   const { t } = useLanguage();
   const sectionRef = useRef(null);
   const modelsRef = useRef(null);
   const teamRef = useRef(null);
   const reducedMotion = useReducedMotion();
+  const heavyReady = useNearViewport(sectionRef, '900px 0px');
 
   useGSAP(
     () => {
@@ -122,71 +154,56 @@ export function Engagement() {
 
         {/* Distinctive Asymmetric Engagement Models */}
         <div ref={modelsRef} className="engagement__models">
-          {MODELS.map((model) =>
-            model.number === '02' ? (
-              <ReflectiveCard
+          {MODELS.map((model) => {
+            const isReflective = model.number === '02';
+
+            if (!isReflective) {
+              return (
+                <article
+                  key={model.number}
+                  className={`engagement-card ${model.isAccent ? 'engagement-card--accent' : ''}`}
+                >
+                  <ModelBody model={model} t={t} />
+                </article>
+              );
+            }
+
+            if (!heavyReady) {
+              return (
+                <article key={model.number} className="engagement-card engagement-card--no-frame">
+                  <ModelBody model={model} t={t} />
+                </article>
+              );
+            }
+
+            return (
+              <Suspense
                 key={model.number}
-                className="engagement-card engagement-card--no-frame"
-                videoSrc="https://pub-83e64ae1e33e48af8b975504b766711d.r2.dev/reflection.mp4"
-                webcam={false}
-                theme="dark"
-                metalness={1}
-                roughness={0.3}
-                blurStrength={6}
-                glare={1}
-                grayscale={0.7}
-                shine={1.5}
-                enableTilt={false}
-                width={950}
-                height={250}
+                fallback={
+                  <article className="engagement-card engagement-card--no-frame">
+                    <ModelBody model={model} t={t} />
+                  </article>
+                }
               >
-                <div className="engagement-card__top">
-                  <div className="engagement-card__tags">
-                    <span className="engagement-card__badge font-mono">{t(model.badgeKey)}</span>
-                    <span className="engagement-card__tag font-mono">{model.tag}</span>
-                  </div>
-                  <span className="engagement-card__number font-mono">{model.number}</span>
-                </div>
-                <h3 className="font-display">{t(model.titleKey)}</h3>
-                <p>{t(model.descKey)}</p>
-                <ul role="list">
-                  {t(model.pointsKey).map((point) => (
-                    <li key={point}>
-                      <span className="engagement-card__chk font-mono" aria-hidden="true">
-                        ✓
-                      </span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </ReflectiveCard>
-            ) : (
-              <article
-                key={model.number}
-                className={`engagement-card ${model.isAccent ? 'engagement-card--accent' : ''}`}
-              >
-                <div className="engagement-card__top">
-                  <div className="engagement-card__tags">
-                    <span className="engagement-card__badge font-mono">{t(model.badgeKey)}</span>
-                    <span className="engagement-card__tag font-mono">{model.tag}</span>
-                  </div>
-                  <span className="engagement-card__number font-mono">{model.number}</span>
-                </div>
-                <h3 className="font-display">{t(model.titleKey)}</h3>
-                <p>{t(model.descKey)}</p>
-                <ul role="list">
-                  {t(model.pointsKey).map((point) => (
-                    <li key={point}>
-                      <span className="engagement-card__chk font-mono" aria-hidden="true">
-                        ✓
-                      </span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ),
-          )}
+                <ReflectiveCard
+                  className="engagement-card engagement-card--no-frame"
+                  webcam={false}
+                  theme="dark"
+                  metalness={1}
+                  roughness={0.3}
+                  blurStrength={6}
+                  glare={1}
+                  grayscale={0.7}
+                  shine={1.5}
+                  enableTilt={false}
+                  width={950}
+                  height={250}
+                >
+                  <ModelBody model={model} t={t} />
+                </ReflectiveCard>
+              </Suspense>
+            );
+          })}
         </div>
 
         <p className="engagement__note font-mono">{t('after_note')}</p>
@@ -195,7 +212,7 @@ export function Engagement() {
         <div className="engagement__team" id="team">
           <div className="engagement__team-head">
             <div>
-              <span className="section-eyebrow font-mono">06 / LEADERSHIP & SYSTEMS</span>
+              <span className="section-eyebrow font-mono">06 / LEADERSHIP &amp; SYSTEMS</span>
               <h3 className="font-display">{t('team_h2')}</h3>
             </div>
             <p>{t('team_sub2')}</p>
@@ -208,29 +225,57 @@ export function Engagement() {
                     <span className="team-card__index font-mono">0{index + 1}</span>
                     <span className="team-card__hint font-mono">{t('team_lanyard_hint')}</span>
                   </div>
-                  <Lanyard
-                    frontImage={member.photo}
-                    backImage={datom}
-                    strapImage={datom}
-                    imageFit="cover"
-                    cardColor="#050912"
-                    orientation="portrait"
-                    finish="glossy"
-                    cornerRadius={0.38}
-                    size={0.64}
-                    anchor="center"
-                    strapLength={0.26}
-                    strapColor="#132136"
-                    strapWidth={0.62}
-                    metal="silver"
-                    gravity={1}
-                    damping={0.55}
-                    elasticity={0.45}
-                    breeze={0.4}
-                    interactive
-                    intro={!reducedMotion}
-                    className="team-card__lanyard"
-                  />
+                  {heavyReady ? (
+                    <Suspense
+                      fallback={
+                        <img
+                          className="team-card__placeholder"
+                          src={member.photo}
+                          alt=""
+                          width="270"
+                          height="338"
+                          loading="lazy"
+                          decoding="async"
+                          aria-hidden="true"
+                        />
+                      }
+                    >
+                      <Lanyard
+                        frontImage={member.photo}
+                        backImage={datom}
+                        strapImage={datom}
+                        imageFit="cover"
+                        cardColor="#050912"
+                        orientation="portrait"
+                        finish="glossy"
+                        cornerRadius={0.38}
+                        size={0.64}
+                        anchor="center"
+                        strapLength={0.26}
+                        strapColor="#132136"
+                        strapWidth={0.62}
+                        metal="silver"
+                        gravity={1}
+                        damping={0.55}
+                        elasticity={0.45}
+                        breeze={0.4}
+                        interactive
+                        intro={!reducedMotion}
+                        className="team-card__lanyard"
+                      />
+                    </Suspense>
+                  ) : (
+                    <img
+                      className="team-card__placeholder"
+                      src={member.photo}
+                      alt=""
+                      width="270"
+                      height="338"
+                      loading="lazy"
+                      decoding="async"
+                      aria-hidden="true"
+                    />
+                  )}
                 </div>
                 <div className="team-card__meta">
                   <h4>{t(member.nameKey)}</h4>

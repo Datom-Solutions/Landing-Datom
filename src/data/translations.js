@@ -181,6 +181,7 @@ export const translations = {
     ar: 'زيارة الموقع',
   },
   view_project: { en: 'VIEW PROJECT', ar: 'استعراض المشروع' },
+  work_projects_list: { en: 'Projects list', ar: 'قائمة المشاريع' },
   w1_date: { en: 'OCTOBER 2025', ar: 'أكتوبر ٢٠٢٥' },
   w2_date: { en: 'FEBRUARY 2026', ar: 'فبراير ٢٠٢٦' },
   w3_date: { en: 'DECEMBER 2025', ar: 'ديسمبر ٢٠٢٥' },

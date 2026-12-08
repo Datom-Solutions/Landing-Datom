@@ -461,6 +461,16 @@
   will-change: transform;
 }
 
+/* Locally hosted screenshots replace live third-party iframes: no external
+   requests, no frame-ancestors conflicts, and a fraction of the bytes. */
+.work-card__site-shot {
+  object-fit: cover;
+  object-position: top center;
+  background: #070b12;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 .work-card:hover .work-card__site-frame {
   transform: scale(1.03);
 }

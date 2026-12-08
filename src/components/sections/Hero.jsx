@@ -235,8 +235,10 @@ export function Hero() {
       <div className="site-wrap hero__inner">
         <div className="hero__copy">
           <h1 id="hero-title" className="hero__title font-display">
-            <span className="hero__line hero__line--first">{t('h1_a')}</span>
-            <span className="hero__line hero__line--second">
+            <span className="hero__line hero__line--first" aria-hidden="true">
+              {t('h1_a')}
+            </span>
+            <span className="hero__line hero__line--second" aria-hidden="true">
               <TextType
                 texts={
                   dir === 'rtl'
@@ -254,6 +256,11 @@ export function Hero() {
                 loop
                 cursor
               />
+            </span>
+            {/* Stable, screen-reader-friendly heading while the typewriter
+                animation cycles through its phrases. */}
+            <span className="sr-only">
+              {t('h1_a')} {t('h1_b')}
             </span>
           </h1>
 

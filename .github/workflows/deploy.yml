@@ -134,7 +134,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://landing-datom.pages.dev
+      url: https://datom.pages.dev
     steps:
       - name: Check out trusted deployment scripts
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

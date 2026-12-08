@@ -164,7 +164,9 @@ export function Contact({ contactName, onContactNameChange }) {
             <form
               onSubmit={(event) => {
                 event.preventDefault();
-                window.open(waUrl, '_blank');
+                // `noopener,noreferrer` prevents the new WhatsApp tab from
+                // accessing `window.opener` or leaking the referrer.
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
               }}
             >
               <div className="form-group">
@@ -176,6 +178,7 @@ export function Contact({ contactName, onContactNameChange }) {
                   type="text"
                   autoComplete="organization"
                   className="form-input"
+                  maxLength={80}
                   placeholder={
                     isAr ? 'مثلاً: عيادة النيل، شركة لوجستيك' : 'e.g. Nile Logistics, Apex Dental'
                   }
@@ -209,6 +212,7 @@ export function Contact({ contactName, onContactNameChange }) {
                   id={noteId}
                   className="form-textarea"
                   rows={3}
+                  maxLength={600}
                   placeholder={t('f_note_ph')}
                   value={note}
                   onChange={(event) => setNote(event.target.value)}

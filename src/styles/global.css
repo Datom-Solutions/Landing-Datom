@@ -21,7 +21,6 @@ html {
   -moz-osx-font-smoothing: grayscale;
   scroll-padding-top: 5.5rem;
   background: var(--navy-900);
-  user-select: none;
 }
 
 /* ScrollSmoother structural containers */

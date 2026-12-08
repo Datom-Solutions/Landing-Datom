@@ -14,7 +14,6 @@ Operational and architectural documentation for Landing-Datom.
 | [Rollback](runbooks/rollback.md)                                      | Revert a bad deployment or release.                                |
 | [Incident response](runbooks/incident-response.md)                    | Respond to leaked secrets or a compromised deployment.             |
 | [Onboarding](runbooks/onboarding.md)                                  | First-day setup for contributors and maintainers.                  |
-| [Penetration test](security/pentest-audit.md)                         | Security test matrix and results for the site application.         |
 | [Site application review](reviews/2026-12-site-application-review.md) | Security and quality review of the site application pull request.  |
 | [ADR 0001](adr/0001-record-architecture-decisions.md)                 | Why we record architecture decisions.                              |
 | [ADR 0002](adr/0002-trunk-based-development.md)                       | Trunk-based development and short-lived branches.                  |

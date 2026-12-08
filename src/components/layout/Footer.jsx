@@ -1,12 +1,16 @@
-import { useRef } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import AcidSquares from '../reactbits/AcidSquares';
+import { useNearViewport } from '../../hooks/useNearViewport';
 import TechText from '../reactbits/TechText_footer';
 
 import './Footer.css';
+
+// The footer shader is purely decorative; defer its WebGL bundle until the
+// footer is close to the viewport.
+const AcidSquares = lazy(() => import('../reactbits/AcidSquares'));
 
 const SOCIAL_CHANNELS = [
   { name: 'LinkedIn', href: 'https://www.linkedin.com/company/datom01' },
@@ -15,45 +19,52 @@ const SOCIAL_CHANNELS = [
 ];
 
 function FooterHorizonGrid() {
+  const containerRef = useRef(null);
+  const ready = useNearViewport(containerRef, '700px 0px');
+
   return (
-    <div className="footer-horizon" aria-hidden="true">
-      <AcidSquares
-        color="#120f17"
-        accentColor="#ffffff"
-        secondaryColor="#3b6bff"
-        tileSize={1}
-        gap={0.12}
-        roundness={0.25}
-        rotation={35}
-        waves={1}
-        pulse={1}
-        lighting="split"
-        tilt={0.7}
-        grain={0.12}
-        intro
-        mouseInteraction
-        softness={0.5}
-        bulge={0.3}
-        gloss={0.6}
-        waveScale={1}
-        speed={0.6}
-        shape="square"
-        pulseSpeed={0.45}
-        pulseSpacing={1}
-        pulseWidth={1}
-        pulseOrigin="center"
-        brightness={1}
-        zoom={1}
-        depth={10}
-        fade={0}
-        opacity={1}
-        hoverEffect="press"
-        mouseStrength={1}
-        mouseRadius={0.35}
-        pulseOnClick
-        detail="medium"
-        lightMode={false}
-      />
+    <div ref={containerRef} className="footer-horizon" aria-hidden="true">
+      {ready ? (
+        <Suspense fallback={null}>
+          <AcidSquares
+            color="#120f17"
+            accentColor="#ffffff"
+            secondaryColor="#3b6bff"
+            tileSize={1}
+            gap={0.12}
+            roundness={0.25}
+            rotation={35}
+            waves={1}
+            pulse={1}
+            lighting="split"
+            tilt={0.7}
+            grain={0.12}
+            intro
+            mouseInteraction
+            softness={0.5}
+            bulge={0.3}
+            gloss={0.6}
+            waveScale={1}
+            speed={0.6}
+            shape="square"
+            pulseSpeed={0.45}
+            pulseSpacing={1}
+            pulseWidth={1}
+            pulseOrigin="center"
+            brightness={1}
+            zoom={1}
+            depth={10}
+            fade={0}
+            opacity={1}
+            hoverEffect="press"
+            mouseStrength={1}
+            mouseRadius={0.35}
+            pulseOnClick
+            detail="medium"
+            lightMode={false}
+          />
+        </Suspense>
+      ) : null}
     </div>
   );
 }
