@@ -4,6 +4,8 @@ import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { BlurInText } from '../ui/BlurInText';
+import Lanyard from '../ui/Lanyard';
+import datom from '../../assets/datom-logo.png';
 import { TEAM_MEMBERS } from '../../data/team';
 import ReflectiveCard from '../reactbits/ReflectiveCard';
 import './Engagement.css';
@@ -201,19 +203,34 @@ export function Engagement() {
           <div ref={teamRef} className="engagement__team-grid">
             {TEAM_MEMBERS.map((member, index) => (
               <article key={member.id} className="team-card">
-                <div className="team-card__photo">
-                  <img
-                    src={member.photo}
-                    alt=""
-                    width="900"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
+                <div className="team-card__stage">
+                  <div className="team-card__hud" aria-hidden="true">
+                    <span className="team-card__index font-mono">0{index + 1}</span>
+                    <span className="team-card__hint font-mono">{t('team_lanyard_hint')}</span>
+                  </div>
+                  <Lanyard
+                    frontImage={member.photo}
+                    backImage={datom}
+                    strapImage={datom}
+                    imageFit="cover"
+                    cardColor="#050912"
+                    orientation="portrait"
+                    finish="glossy"
+                    cornerRadius={0.38}
+                    size={0.64}
+                    anchor="center"
+                    strapLength={0.26}
+                    strapColor="#132136"
+                    strapWidth={0.62}
+                    metal="silver"
+                    gravity={1}
+                    damping={0.55}
+                    elasticity={0.45}
+                    breeze={0.4}
+                    interactive
+                    intro={!reducedMotion}
+                    className="team-card__lanyard"
                   />
-                  <span className="team-card__photo-scrim" aria-hidden="true" />
-                  <span className="team-card__index font-mono" aria-hidden="true">
-                    0{index + 1}
-                  </span>
                 </div>
                 <div className="team-card__meta">
                   <h4>{t(member.nameKey)}</h4>

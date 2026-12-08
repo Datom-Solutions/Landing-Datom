@@ -5,6 +5,9 @@ Operational and architectural documentation for Landing-Datom.
 | Document                                                              | Purpose                                                            |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | [Architecture](architecture.md)                                       | Source layout, conventions, and build/delivery model.              |
+| [Design system](design/design-system.md)                              | Brand, visual language, components, motion, and accessibility.     |
+| [Implementation prompt](design/implementation-prompt.md)              | Brief used to redesign the site against the design system.         |
+| [Design QA](reviews/2026-12-design-qa.md)                             | Design review and reference-alignment notes.                       |
 | [Repository settings](repository-settings.md)                         | Branch protection, environments, required checks, secrets, access. |
 | [Cloudflare setup](runbooks/cloudflare-setup.md)                      | Create the Pages project and least-privilege API token.            |
 | [Deployment](runbooks/deployment.md)                                  | How CI/CD builds and deploys, and how to verify a release.         |

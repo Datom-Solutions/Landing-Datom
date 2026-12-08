@@ -296,7 +296,7 @@
 
 .engagement__team-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 1px;
 
   background: var(--line-dark);
@@ -306,7 +306,13 @@
   overflow: hidden;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 560px) {
+  .engagement__team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
   .engagement__team-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -356,61 +362,65 @@
   transform: scaleX(1);
 }
 
-/* ── Team Photos ── */
+/* ── Team Lanyard Stage ── */
 
-.team-card__photo {
+.team-card__stage {
   position: relative;
 
-  aspect-ratio: 1 / 1;
+  width: 100%;
+  height: 360px;
   overflow: hidden;
 
-  background: var(--navy-850);
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(59, 134, 247, 0.14) 0%,
+    rgba(11, 17, 27, 0.25) 58%,
+    transparent 100%
+  );
 }
 
-.team-card__photo img {
+@media (min-width: 560px) {
+  .team-card__stage {
+    height: 380px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-card__stage {
+    height: clamp(360px, 30vw, 420px);
+  }
+}
+
+.team-card__lanyard {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
-
-  display: block;
-  object-fit: cover;
-  object-position: center 24%;
-
-  filter: saturate(0.88) contrast(1.03);
-  transform: scale(1.01);
-
-  transition:
-    transform 700ms var(--ease-out),
-    filter 700ms var(--ease-out);
 }
 
-.team-card:hover .team-card__photo img {
-  transform: scale(1.07);
-  filter: saturate(1) contrast(1.01);
-}
+/* ── Team HUD & Index ── */
 
-.team-card__photo-scrim {
+.team-card__hud {
   position: absolute;
-  inset: 0;
+  top: 0.9rem;
+  inset-inline: 0.9rem;
+  z-index: 2;
 
-  background: linear-gradient(180deg, transparent 48%, rgba(8, 13, 20, 0.6) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 
   pointer-events: none;
 }
 
-/* ── Team Index ── */
-
 .team-card__index {
-  position: absolute;
-
-  top: 1rem;
-  inset-inline-start: 1rem;
-
-  padding: 0.3rem 0.55rem;
+  padding: 0.28rem 0.55rem;
 
   border: 1px solid var(--line-dark-strong);
   border-radius: var(--radius-pill);
 
-  background: rgba(8, 13, 20, 0.6);
+  background: rgba(8, 13, 20, 0.65);
 
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -420,11 +430,28 @@
   color: var(--sky);
 }
 
+.team-card__hint {
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white-55);
+  opacity: 0.55;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+.team-card:hover .team-card__hint {
+  opacity: 0.95;
+  color: var(--sky);
+}
+
 /* ── Team Metadata ── */
 
 .team-card__meta {
   margin-top: auto;
-  padding: clamp(1.1rem, 2vw, 1.5rem);
+  padding: clamp(1rem, 1.8vw, 1.35rem);
+  border-top: 1px solid var(--line-dark);
 }
 
 .team-card h4 {

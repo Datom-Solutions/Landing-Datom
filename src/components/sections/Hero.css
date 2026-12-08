@@ -1134,6 +1134,13 @@
     gap: 0.35rem;
   }
 
+  /* Grid items stretch to their column, so stretch the glow surface too.
+     Otherwise its gradient ring spans the column while the black button
+     stays at its intrinsic text width. */
+  .hero .hero__actions .hero__cta-inner {
+    width: 100%;
+  }
+
   .preview-shell__body {
     grid-template-columns: 36px minmax(0, 1fr);
   }

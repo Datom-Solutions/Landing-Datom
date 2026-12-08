@@ -5,7 +5,8 @@ import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useMobileScrollReveal } from '../../hooks/useMobileScrollReveal';
 import { BlurInText } from '../ui/BlurInText';
-import { TEAM_MEMBERS } from '../../data/team';
+import Lanyard from '../ui/Lanyard';
+import { TEAM_MEMBERS, LANYARD_STRAP_IMAGE, getTeamBadgeBack } from '../../data/team';
 import './Team.css';
 
 export function Team() {
@@ -84,17 +85,46 @@ export function Team() {
         </div>
 
         <div className="team-grid">
-          {TEAM_MEMBERS.map((member, idx) => (
-            <div key={member.id} ref={(el) => (cardsRef.current[idx] = el)} className="team-card">
-              <div className="team-card__avatar font-mono">
-                <span>{member.initials}</span>
+          {TEAM_MEMBERS.map((member, index) => (
+            <article
+              key={member.id}
+              ref={(el) => {
+                cardsRef.current[index] = el;
+              }}
+              className="team-card"
+            >
+              <div className="team-card__lanyard-wrap">
+                <span className="team-card__id font-mono" aria-hidden="true">
+                  0{index + 1}
+                </span>
+                <Lanyard
+                  frontImage={member.photo}
+                  backImage={getTeamBadgeBack(index)}
+                  imageFit="contain"
+                  cardColor="#050912"
+                  orientation="portrait"
+                  finish="glossy"
+                  cornerRadius={0.38}
+                  size={0.64}
+                  anchor="center"
+                  strapLength={0.26}
+                  strapImage={LANYARD_STRAP_IMAGE}
+                  strapColor="#132136"
+                  strapWidth={0.62}
+                  metal="silver"
+                  gravity={1}
+                  damping={0.55}
+                  elasticity={0.45}
+                  breeze={0.4}
+                  interactive
+                  intro={!reducedMotion}
+                />
               </div>
-
               <div className="team-card__info">
                 <h3 className="team-card__name font-display">{t(member.nameKey)}</h3>
-                <span className="team-card__role font-mono">{t(member.roleKey)}</span>
+                <p className="team-card__role font-mono">{t(member.roleKey)}</p>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

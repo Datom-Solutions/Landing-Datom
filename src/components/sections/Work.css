@@ -159,7 +159,7 @@
    The Editorial Project Card (With Site Image & Parent Object)
    - Clean light surface with NO white border
    - Left side: Category badge + Date + Editorial Title + Desc + CTA
-   - Right side: Browser window mockup (parent object) with site image
+   - Right side: Browser window mockup (parent object) with live site
    - Button: Perfectly proportioned squircle from Datom blue palette
    ───────────────────────────────────────────────────────────── */
 
@@ -441,7 +441,7 @@
   flex-shrink: 0;
 }
 
-/* Browser Viewport Frame & Site Image */
+/* Browser Viewport Frame & Live Site */
 .work-card__browser-viewport {
   position: relative;
   flex: 1;
@@ -452,17 +452,16 @@
   display: flex;
 }
 
-.work-card__site-img {
+.work-card__site-frame {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  border: 0;
   display: block;
   transition: transform 0.45s var(--ease-out);
   will-change: transform;
 }
 
-.work-card:hover .work-card__site-img {
+.work-card:hover .work-card__site-frame {
   transform: scale(1.03);
 }
 

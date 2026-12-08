@@ -299,7 +299,7 @@ export function Work() {
                       </div>
                     </div>
 
-                    {/* Right Column: The Parent Object (Browser Mockup Frame) with Site Image */}
+                    {/* Right Column: The Parent Object (Browser Mockup Frame) with Live Site */}
                     <div className="work-card__preview">
                       <div className="work-card__browser">
                         {/* Browser Chrome Header */}
@@ -327,16 +327,13 @@ export function Work() {
                           </div>
                         </div>
 
-                        {/* Viewport Frame with Site Image */}
+                        {/* Viewport Frame with Live Site */}
                         <div className="work-card__browser-viewport">
-                          <img
-                            src={project.image}
-                            alt={t(project.altKey)}
-                            className="work-card__site-img"
-                            width="1200"
-                            height="675"
+                          <iframe
+                            src={project.url}
+                            title={t(project.altKey)}
+                            className="work-card__site-frame"
                             loading={index === 0 ? 'eager' : 'lazy'}
-                            decoding="async"
                           />
                         </div>
                       </div>
