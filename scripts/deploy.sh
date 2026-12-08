@@ -9,7 +9,16 @@ BUILD_DIR="${BUILD_DIR:-dist}"
 PROJECT="${PROJECT#./}"
 BUILD_DIR="${BUILD_DIR#./}"
 
-: "${CLOUDFLARE_API_TOKEN:?CLOUDFLARE_API_TOKEN is required}"
+# Support both API Token (CLOUDFLARE_API_TOKEN) and Global API Key (CLOUDFLARE_API_KEY + CLOUDFLARE_EMAIL)
+if [[ -n "${CLOUDFLARE_API_TOKEN:-}" ]]; then
+  auth=(-H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}")
+elif [[ -n "${CLOUDFLARE_API_KEY:-}" && -n "${CLOUDFLARE_EMAIL:-}" ]]; then
+  auth=(-H "X-Auth-Email: ${CLOUDFLARE_EMAIL}" -H "X-Auth-Key: ${CLOUDFLARE_API_KEY}")
+else
+  echo "::error::Either CLOUDFLARE_API_TOKEN or both CLOUDFLARE_API_KEY and CLOUDFLARE_EMAIL are required"
+  exit 1
+fi
+
 : "${CLOUDFLARE_ACCOUNT_ID:?CLOUDFLARE_ACCOUNT_ID is required}"
 
 if [[ ! -d "$BUILD_DIR" ]]; then
@@ -18,7 +27,6 @@ if [[ ! -d "$BUILD_DIR" ]]; then
 fi
 
 api="https://api.cloudflare.com/client/v4"
-auth=(-H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}")
 
 projects="$(curl -fsS "${auth[@]}" \
   "${api}/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects")"
