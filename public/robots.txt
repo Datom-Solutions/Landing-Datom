@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://datom.pages.dev/sitemap.xml
+Sitemap: https://datom-solutions.pages.dev/sitemap.xml
