@@ -1,0 +1,31 @@
+name: CodeQL configuration for Landing-Datom
+
+queries:
+  - uses: security-extended
+  - uses: security-and-quality
+
+paths:
+  - src
+  - app
+  - pages
+  - lib
+  - components
+  - functions
+  - workers
+  - api
+  - hooks
+  - services
+  - utils
+  - scripts
+
+paths-ignore:
+  - node_modules
+  - dist
+  - build
+  - out
+  - coverage
+  - .github
+  - '**/*.test.*'
+  - '**/*.spec.*'
+  - '**/*.config.*'
+  - '**/*.d.ts'

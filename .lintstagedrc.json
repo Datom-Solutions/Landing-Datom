@@ -1,0 +1,6 @@
+{
+  "*.md": ["markdownlint-cli2 --fix", "prettier --write"],
+  "*.{json,jsonc,yml,yaml}": ["prettier --write"],
+  "*.{js,jsx,ts,tsx,mjs,cjs}": ["prettier --write"],
+  "*.{sh,bash}": ["bash -n"]
+}

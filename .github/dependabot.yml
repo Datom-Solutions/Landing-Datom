@@ -1,0 +1,57 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: main
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: UTC
+    open-pull-requests-limit: 10
+    reviewers:
+      - Datom-Solutions
+      - CRACK-X
+    labels:
+      - dependencies
+      - area/ci
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+
+  - package-ecosystem: npm
+    directory: /
+    target-branch: main
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: UTC
+    open-pull-requests-limit: 10
+    versioning-strategy: increase
+    reviewers:
+      - Datom-Solutions
+      - CRACK-X
+    labels:
+      - dependencies
+    commit-message:
+      prefix: chore
+      include: scope
+    # v5 pulls a dependency tree with more moderate advisories than v4.
+    ignore:
+      - dependency-name: license-checker-rseidelsohn
+        update-types:
+          - version-update:semver-major
+    groups:
+      development-dependencies:
+        dependency-type: development
+        patterns:
+          - '*'
+      production-dependencies:
+        dependency-type: production
+        patterns:
+          - '*'

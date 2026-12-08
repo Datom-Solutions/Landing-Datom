@@ -1,0 +1,18 @@
+max_retries = 3
+retry_wait_time = 2
+accept = ["200", "206", "429"]
+root_dir = "public"
+exclude = [
+  "mailto:",
+  "https://github.com/Datom-Solutions/Landing-Datom/security/advisories/new",
+  "https://www.contributor-covenant.org/version/2/1/code_of_conduct.html",
+  "https://github.com/mozilla/inclusion",
+]
+exclude_path = [
+  "node_modules",
+  ".git",
+  "coverage",
+  "dist",
+  "build",
+  ".wrangler",
+]

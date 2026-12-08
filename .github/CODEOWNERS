@@ -1,0 +1,14 @@
+# Code owners are automatically requested for review on every pull request.
+# Owners must have write access. Default owners apply to all files.
+* @Datom-Solutions @CRACK-X
+
+# Automation and delivery changes need maintainer review.
+/.github/ @Datom-Solutions @CRACK-X
+/.github/workflows/ @Datom-Solutions @CRACK-X
+/scripts/ @Datom-Solutions @CRACK-X
+
+# Policy, legal, and operational documents.
+/LICENSE @Datom-Solutions
+/SECURITY.md @Datom-Solutions
+/GOVERNANCE.md @Datom-Solutions
+/docs/ @Datom-Solutions

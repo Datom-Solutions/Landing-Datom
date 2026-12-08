@@ -1,0 +1,284 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  FORCE_COLOR: '1'
+  NPM_CONFIG_FUND: 'false'
+
+jobs:
+  detect:
+    name: Detect Application
+    runs-on: ubuntu-latest
+    outputs:
+      has_app: ${{ steps.app.outputs.has_app }}
+      build_dir: ${{ steps.app.outputs.build_dir }}
+      has_typecheck: ${{ steps.app.outputs.has_typecheck }}
+      missing_scripts: ${{ steps.app.outputs.missing_scripts }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Detect application and scripts
+        id: app
+        run: bash scripts/detect-app.sh
+
+  hygiene:
+    name: Repository Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check tracked files and required metadata
+        run: bash scripts/check-repository.sh
+
+  format:
+    name: Formatting
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js and install dependencies
+        uses: ./.github/actions/setup
+      - name: Check formatting
+        run: npm run format:check
+
+  markdown:
+    name: Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js and install dependencies
+        uses: ./.github/actions/setup
+      - name: Lint Markdown
+        run: npm run lint:md
+
+  spell:
+    name: Spelling
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js and install dependencies
+        uses: ./.github/actions/setup
+      - name: Check spelling
+        run: npm run lint:spell
+
+  yaml:
+    name: YAML & Actions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Lint YAML
+        uses: ibiqlik/action-yamllint@2576378a8e339169678f9939646ee3ee325e845c # v3
+        with:
+          config_file: .yamllint.yml
+          file_or_dir: .
+          strict: true
+      - name: Lint GitHub Actions workflows
+        uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816 # v2
+        with:
+          flags: -color
+
+  links:
+    name: Links
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
+        with:
+          args: --config lychee.toml .
+          fail: true
+          jobSummary: true
+
+  secrets:
+    name: Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Scan for verified secrets
+        uses: trufflesecurity/trufflehog@f0e85943d890fd2dd7752fa050cad4749bf4a954 # main
+        with:
+          path: ./
+          extra_args: --only-verified
+
+  pr-title:
+    name: PR Title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate Conventional Commit title
+        uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            style
+            refactor
+            perf
+            test
+            build
+            ci
+            chore
+            revert
+            security
+          requireScope: false
+          subjectPattern: ^(?![A-Z]).+$
+          subjectPatternError: |
+            The subject "{subject}" in the pull request title "{title}" must start
+            with a lowercase character and use Conventional Commits.
+
+  app-lint:
+    name: App Lint & Types
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js and install dependencies
+        uses: ./.github/actions/setup
+      - name: Lint application
+        run: npm run lint
+      - name: Typecheck application
+        if: needs.detect.outputs.has_typecheck == 'true'
+        run: npm run typecheck
+
+  app-test:
+    name: App Tests
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js and install dependencies
+        uses: ./.github/actions/setup
+      - name: Run tests
+        run: npm test
+      - name: Upload coverage
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: coverage
+          path: coverage/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  app-build:
+    name: App Build
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js and install dependencies
+        uses: ./.github/actions/setup
+      - name: Build application
+        run: npm run build
+      - name: Upload build output
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: build-output
+          path: ${{ needs.detect.outputs.build_dir }}
+          if-no-files-found: error
+          retention-days: 7
+
+  metadata:
+    name: CI Metadata
+    needs: detect
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write deployment metadata
+        run: |
+          mkdir -p .ci
+          jq -n \
+            --arg sha "${{ github.event.pull_request.head.sha || github.sha }}" \
+            --arg ref "$GITHUB_REF" \
+            --arg event "$GITHUB_EVENT_NAME" \
+            --arg pr "${{ github.event.pull_request.number || '' }}" \
+            --arg has_app "${{ needs.detect.outputs.has_app }}" \
+            --arg build_dir "${{ needs.detect.outputs.build_dir }}" \
+            '{sha:$sha,ref:$ref,event:$event,pr_number:$pr,has_app:($has_app=="true"),build_dir:$build_dir}' \
+            > .ci/metadata.json
+          cat .ci/metadata.json
+      - name: Upload deployment metadata
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ci-metadata
+          path: .ci/metadata.json
+          retention-days: 7
+
+  ci-success:
+    name: CI Success
+    if: always()
+    needs:
+      - detect
+      - hygiene
+      - format
+      - markdown
+      - spell
+      - yaml
+      - links
+      - secrets
+      - pr-title
+      - app-lint
+      - app-test
+      - app-build
+      - metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail when any required job failed
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: |
+          echo "One or more required CI jobs failed or were cancelled." >&2
+          exit 1
+      - name: Report success
+        run: echo "All required CI jobs passed or were intentionally skipped."
