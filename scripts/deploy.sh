@@ -2,7 +2,15 @@
 # Deploy a prebuilt directory to Cloudflare Pages with Wrangler.
 set -euo pipefail
 
-PROJECT="${CLOUDFLARE_PAGES_PROJECT:-landing-datom}"
+# Read project name from wrangler.toml
+if [[ -f "wrangler.toml" ]]; then
+  PROJECT="$(sed -n 's/^[[:space:]]*name[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' wrangler.toml | head -n1)"
+  PROJECT="${PROJECT:-datom-solutions}"
+else
+  PROJECT="datom-solutions"
+fi
+
+PROJECT="${CLOUDFLARE_PAGES_PROJECT:-$PROJECT}"
 PRODUCTION_BRANCH="${CLOUDFLARE_PRODUCTION_BRANCH:-main}"
 DEPLOY_BRANCH="${DEPLOY_BRANCH:-main}"
 BUILD_DIR="${BUILD_DIR:-dist}"
