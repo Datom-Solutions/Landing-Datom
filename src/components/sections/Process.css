@@ -1,0 +1,191 @@
+/* ─────────────────────────────────────────────────────────────
+   PROCESS SECTION — EventBeds Delivery Protocol Roadmap
+   ───────────────────────────────────────────────────────────── */
+
+.process {
+  position: relative;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(59, 134, 247, 0.08), transparent 45%),
+    var(--navy-900);
+  overflow: hidden;
+}
+
+/* ── Scroll-Synchronized Progress Bar ── */
+.process__progress-container {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: var(--line-dark);
+  margin-bottom: -1px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.process__progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8 0%, #2563eb 50%, #60a5fa 100%);
+  box-shadow: 0 0 12px #38bdf8, 0 0 24px rgba(59, 134, 247, 0.6);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+[dir="rtl"] .process__progress-fill {
+  transform-origin: right center;
+}
+
+/* ── Track Grid (Responsive Connected Bento) ── */
+.process__track {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--line-dark);
+}
+
+@media (min-width: 680px) {
+  .process__track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .process__track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.process-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.8rem, 2.8vw, 2.5rem);
+  border-bottom: 1px solid var(--line-dark);
+  border-inline-end: 1px solid var(--line-dark);
+  background: rgba(255, 255, 255, 0.012);
+  transition: background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+
+.process-step:hover {
+  background: rgba(59, 134, 247, 0.035);
+}
+
+.process-step::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 0;
+  height: 2px;
+  background: var(--sky);
+  transition: width 500ms var(--ease-out);
+}
+
+.process-step:hover::before {
+  width: 100%;
+}
+
+.process-step__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.process-step__node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line-dark-strong);
+  background: var(--navy-950);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--sky);
+  transition: all var(--dur-base) var(--ease-out);
+}
+
+.process-step:hover .process-step__node {
+  background: var(--cobalt);
+  border-color: var(--sky);
+  color: var(--white);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+}
+
+/* Active Glowing Step */
+.process-step--active .process-step__node {
+  background: var(--cobalt) !important;
+  border-color: var(--sky) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.55) !important;
+  transform: scale(1.06);
+}
+
+.process-step--active::before {
+  width: 100% !important;
+}
+
+.process-step__phase {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-dark);
+  color: var(--white-55);
+}
+
+.process-step--active .process-step__phase {
+  color: var(--sky);
+  border-color: rgba(59, 134, 247, 0.3);
+  background: rgba(59, 134, 247, 0.1);
+}
+
+.process-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.process-step h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  line-height: 1.25;
+  color: var(--white);
+}
+
+.process-step p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--white-70);
+}
+
+.process-step__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--white-55);
+  padding-top: 1rem;
+  border-top: 1px solid rgba(168, 201, 255, 0.08);
+}
+
+.process-step__chk {
+  color: #34d399;
+  font-size: 0.5rem;
+}
+
+@media (max-width: 679px) {
+  .process-step {
+    padding: 1.5rem 1.25rem;
+    border-inline-end: none;
+  }
+}

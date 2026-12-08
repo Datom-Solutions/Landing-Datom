@@ -1,0 +1,136 @@
+/* ── Global MotionPath Overlay ── */
+.global-motion-path-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+}
+
+.global-motion-path-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── Refined Waypoint Beacons ── */
+.motion-waypoint {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.motion-waypoint__outer-ring {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.22);
+  stroke-width: 1;
+  transition: all 0.35s var(--ease-out);
+}
+
+.motion-waypoint__core {
+  fill: rgba(56, 189, 248, 0.4);
+  transition: all 0.35s var(--ease-out);
+}
+
+.motion-waypoint--active .motion-waypoint__outer-ring {
+  stroke: #38bdf8;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.6));
+  animation: beaconPulse 2.4s infinite ease-in-out;
+}
+
+.motion-waypoint--active .motion-waypoint__core {
+  fill: #38bdf8;
+  filter: drop-shadow(0 0 4px #38bdf8);
+}
+
+@keyframes beaconPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.35;
+  }
+}
+
+.motion-waypoint__label {
+  font-family: var(--font-mono, monospace);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  fill: rgba(56, 189, 248, 0.45);
+  font-weight: 500;
+  transition: fill 0.3s ease;
+}
+
+.motion-waypoint--active .motion-waypoint__label {
+  fill: #38bdf8;
+  font-weight: 600;
+}
+
+/* ── Refined Datom Logo Carrier ── */
+.motion-logo-carrier {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.motion-logo-carrier__halo {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(37, 99, 235, 0.09) 48%, transparent 74%);
+  animation: subtleHalo 3s infinite ease-in-out;
+}
+
+@keyframes subtleHalo {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+.motion-logo-carrier__badge {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(7, 11, 18, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 0 0 14px rgba(56, 189, 248, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .motion-waypoint__tag {
+    display: none;
+  }
+
+  .motion-logo-carrier {
+    width: 30px;
+    height: 30px;
+  }
+
+  .motion-logo-carrier__badge {
+    width: 28px;
+    height: 28px;
+  }
+}

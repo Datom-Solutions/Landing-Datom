@@ -1,0 +1,24 @@
+/* ── BLUR-IN TEXT ── */
+
+.blur-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.blur-space {
+  display: inline-block;
+}
+
+.blur-unit {
+  display: inline-block;
+  will-change: filter, opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-unit {
+    will-change: auto !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

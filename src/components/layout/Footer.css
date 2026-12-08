@@ -1,0 +1,410 @@
+/* ─────────────────────────────────────────────────────────────
+   Footer — Inspired by Digital Metal:
+   Deep-space background, glowing electric-blue horizon grid,
+   minimalist upper mission/nav, monumental brand wordmark,
+   and precision utility footer bar.
+   ───────────────────────────────────────────────────────────── */
+
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  background: #030508;
+  color: #ffffff;
+
+  /* Height of the fixed navbar that overlays the top of the viewport. */
+  --footer-nav-h: 76px;
+
+  width: 100%;
+  /* Fill the viewport area beneath the fixed navbar. When scrolled to the
+     bottom, the footer begins exactly at the navbar's lower edge, so no
+     content is hidden. min-height (not a fixed height) lets the footer grow
+     on short screens instead of clipping or overflowing its content. */
+  min-height: calc(100vh - var(--footer-nav-h));
+  min-height: calc(100svh - var(--footer-nav-h));
+  min-height: calc(100dvh - var(--footer-nav-h));
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+
+  padding-top: clamp(1.5rem, 3vh, 3rem);
+  padding-bottom: clamp(1rem, 2.5vh, 2rem);
+}
+
+/* Enhanced upper border — a deliberate cobalt-to-sky hairline with a soft
+   glow, giving the footer a designed seam against the section above. */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(59, 134, 247, 0.08) 12%,
+    rgba(59, 134, 247, 0.55) 34%,
+    var(--sky) 50%,
+    rgba(59, 134, 247, 0.55) 66%,
+    rgba(59, 134, 247, 0.08) 88%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 18px rgba(59, 134, 247, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Atmospheric vignette over footer — darkened scrim keeps text legible
+   over the animated AcidSquares canvas. */
+.site-footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 60%, rgba(3, 5, 8, 0.3) 0%, rgba(3, 5, 8, 0.55) 58%, rgba(3, 5, 8, 0.85) 100%),
+    linear-gradient(180deg, rgba(3, 5, 8, 0.78) 0%, rgba(3, 5, 8, 0.32) 22%, rgba(3, 5, 8, 0.32) 74%, rgba(3, 5, 8, 0.9) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Legibility shadow shared by footer text over the animated backdrop. */
+.footer-mission,
+.footer-nav-link,
+.footer-bottom-bar,
+.footer-social-link {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* ── Electric Horizon Block Grid Backdrop ── */
+
+.footer-horizon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.footer-horizon__svg {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-48%);
+  width: 100%;
+  height: clamp(260px, 42vw, 420px);
+  object-fit: cover;
+  opacity: 0.88;
+  mix-blend-mode: screen;
+}
+
+/* ── Inner Content Container ── */
+
+.footer-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1rem, 3vh, 2.5rem);
+}
+
+/* ── Top Row: Mission (left) & Navigation (right) ── */
+
+.footer-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  flex-wrap: wrap;
+}
+
+.footer-mission-col {
+  max-width: 480px;
+}
+
+.footer-mission {
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+  line-height: 1.68;
+  color: #CBD5E1;
+  text-wrap: pretty;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+.footer-nav-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 2.4vw, 2.5rem);
+  flex-wrap: wrap;
+  padding-top: 0.25rem;
+}
+
+.footer-nav-link {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #CBD5E1;
+  transition: color 0.2s ease, transform 0.2s ease, text-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.footer-nav-link:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+.footer-nav-link--accent {
+  color: #38bdf8;
+}
+
+.footer-nav-link--accent:hover {
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
+}
+
+/* ── Center: Heroic Giant Brand Lockup ── */
+
+.footer-heroic-brand {
+  width: 100%;
+  /* Grow to fill the space between the nav row and the bottom bar, with the
+     animated word sitting at the bottom of that line. Height stays capped so
+     the footer fits the viewport without clipping. */
+  flex: 1 1 auto;
+  min-height: clamp(160px, min(46vh, 38vw), 560px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  user-select: none;
+  overflow: hidden;
+  padding-top: 0;
+}
+
+/* Let the canvas use the full width so the word spans wider. */
+.footer-heroic-brand .tech-text {
+  width: 100%;
+  user-select: none;
+}
+
+.footer-heroic-link {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1rem, 2.8vw, 3.2rem);
+  text-decoration: none;
+  color: #ffffff;
+  width: fit-content;
+  max-width: 100%;
+  overflow: visible;
+  direction: ltr;
+  transition: transform 0.4s var(--ease-out), filter 0.4s ease;
+}
+
+.footer-heroic-link:hover {
+  transform: translateX(4px);
+  filter: drop-shadow(0 0 35px rgba(56, 189, 248, 0.25));
+}
+
+[dir="rtl"] .footer-heroic-link:hover {
+  transform: translateX(-4px);
+}
+
+.footer-heroic-logo {
+  width: clamp(2.5rem, min(9vw, 9vh), 6rem) !important;
+  height: clamp(2.5rem, min(9vw, 9vh), 6rem) !important;
+  border-radius: clamp(10px, 2vw, 22px) !important;
+  border: 1px solid rgba(168, 201, 255, 0.3) !important;
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.75),
+    0 0 35px rgba(56, 189, 248, 0.28) !important;
+  flex-shrink: 0;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.footer-heroic-link:hover .footer-heroic-logo {
+  transform: scale(1.04);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.85),
+    0 0 50px rgba(56, 189, 248, 0.5) !important;
+}
+
+.footer-heroic-title {
+  /* Huge word, sized to fill the width but capped by viewport height so
+     the footer stays within a single screen. */
+  font-size: clamp(4rem, min(24vw, 30vh), 20rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.82;
+  color: #ffffff;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.9),
+    0 0 60px rgba(59, 134, 247, 0.22);
+}
+
+[dir="rtl"] .footer-heroic-title {
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+/* ── Bottom Utility Bar ── */
+
+.footer-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding-top: clamp(1.5rem, 2.5vw, 2.2rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: #A9B8C8;
+  text-transform: uppercase;
+}
+
+.footer-bottom-copy {
+  color: #A9B8C8;
+  white-space: nowrap;
+}
+
+.footer-bottom-location {
+  color: #CBD5E1;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+.footer-bottom-meta {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 2.2vw, 2.2rem);
+  flex-wrap: wrap;
+}
+
+.footer-bottom-socials {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.footer-social-link {
+  color: #CBD5E1;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-social-link:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.footer-back-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: #CBD5E1;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-back-top-btn:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.footer-back-top-btn svg {
+  width: 12px;
+  height: 12px;
+  color: #38bdf8;
+  transition: transform 0.2s ease;
+}
+
+.footer-back-top-btn:hover svg {
+  transform: translateY(-2px);
+}
+
+/* ── Responsive Adaptations ── */
+
+@media (max-width: 960px) {
+  .footer-inner {
+    gap: clamp(1rem, 3vh, 2.5rem);
+  }
+
+  .footer-bottom-bar {
+    justify-content: space-between;
+  }
+
+  .footer-bottom-location {
+    order: 3;
+    width: 100%;
+    text-align: start;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+}
+
+@media (max-width: 720px) {
+  .footer-top-row {
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .footer-mission-col {
+    max-width: 100%;
+  }
+
+  .footer-nav-row {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 1.25rem 1.75rem;
+  }
+
+  .footer-heroic-link {
+    gap: 1.25rem;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .footer-bottom-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 440px) {
+  .footer-heroic-title {
+    font-size: clamp(3.2rem, 22vw, 8rem);
+  }
+
+  .footer-nav-row {
+    gap: 0.85rem 1.4rem;
+  }
+
+  .footer-nav-link {
+    font-size: 0.72rem;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+  }
+}

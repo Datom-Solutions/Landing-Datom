@@ -1,0 +1,161 @@
+/* ─────────────────────────────────────────────────────────────
+   SOLUTIONS SECTION — Visual Friction vs Flow Matrix
+   ───────────────────────────────────────────────────────────── */
+
+.solutions {
+  position: relative;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.solutions__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.solution-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: clamp(1.4rem, 2.4vw, 2rem);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: 0 4px 16px rgba(11, 17, 27, 0.03);
+  transition: transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.solution-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cobalt);
+  box-shadow: 0 16px 36px rgba(59, 134, 247, 0.08);
+}
+
+@media (min-width: 900px) {
+  .solution-card {
+    grid-template-columns: 48px 1fr 50px 1.2fr;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+.solution-card__index-col {
+  display: flex;
+  align-items: center;
+}
+
+.solution-card__index {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--cobalt);
+  font-weight: 600;
+}
+
+/* ── Friction Side ── */
+.solution-card__side--friction {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.solution-card__badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.solution-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-pill);
+}
+
+.solution-card__badge--friction {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #dc2626;
+}
+
+.solution-card__badge--flow {
+  background: rgba(5, 150, 105, 0.08);
+  border: 1px solid rgba(5, 150, 105, 0.25);
+  color: #059669;
+}
+
+.solution-card__stat {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--cobalt);
+  font-weight: 600;
+}
+
+.solution-card__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.solution-card__dot--red { background: #ef4444; }
+.solution-card__dot--green { background: #10b981; }
+
+.solution-card__text {
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.solution-card__text--friction {
+  color: var(--ink-2);
+  opacity: 0.85;
+}
+
+.solution-card__text--flow {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ── Bridge ── */
+.solution-card__bridge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.solution-card__arrow {
+  width: 32px;
+  height: 14px;
+  color: var(--cobalt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.solution-card__arrow svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 899px) {
+  .solution-card__bridge {
+    justify-content: flex-start;
+    padding-left: 0.5rem;
+  }
+  .solution-card__arrow {
+    transform: rotate(90deg);
+  }
+  [dir="rtl"] .solution-card__bridge {
+    padding-left: 0;
+    padding-right: 0.5rem;
+  }
+}

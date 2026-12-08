@@ -1,0 +1,533 @@
+@import "./tokens.css";
+
+/* ─────────────────────────────────────────────────────────────
+   BASE
+   ───────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: 5.5rem;
+  background: var(--navy-900);
+  user-select: none;
+}
+
+/* ScrollSmoother structural containers */
+#smooth-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+#smooth-content {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  will-change: transform;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  color: var(--white);
+  background: var(--navy-900);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--cobalt);
+  color: var(--white);
+}
+
+/* A very light paper grain keeps large dark/light fields from feeling flat. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 768px) {
+  body::before {
+    mix-blend-mode: normal;
+    opacity: 0.022;
+  }
+}
+
+/* ── Typography ── */
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.font-body {
+  font-family: var(--font-body);
+  font-weight: var(--weight-regular);
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+}
+
+.font-mono,
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ── RTL ── */
+
+[dir="rtl"] {
+  font-family: var(--font-ar), var(--font-body);
+  text-align: right;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] .font-display {
+  font-family: var(--font-ar), var(--font-display);
+  letter-spacing: 0;
+  line-height: 1.22;
+}
+
+[dir="rtl"] .font-mono,
+[dir="rtl"] .mono {
+  letter-spacing: 0;
+}
+
+/* ── Focus / accessibility ── */
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.section--dark :focus-visible,
+.hero :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--sky);
+}
+
+/* Remove focus ring on mouse-click / touch-tap.
+   Keyboard users keep the :focus-visible ring. */
+:focus:not(:focus-visible) {
+  outline: none;
+  outline-offset: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.65rem 1rem;
+  background: var(--cobalt);
+  color: var(--white);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  transition: top var(--dur-fast) ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Layout ── */
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--navy-900);
+  overflow-x: clip;
+}
+
+.site-wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-py);
+  scroll-margin-top: 5rem;
+}
+
+.section--light {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.section--dark {
+  background: var(--navy-900);
+  color: var(--white);
+}
+
+.section--light h1,
+.section--light h2,
+.section--light h3,
+.section--light h4 {
+  color: var(--ink);
+}
+
+.section--dark h1,
+.section--dark h2,
+.section--dark h3,
+.section--dark h4 {
+  color: var(--white);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+@media (min-width: 900px) {
+  .section-head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+    align-items: end;
+    gap: var(--space-16);
+  }
+}
+
+.section-title {
+  font-size: var(--text-3xl);
+  max-width: 18ch;
+}
+
+.section-intro {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--ink-2);
+  max-width: 48ch;
+}
+
+.section--dark .section-intro {
+  color: var(--white-70);
+}
+
+.eyebrow,
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.section--dark .eyebrow,
+.section--dark .kicker,
+.hero .eyebrow,
+.hero .kicker,
+.site-footer .eyebrow {
+  color: var(--white-55);
+}
+
+.eyebrow::before,
+.kicker::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.eyebrow--accent,
+.kicker--accent {
+  color: var(--cobalt);
+}
+
+.section--dark .eyebrow--accent,
+.section--dark .kicker--accent {
+  color: var(--sky);
+}
+
+.eyebrow--accent::before,
+.kicker--accent::before {
+  background: currentColor;
+}
+
+/* ── Buttons ── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.005em;
+  line-height: 1;
+  transition: background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.btn svg {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+[dir="rtl"] .btn:hover svg {
+  transform: translate(-2px, -2px);
+}
+
+.btn--primary {
+  position: relative;
+  overflow: hidden;
+  background: var(--cobalt);
+  border: 1px solid var(--cobalt);
+  color: var(--white);
+  box-shadow: 0 10px 30px rgba(59, 134, 247, 0.18);
+}
+
+.btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.2) 50%, transparent 68%);
+  transform: translateX(-120%);
+  transition: transform 700ms var(--ease-out);
+}
+
+.btn--primary > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn--primary:hover::after {
+  transform: translateX(120%);
+}
+
+.btn--primary:hover {
+  background: var(--cobalt-deep);
+  border-color: var(--cobalt-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(59, 134, 247, 0.28);
+}
+
+.btn--ghost-light {
+  border: 1px solid var(--line-dark-strong);
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.btn--ghost-light:hover {
+  border-color: var(--sky);
+  color: var(--white);
+  background: rgba(168, 201, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.btn--ghost-dark {
+  border: 1px solid var(--line-light-strong);
+  color: var(--ink);
+  background: transparent;
+}
+
+.btn--ghost-dark:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+  background: var(--cobalt-soft);
+  transform: translateY(-2px);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Legacy button aliases used by older UI primitives. */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  transition: all var(--dur-base) var(--ease-out);
+}
+
+.btn-primary {
+  background: var(--cobalt);
+  border: 1px solid var(--cobalt);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--cobalt-deep);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--line-light-strong);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+  background: var(--cobalt-soft);
+}
+
+/* ── Scroll reveal (progressive) ── */
+
+.reveal-ready .reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 720ms var(--ease-out), transform 720ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-ready .reveal-item.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Hairlines / decorative rules ── */
+
+.rule {
+  height: 1px;
+  background: var(--line-light);
+  border: 0;
+}
+
+.section--dark .rule,
+.hero .rule {
+  background: var(--line-dark);
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.28);
+  }
+}
+
+.navbar__status-dot,
+.contact__status-dot {
+  animation: status-pulse 2.8s ease-in-out infinite;
+}
+
+/* ── Reduced motion ── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-ready .reveal-item,
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
