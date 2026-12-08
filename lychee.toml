@@ -7,6 +7,7 @@ exclude = [
   "https://github.com/Datom-Solutions/Landing-Datom/security/advisories/new",
   "https://www.contributor-covenant.org/version/2/1/code_of_conduct.html",
   "https://github.com/mozilla/inclusion",
+  "https://datom-solutions.pages.dev",
 ]
 exclude_path = [
   "node_modules",
