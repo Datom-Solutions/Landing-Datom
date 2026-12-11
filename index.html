@@ -10,6 +10,18 @@
     />
     <meta name="theme-color" content="#0b111b" />
     <meta name="color-scheme" content="dark light" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("datom-lang") === "ar") {
+            document.documentElement.lang = "ar";
+            document.documentElement.dir = "rtl";
+          }
+        } catch (error) {
+          /* storage unavailable */
+        }
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/brand/favicon.png" />
     <link rel="apple-touch-icon" href="/brand/favicon.png" />
     <link rel="preconnect" href="https://api.fontshare.com" />

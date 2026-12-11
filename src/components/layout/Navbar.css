@@ -16,7 +16,12 @@
 }
 
 .navbar--hero {
-  background: transparent;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.2) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
 }
 
 .navbar--scrolled {

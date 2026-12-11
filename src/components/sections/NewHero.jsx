@@ -358,21 +358,6 @@ export function NewHero() {
                 </svg>
               </a>
               <a href="#contact" className="new-hero__cta-link">
-                <svg
-                  className="new-hero__cta-spark"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3Z" />
-                  <path d="M19 15l0.7 2.3L22 18l-2.3 0.7L19 21l-0.7-2.3L16 18l2.3-0.7L19 15Z" />
-                </svg>
                 <span>{t("cta_start")}</span>
               </a>
             </div>

@@ -12,8 +12,7 @@
   right: 0;
   height: 2px;
   z-index: 600;
-  pointer-events: auto;
-  cursor: pointer;
+  pointer-events: none;
   overflow: hidden;
   background: rgba(59, 134, 247, 0.08);
 }
@@ -31,20 +30,6 @@
 
   will-change: transform;
   transition: transform 0.1s linear;
-}
-
-.scroll-progress-bar:hover .scroll-progress-bar__fill {
-  background: var(--cobalt-deep);
-
-}
-
-.scroll-progress-bar:focus-visible {
-  outline: none;
-}
-
-.scroll-progress-bar:focus-visible .scroll-progress-bar__fill {
-  outline: 2px solid var(--cobalt);
-  outline-offset: 2px;
 }
 
 /* Mobile: keep a subtle slim bar that doesn't compete with the navbar. */

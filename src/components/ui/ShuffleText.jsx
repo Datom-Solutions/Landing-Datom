@@ -16,6 +16,7 @@ export function ShuffleText({
   className = "",
 }) {
   const [display, setDisplay] = useState(texts[0] ?? "");
+  const [currentIndex, setCurrentIndex] = useState(0);
   const reducedMotion = useReducedMotion();
   const timers = useRef([]);
 
@@ -43,6 +44,7 @@ export function ShuffleText({
         if (frame >= totalFrames) {
           setDisplay(next);
           currentIndex = nextIndex;
+          setCurrentIndex(nextIndex);
           timers.current.push(setTimeout(run, interval));
           return;
         }
@@ -73,7 +75,7 @@ export function ShuffleText({
 
   return (
     <span className={className}>
-      <span className="sr-only">{texts[0]}</span>
+      <span className="sr-only">{texts[currentIndex]}</span>
       <span aria-hidden="true">{display}</span>
     </span>
   );

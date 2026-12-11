@@ -7,42 +7,17 @@ import { BlurInText } from "../ui/BlurInText";
 import "./Solutions.css";
 
 const SOLUTIONS = [
-  {
-    fromKey: "sol_p1_from",
-    toKey: "sol_p1_to",
-    frictionTag: "DISJOINTED / MANUAL",
-    flowTag: "AUTOMATED ERP",
-    stat: "10x DISPATCH SPEED",
-  },
-  {
-    fromKey: "sol_p2_from",
-    toKey: "sol_p2_to",
-    frictionTag: "SLOW / GENERIC",
-    flowTag: "SUB-SECOND SPEED",
-    stat: "100 LIGHTHOUSE",
-  },
-  {
-    fromKey: "sol_p3_from",
-    toKey: "sol_p3_to",
-    frictionTag: "VENDOR LOCK-IN",
-    flowTag: "FULL CONTROL",
-    stat: "100% REPO ACCESS",
-  },
-  {
-    fromKey: "sol_p4_from",
-    toKey: "sol_p4_to",
-    frictionTag: "SCATTERED METRICS",
-    flowTag: "UNIFIED TRUTH",
-    stat: "REAL-TIME SYNC",
-  },
+  { fromKey: "sol_p1_from", toKey: "sol_p1_to" },
+  { fromKey: "sol_p2_from", toKey: "sol_p2_to" },
+  { fromKey: "sol_p3_from", toKey: "sol_p3_to" },
+  { fromKey: "sol_p4_from", toKey: "sol_p4_to" },
 ];
 
 export function Solutions() {
-  const { t, dir, lang } = useLanguage();
+  const { t, dir } = useLanguage();
   const sectionRef = useRef(null);
   const listRef = useRef(null);
   const reducedMotion = useReducedMotion();
-  const isAr = lang === "ar";
 
   useGSAP(
     () => {
@@ -125,7 +100,7 @@ export function Solutions() {
                 <div className="solution-card__badge-row">
                   <span className="solution-card__badge solution-card__badge--friction font-mono">
                     <span className="solution-card__dot solution-card__dot--red" />
-                    {isAr ? "الوضع التقليدي" : solution.frictionTag}
+                    {t("sol_before")}
                   </span>
                 </div>
                 <h3 className="solution-card__text solution-card__text--friction font-display">
@@ -153,10 +128,7 @@ export function Solutions() {
                 <div className="solution-card__badge-row">
                   <span className="solution-card__badge solution-card__badge--flow font-mono">
                     <span className="solution-card__dot solution-card__dot--green" />
-                    {isAr ? "مع داتوم" : solution.flowTag}
-                  </span>
-                  <span className="solution-card__stat font-mono">
-                    {solution.stat}
+                    {t("sol_after")}
                   </span>
                 </div>
                 <h4 className="solution-card__text solution-card__text--flow font-display">

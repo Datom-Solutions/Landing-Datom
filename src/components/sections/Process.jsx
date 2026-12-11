@@ -8,12 +8,12 @@ import { PROCESS_STEPS } from "../../data/process";
 import "./Process.css";
 
 const STEP_METAS = [
-  { phase: "PHASE 01", deliverable: "Technical Architecture Map" },
-  { phase: "PHASE 02", deliverable: "Executive Consensus" },
-  { phase: "PHASE 03", deliverable: "Bespoke UI Design Preview" },
-  { phase: "PHASE 04", deliverable: "Zero-Risk Walkthrough" },
-  { phase: "PHASE 05", deliverable: "Fixed-Cost Agreement" },
-  { phase: "PHASE 06", deliverable: "Production Launch & 90-Day SLA" },
+  { deliverableKey: "proc_d1" },
+  { deliverableKey: "proc_d2" },
+  { deliverableKey: "proc_d3" },
+  { deliverableKey: "proc_d4" },
+  { deliverableKey: "proc_d5" },
+  { deliverableKey: "proc_d6" },
 ];
 
 export function Process() {
@@ -66,6 +66,7 @@ export function Process() {
       // ── Scroll-Linked Interactive Progress Line & Active Step Synchronizer ──
       const fill = progressFillRef.current;
       if (fill && trackRef.current) {
+        let lastIndex = -1;
         gsap.fromTo(
           fill,
           { scaleX: 0 },
@@ -78,17 +79,18 @@ export function Process() {
               end: "bottom 45%",
               scrub: 0.5,
               onUpdate: (self) => {
-                const p = self.progress;
                 const activeIndex = Math.min(
                   steps.length - 1,
-                  Math.floor(p * steps.length)
+                  Math.floor(self.progress * steps.length)
                 );
+                // Only touch the DOM when the active step actually changes.
+                if (activeIndex === lastIndex) return;
+                lastIndex = activeIndex;
                 steps.forEach((step, idx) => {
-                  if (idx <= activeIndex) {
-                    step.classList.add("process-step--active");
-                  } else {
-                    step.classList.remove("process-step--active");
-                  }
+                  step.classList.toggle(
+                    "process-step--active",
+                    idx <= activeIndex
+                  );
                 });
               },
             },
@@ -123,7 +125,7 @@ export function Process() {
 
         <ol ref={trackRef} className="process__track">
           {PROCESS_STEPS.map((step, idx) => {
-            const meta = STEP_METAS[idx] || { phase: `PHASE 0${idx + 1}`, deliverable: "" };
+            const meta = STEP_METAS[idx] || { deliverableKey: "" };
             return (
               <li
                 key={step.stepNumber}
@@ -134,7 +136,7 @@ export function Process() {
                     {step.stepNumber}
                   </span>
                   <span className="process-step__phase font-mono">
-                    {meta.phase}
+                    {t("proc_phase")} 0{idx + 1}
                   </span>
                 </div>
                 <div className="process-step__body">
@@ -143,7 +145,7 @@ export function Process() {
                 </div>
                 <div className="process-step__foot font-mono">
                   <span className="process-step__chk">●</span>
-                  <span>{meta.deliverable}</span>
+                  <span>{t(meta.deliverableKey)}</span>
                 </div>
               </li>
             );

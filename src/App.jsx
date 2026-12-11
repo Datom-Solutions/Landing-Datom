@@ -28,9 +28,6 @@ function AppContent() {
     if (reducedMotion || typeof window === "undefined") return undefined;
     if (!wrapperRef.current || !contentRef.current) return undefined;
 
-    const isTouch =
-      window.matchMedia?.("(hover: none) and (pointer: coarse)").matches ?? false;
-
     // Ensure any pinned elements inside #smooth-content default to transform pinning
     ScrollTrigger.defaults({ pinType: "transform" });
 
@@ -39,7 +36,7 @@ function AppContent() {
       content: contentRef.current,
       smooth: 1.2,
       effects: false,
-      smoothTouch: isTouch ? 0.12 : 0.1,
+      smoothTouch: 0,
       normalizeScroll: false,
     });
     smootherRef.current = smoother;

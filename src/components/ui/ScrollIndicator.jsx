@@ -1,33 +1,15 @@
-import { useRef, useEffect, useCallback } from "react";
-import { ScrollTrigger, ScrollSmoother } from "../../animations/gsapConfig";
+import { useRef, useEffect } from "react";
+import { ScrollTrigger } from "../../animations/gsapConfig";
 import "./ScrollIndicator.css";
 
 /**
  * ScrollIndicator
  *
- * Modern thin horizontal scroll progress bar.
- * A slender line runs along the top edge of the viewport and fills from
- * left to right in proportion to scroll progress. Clicking anywhere on the
- * bar returns the visitor to the top of the page.
- *
- * Replaces the previous vertical scroll-following pill.
+ * Thin horizontal scroll progress bar along the top edge. Purely visual:
+ * it never intercepts clicks or taps.
  */
 export function ScrollIndicator({ reducedMotion }) {
   const fillRef = useRef(null);
-
-  const scrollToTop = useCallback(
-    (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      const smoother = ScrollSmoother.get();
-      if (smoother) {
-        smoother.scrollTo(0, true);
-      } else {
-        window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
-      }
-    },
-    [reducedMotion]
-  );
 
   useEffect(() => {
     if (reducedMotion) return undefined;
@@ -58,13 +40,8 @@ export function ScrollIndicator({ reducedMotion }) {
   }, [reducedMotion]);
 
   return (
-    <button
-      type="button"
-      className="scroll-progress-bar"
-      aria-label="Scroll to top"
-      onClick={scrollToTop}
-    >
-      <span ref={fillRef} className="scroll-progress-bar__fill" aria-hidden="true" />
-    </button>
+    <div className="scroll-progress-bar" aria-hidden="true">
+      <span ref={fillRef} className="scroll-progress-bar__fill" />
+    </div>
   );
 }

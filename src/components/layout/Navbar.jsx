@@ -14,7 +14,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(
     () => typeof window !== "undefined" && window.scrollY > 40
   );
-  const [activeLink, setActiveLink] = useState("#approach");
+  const [activeLink, setActiveLink] = useState(null);
   const navRef = useRef(null);
 
   useEffect(() => {
@@ -35,7 +35,15 @@ export function Navbar() {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return undefined;
 
-    const ids = ["approach", "capabilities", "work", "process", "contact"];
+    const ids = [
+      "approach",
+      "capabilities",
+      "solutions",
+      "work",
+      "process",
+      "engagement",
+      "contact",
+    ];
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter(Boolean);

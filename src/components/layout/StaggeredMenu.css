@@ -203,8 +203,6 @@
     calc(2rem + env(safe-area-inset-bottom, 0px));
   background: var(--navy-900);
   border-left: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   overflow-y: auto;
   overscroll-behavior: contain;
   z-index: 10;

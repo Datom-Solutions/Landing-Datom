@@ -1,11 +1,12 @@
-import { useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ANIMATION_TOKENS } from "../../animations/gsapConfig";
 import { useLanguage } from "../../hooks/useLanguage";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { BlurInText } from "../ui/BlurInText";
-import Lanyard from "../ui/Lanyard";
 import datom from "../../assets/datom-logo.png";
+
+const Lanyard = lazy(() => import("../ui/Lanyard"));
 import { TEAM_MEMBERS } from "../../data/team";
 import "./Engagement.css";
 
@@ -16,7 +17,7 @@ const MODELS = [
     descKey: "c1_p",
     pointsKey: "c1_points",
     number: "01",
-    tag: "Complete handover",
+    tagKey: "c1_tag",
     isAccent: false,
   },
   {
@@ -25,7 +26,7 @@ const MODELS = [
     descKey: "c2_p",
     pointsKey: "c2_points",
     number: "02",
-    tag: "Continuous engineering & SLA",
+    tagKey: "c2_tag",
     isAccent: true,
   },
 ];
@@ -36,6 +37,27 @@ export function Engagement() {
   const modelsRef = useRef(null);
   const teamRef = useRef(null);
   const reducedMotion = useReducedMotion();
+  const [showLanyards, setShowLanyards] = useState(false);
+
+  // Mount the WebGL lanyards only when the team grid nears the viewport.
+  useEffect(() => {
+    const node = teamRef.current;
+    if (!node || !("IntersectionObserver" in window)) {
+      setShowLanyards(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShowLanyards(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -136,7 +158,7 @@ export function Engagement() {
                     {t(model.badgeKey)}
                   </span>
                   <span className="engagement-card__tag font-mono">
-                    {model.tag}
+                    {t(model.tagKey)}
                   </span>
                 </div>
                 <span className="engagement-card__number font-mono">
@@ -170,6 +192,8 @@ export function Engagement() {
           <div ref={teamRef} className="engagement__team-grid">
             {TEAM_MEMBERS.map((member) => (
               <div key={member.id} className="team-lanyard">
+                {showLanyards && (
+                <Suspense fallback={null}>
                 <Lanyard
                   frontImage={member.photo}
                   backImage={datom}
@@ -193,6 +217,8 @@ export function Engagement() {
                   intro={!reducedMotion}
                   className="team-lanyard__canvas"
                 />
+                </Suspense>
+                )}
               </div>
             ))}
           </div>

@@ -21,7 +21,6 @@ html {
   -moz-osx-font-smoothing: grayscale;
   scroll-padding-top: 5.5rem;
   background: var(--navy-900);
-  user-select: none;
 }
 
 /* ScrollSmoother structural containers */
@@ -512,6 +511,16 @@ ol {
 .section--dark .rule,
 .hero .rule {
   background: var(--line-dark);
+}
+
+/* ── Mobile performance: drop expensive backdrop blurs ── */
+
+@media (max-width: 1023px) {
+  .navbar--scrolled,
+  .cap-feature {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 /* ── Reduced motion ── */

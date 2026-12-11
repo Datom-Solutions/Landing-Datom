@@ -174,6 +174,13 @@ export const translations = {
 
   // Process / Roadmap (MotionPath Waypoints)
   proc_h: { en: "Delivery Protocol", ar: "بروتوكول التنفيذ والتسليم" },
+  proc_phase: { en: "Phase", ar: "المرحلة" },
+  proc_d1: { en: "Technical Architecture Map", ar: "خريطة البنية التقنية" },
+  proc_d2: { en: "Executive Consensus", ar: "توافق تنفيذي" },
+  proc_d3: { en: "Bespoke UI Design Preview", ar: "معاينة تصميم واجهة مخصصة" },
+  proc_d4: { en: "Zero-Risk Walkthrough", ar: "استعراض بدون مخاطرة" },
+  proc_d5: { en: "Fixed-Cost Agreement", ar: "اتفاق بتكلفة ثابتة" },
+  proc_d6: { en: "Production Launch & 90-Day SLA", ar: "إطلاق الإنتاج ودعم ٩٠ يوم" },
   proc_sub: {
     en: "The steps, costs, and deliverables are agreed in writing. A UI design preview comes first, under agreed conditions; the live system starts after the agreement.",
     ar: "الخطوات والتكاليف واللي هيتسلّم كلّه متفق عليه كتابةً. بنبدأ الأول بمعاينة تصميم واجهة بشروط متفق عليها؛ والتنفيذ الفعلي للنظام بيبدأ بعد توقيع الاتفاق.",
@@ -194,6 +201,7 @@ export const translations = {
   // After launch
   after_h: { en: "Post-Launch Engagement Models", ar: "خيارات التعاقد بعد الإطلاق" },
   c1_badge: { en: "Independence Model", ar: "بنبني ونسلّم" },
+  c1_tag: { en: "Complete handover", ar: "تسليم كامل" },
   c1_h: { en: "Full Handover & Independent Operation", ar: "تسليم كامل وتشغيل مستقل" },
   c1_p: {
     en: "Database access and server credentials are handed over so your team can operate independently. Any future scope is quoted on demand.",
@@ -204,6 +212,7 @@ export const translations = {
     ar: ["تسليم الوصول للنظام والاستضافة", "جلسة تدريب عملية على الاستخدام", "بدون التزام شهري إجباري"],
   },
   c2_badge: { en: "Continuity Model", ar: "بنبني ونفضل موجودين" },
+  c2_tag: { en: "Continuous engineering & SLA", ar: "هندسة مستمرة واتفاقية خدمة" },
   c2_h: { en: "Dedicated Continuous Partnership", ar: "شراكة وتطوير مستمر" },
   c2_p: {
     en: "We act as your dedicated engineering arm: proactive security patches, continuous feature development, and uptime monitoring under a clear monthly SLA.",
@@ -339,6 +348,8 @@ export const translations = {
 
   sol_eyebrow: { en: "03 / SOLUTIONS", ar: "٠٣ / حلولنا" },
   sol_h: { en: "Less friction. More flow.", ar: "من التعقيد إلى التدفق." },
+  sol_before: { en: "Before", ar: "الوضع التقليدي" },
+  sol_after: { en: "With Datom", ar: "مع داتوم" },
   sol_sub: {
     en: "We turn real operational problems into systems your people actually enjoy using.",
     ar: "بنحوّل مشاكل تشغيلية حقيقية لأنظمة الناس تقدر تستخدمها فعلياً.",
