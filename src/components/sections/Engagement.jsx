@@ -229,7 +229,7 @@ export function Engagement() {
                       zIndex: 10 - depth,
                       opacity: 1 - depth * 0.18,
                       filter: depth === 0 ? "none" : `blur(${depth * 2.5}px)`,
-                      transform: `translateX(${offset * 64}px) scale(${1 - depth * 0.07})`,
+                      transform: `translateX(${offset * 96}px) scale(${1 - depth * 0.06})`,
                     }}
                     aria-hidden={offset !== 0}
                   >
@@ -244,7 +244,7 @@ export function Engagement() {
                           orientation="portrait"
                           finish="glossy"
                           cornerRadius={0.38}
-                          size={0.64}
+                          size={0.78}
                           anchor="center"
                           strapLength={0.26}
                           strapColor="#132136"

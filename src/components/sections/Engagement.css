@@ -286,12 +286,12 @@
 
 .team-stack {
   position: relative;
-  height: 380px;
+  height: 440px;
 }
 
 @media (min-width: 1024px) {
   .team-stack {
-    height: clamp(360px, 30vw, 420px);
+    height: clamp(440px, 36vw, 520px);
   }
 }
 
@@ -316,7 +316,7 @@
 
 @media (max-width: 767px) {
   .team-stack {
-    height: 320px;
+    height: 380px;
   }
 }
 
