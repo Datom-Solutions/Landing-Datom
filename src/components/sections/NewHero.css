@@ -480,7 +480,7 @@
 /* ── Mobile & Short Viewport Tuning ── */
 
 @media (max-width: 767px) {
-  .new-hero {
+  .new-hero.section--dark {
     min-height: 540px;
     padding: 0;
     background-color: #000;
