@@ -32,12 +32,31 @@ const MODELS = [
 ];
 
 export function Engagement() {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   const sectionRef = useRef(null);
   const modelsRef = useRef(null);
   const teamRef = useRef(null);
   const reducedMotion = useReducedMotion();
   const [showLanyards, setShowLanyards] = useState(false);
+  const [activeMember, setActiveMember] = useState(0);
+  const swipeStart = useRef(null);
+  const teamTotal = TEAM_MEMBERS.length;
+
+  const shiftMember = (step) =>
+    setActiveMember((current) => (current + step + teamTotal) % teamTotal);
+
+  const onSwipeStart = (event) => {
+    swipeStart.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const onSwipeEnd = (event) => {
+    if (swipeStart.current === null) return;
+    const dx =
+      (event.changedTouches[0]?.clientX ?? swipeStart.current) - swipeStart.current;
+    swipeStart.current = null;
+    if (Math.abs(dx) < 40) return;
+    shiftMember(dx < 0 ? 1 : -1);
+  };
 
   // Mount the WebGL lanyards only when the team grid nears the viewport.
   useEffect(() => {
@@ -189,38 +208,94 @@ export function Engagement() {
             </div>
             <p>{t("team_sub2")}</p>
           </div>
-          <div ref={teamRef} className="engagement__team-grid">
-            {TEAM_MEMBERS.map((member) => (
-              <div key={member.id} className="team-lanyard">
-                {showLanyards && (
-                <Suspense fallback={null}>
-                <Lanyard
-                  frontImage={member.photo}
-                  backImage={datom}
-                  strapImage={datom}
-                  imageFit="cover"
-                  cardColor="#050912"
-                  orientation="portrait"
-                  finish="glossy"
-                  cornerRadius={0.38}
-                  size={0.64}
-                  anchor="center"
-                  strapLength={0.26}
-                  strapColor="#132136"
-                  strapWidth={0.62}
-                  metal="silver"
-                  gravity={1}
-                  damping={0.55}
-                  elasticity={0.45}
-                  breeze={0.4}
-                  interactive
-                  intro={!reducedMotion}
-                  className="team-lanyard__canvas"
-                />
-                </Suspense>
-                )}
+          <div
+            ref={teamRef}
+            className="engagement__team-carousel"
+            onTouchStart={onSwipeStart}
+            onTouchEnd={onSwipeEnd}
+          >
+            <div className="team-stack">
+              {TEAM_MEMBERS.map((member, index) => {
+                let offset = index - activeMember;
+                if (offset > teamTotal / 2) offset -= teamTotal;
+                if (offset < -teamTotal / 2) offset += teamTotal;
+                const depth = Math.abs(offset);
+
+                return (
+                  <div
+                    key={member.id}
+                    className="team-lanyard"
+                    style={{
+                      zIndex: 10 - depth,
+                      opacity: 1 - depth * 0.18,
+                      transform: `translateX(${offset * 26}px) scale(${1 - depth * 0.07})`,
+                    }}
+                    aria-hidden={offset !== 0}
+                  >
+                    {showLanyards && (
+                      <Suspense fallback={null}>
+                        <Lanyard
+                          frontImage={member.photo}
+                          backImage={datom}
+                          strapImage={datom}
+                          imageFit="cover"
+                          cardColor="#050912"
+                          orientation="portrait"
+                          finish="glossy"
+                          cornerRadius={0.38}
+                          size={0.64}
+                          anchor="center"
+                          strapLength={0.26}
+                          strapColor="#132136"
+                          strapWidth={0.62}
+                          metal="silver"
+                          gravity={1}
+                          damping={0.55}
+                          elasticity={0.45}
+                          breeze={0.4}
+                          interactive={offset === 0}
+                          intro={!reducedMotion}
+                          className="team-lanyard__canvas"
+                        />
+                      </Suspense>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="team-carousel__controls">
+              <button
+                type="button"
+                className="team-carousel__btn"
+                onClick={() => shiftMember(-1)}
+                aria-label={t("portfolio_previous")}
+              >
+                {dir === "rtl" ? "→" : "←"}
+              </button>
+              <div className="team-carousel__dots">
+                {TEAM_MEMBERS.map((member, index) => (
+                  <button
+                    key={member.id}
+                    type="button"
+                    className={`team-carousel__dot ${
+                      index === activeMember ? "team-carousel__dot--active" : ""
+                    }`}
+                    onClick={() => setActiveMember(index)}
+                    aria-label={t(member.nameKey)}
+                    aria-current={index === activeMember ? "true" : undefined}
+                  />
+                ))}
               </div>
-            ))}
+              <button
+                type="button"
+                className="team-carousel__btn"
+                onClick={() => shiftMember(1)}
+                aria-label={t("portfolio_next")}
+              >
+                {dir === "rtl" ? "←" : "→"}
+              </button>
+            </div>
           </div>
         </div>
       </div>
