@@ -323,6 +323,33 @@ export function StaggeredMenu({
     toggleBtnRef.current?.focus({ preventScroll: true });
   }, [playClose, animateIcon, animateColor, animateText]);
 
+  // Swipe the panel toward its edge to close it.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return undefined;
+
+    let startX = null;
+
+    const onTouchStart = (event) => {
+      startX = event.touches[0]?.clientX ?? null;
+    };
+
+    const onTouchEnd = (event) => {
+      if (startX === null || !openRef.current) return;
+      const dx = (event.changedTouches[0]?.clientX ?? startX) - startX;
+      const towardEdge = resolvedPosition === "left" ? dx < -60 : dx > 60;
+      startX = null;
+      if (towardEdge) closeMenu();
+    };
+
+    panel.addEventListener("touchstart", onTouchStart, { passive: true });
+    panel.addEventListener("touchend", onTouchEnd, { passive: true });
+    return () => {
+      panel.removeEventListener("touchstart", onTouchStart);
+      panel.removeEventListener("touchend", onTouchEnd);
+    };
+  }, [closeMenu, resolvedPosition]);
+
   const toggleMenu = useCallback(() => {
     const target = !openRef.current;
     openRef.current = target;

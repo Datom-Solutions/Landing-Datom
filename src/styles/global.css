@@ -516,7 +516,6 @@ ol {
 /* ── Mobile performance: drop expensive backdrop blurs ── */
 
 @media (max-width: 1023px) {
-  .navbar--scrolled,
   .cap-feature {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;

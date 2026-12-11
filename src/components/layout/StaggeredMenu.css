@@ -81,16 +81,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  background: rgba(232, 236, 242, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  min-height: 46px;
+  background: #ffffff;
+  border: 0;
   cursor: pointer;
-  color: #0b111b;
-  padding: 8px;
+  color: #000000;
+  padding: 10px;
   line-height: 1;
   overflow: visible;
-  border-radius: var(--radius-pill);
+  border-radius: 50%;
 }
 
 .sm-toggle:focus-visible {
