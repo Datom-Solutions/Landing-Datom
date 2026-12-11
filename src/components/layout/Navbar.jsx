@@ -70,7 +70,7 @@ export function Navbar() {
       const tl = gsap.timeline({ delay: 0.2 });
 
       tl.fromTo(
-        [".navbar__brand", ".navbar__capsule", ".navbar__mobile"],
+        [".navbar__brand", ".navbar__capsule"],
         { opacity: 0, y: -90 },
         { opacity: 1, y: 0, duration: 1.15, stagger: 0.16, ease: "power3.out" }
       ).fromTo(
