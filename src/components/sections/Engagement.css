@@ -327,6 +327,12 @@
   height: 100%;
 }
 
+@media (max-width: 767px) {
+  .team-lanyard {
+    height: 320px;
+  }
+}
+
 /* ── Team HUD & Index ── */
 
 .team-card__hud {

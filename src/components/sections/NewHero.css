@@ -483,6 +483,7 @@
   .new-hero {
     min-height: 540px;
     padding: 0;
+    background-color: #000;
     background-image: url("../../assets/BG.jpg");
     background-size: cover;
     background-position: center bottom;
