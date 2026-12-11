@@ -38,18 +38,6 @@ export function Engagement() {
   const teamRef = useRef(null);
   const reducedMotion = useReducedMotion();
   const [showLanyards, setShowLanyards] = useState(false);
-  const [isMobile, setIsMobile] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(max-width: 767px)").matches
-  );
-
-  useEffect(() => {
-    const query = window.matchMedia("(max-width: 767px)");
-    const onChange = () => setIsMobile(query.matches);
-    query.addEventListener?.("change", onChange);
-    return () => query.removeEventListener?.("change", onChange);
-  }, []);
 
   // Mount the WebGL lanyards only when the team grid nears the viewport.
   useEffect(() => {
@@ -212,7 +200,7 @@ export function Engagement() {
                   strapImage={datom}
                   imageFit="cover"
                   cardColor="#050912"
-                  orientation={isMobile ? "landscape" : "portrait"}
+                  orientation="portrait"
                   finish="glossy"
                   cornerRadius={0.38}
                   size={0.64}

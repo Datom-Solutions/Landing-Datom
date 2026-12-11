@@ -328,8 +328,19 @@
 }
 
 @media (max-width: 767px) {
+  .engagement__team-grid {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .team-lanyard {
+    flex: 0 0 72vw;
     height: 320px;
+    scroll-snap-align: center;
   }
 }
 
