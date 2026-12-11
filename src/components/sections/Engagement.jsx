@@ -228,7 +228,8 @@ export function Engagement() {
                     style={{
                       zIndex: 10 - depth,
                       opacity: 1 - depth * 0.18,
-                      transform: `translateX(${offset * 26}px) scale(${1 - depth * 0.07})`,
+                      filter: depth === 0 ? "none" : `blur(${depth * 2.5}px)`,
+                      transform: `translateX(${offset * 64}px) scale(${1 - depth * 0.07})`,
                     }}
                     aria-hidden={offset !== 0}
                   >
