@@ -463,8 +463,6 @@ export function StaggeredMenu({
         </a>
 
         <div className="sm-header-actions">
-          {extraActions}
-
           <button
             ref={toggleBtnRef}
             className="sm-toggle"
@@ -543,6 +541,7 @@ export function StaggeredMenu({
                 <path d="M2.5 11.5L11.5 2.5M11.5 2.5H4.5M11.5 2.5V9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
+            {extraActions && <div className="sm-contact-actions">{extraActions}</div>}
           </div>
         </div>
       </aside>

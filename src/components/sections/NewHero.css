@@ -495,7 +495,7 @@
   }
 
   .new-hero .hero__content {
-    padding-top: clamp(6.5rem, 18vh, 8.5rem);
+    padding-top: clamp(5rem, 16vh, 7rem);
     padding-bottom: clamp(1.5rem, 5vh, 2.5rem);
     padding-inline: 1.25rem;
   }

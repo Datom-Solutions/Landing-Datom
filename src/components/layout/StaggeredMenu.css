@@ -335,6 +335,12 @@
   color: #0b111b;
 }
 
+.sm-contact-actions {
+  display: flex;
+  align-items: center;
+  margin-top: 0.35rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sm-toggle,
   .sm-panel-item {
