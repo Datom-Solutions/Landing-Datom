@@ -102,7 +102,6 @@ export function Solutions() {
       <div className="site-wrap">
         <div className="section-head">
           <div>
-            <span className="section-eyebrow font-mono">{t("sol_eyebrow")}</span>
             <h2 id="solutions-title" className="section-title">
               <BlurInText text={t("sol_h")} by="words" duration={0.65} stagger={0.045} />
             </h2>

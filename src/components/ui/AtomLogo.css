@@ -17,22 +17,4 @@
   object-fit: cover;
 }
 
-.brand-logo--animated img {
-  animation: brand-logo-breathe 6s ease-in-out infinite;
-}
 
-@keyframes brand-logo-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.08);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brand-logo--animated img {
-    animation: none;
-  }
-}

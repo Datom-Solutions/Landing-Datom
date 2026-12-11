@@ -163,8 +163,6 @@
   height: 6px;
   border-radius: 50%;
   background: #34d399;
-  box-shadow: 0 0 8px #34d399;
-  animation: pulse-glow 2s infinite ease-in-out;
 }
 
 .pulse-dot--sky {
@@ -175,11 +173,6 @@
 .pulse-dot--green {
   background: #34d399;
   box-shadow: 0 0 6px #34d399;
-}
-
-@keyframes pulse-glow {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
 }
 
 /* ─────────────────────────────────────────────────────────────

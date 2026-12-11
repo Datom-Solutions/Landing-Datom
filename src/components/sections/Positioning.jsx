@@ -148,7 +148,6 @@ export function Positioning() {
       <div className="site-wrap">
         <div className="section-head">
           <div>
-            <span className="section-eyebrow font-mono">{t("pos_v2_eyebrow")}</span>
             <h2 id="positioning-title" className="section-title">
               <BlurInText text={t("why_h")} by="words" duration={0.65} stagger={0.045} />
             </h2>

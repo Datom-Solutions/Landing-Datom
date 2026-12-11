@@ -28,14 +28,14 @@
   background: var(--cobalt);
   transform: scaleX(0);
   transform-origin: left center;
-  box-shadow: 0 0 14px rgba(59, 134, 247, 0.6);
+
   will-change: transform;
   transition: transform 0.1s linear;
 }
 
 .scroll-progress-bar:hover .scroll-progress-bar__fill {
   background: var(--cobalt-deep);
-  box-shadow: 0 0 18px rgba(59, 134, 247, 0.8);
+
 }
 
 .scroll-progress-bar:focus-visible {
@@ -43,7 +43,8 @@
 }
 
 .scroll-progress-bar:focus-visible .scroll-progress-bar__fill {
-  box-shadow: 0 0 0 4px rgba(59, 134, 247, 0.35);
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
 }
 
 /* Mobile: keep a subtle slim bar that doesn't compete with the navbar. */

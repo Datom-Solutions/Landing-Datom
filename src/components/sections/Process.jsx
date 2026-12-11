@@ -109,7 +109,6 @@ export function Process() {
       <div className="site-wrap">
         <div className="section-head">
           <div>
-            <span className="section-eyebrow font-mono">{t("proc_eyebrow")}</span>
             <h2 id="process-title" className="section-title">
               <BlurInText text={t("proc_h2")} by="words" duration={0.65} stagger={0.04} />
             </h2>

@@ -43,7 +43,7 @@ function ErpCrmMockup() {
         <div className="cap-erp__metric">
           <span className="cap-erp__metric-label font-mono">{isAr ? "وقت الاستجابة" : "DISPATCH LATENCY"}</span>
           <span className="cap-erp__metric-val font-display">1.8s</span>
-          <span className="cap-erp__metric-trend font-mono">⚡ 99.9%</span>
+          <span className="cap-erp__metric-trend font-mono">99.9%</span>
         </div>
         <div className="cap-erp__metric cap-erp__metric--hide-mobile">
           <span className="cap-erp__metric-label font-mono">{isAr ? "حالة الأسطول" : "FLEET STATUS"}</span>
@@ -414,7 +414,6 @@ export function Capabilities() {
       <div className="site-wrap">
         <div className="section-head">
           <div>
-            <span className="section-eyebrow font-mono">{t("cap_eyebrow")}</span>
             <h2 id="capabilities-title" className="section-title">
               <BlurInText text={t("cap_h")} by="words" duration={0.65} stagger={0.045} />
             </h2>

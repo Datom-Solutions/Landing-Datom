@@ -14,18 +14,18 @@ export const translations = {
 
   //Hero
   scroll_to_services: { en: "Scroll to our capabilities", ar: "انتقل إلى قدراتنا" },
-  h1_a: { en: "Data", ar: "البيانات" },
+  h1_a: { en: "Software", ar: "برمجيات" },
   h1_b: { en: "at its core.", ar: "في الصميم." },
-  proof_preview_value: { en: "UI PREVIEW", ar: "معاينة واجهة" },
-  proof_preview_label: { en: "DESIGN DIRECTION ONLY", ar: "توجّه تصميمي فقط" },
-  proof_scope_value: { en: "SCOPE", ar: "النطاق" },
-  proof_scope_label: { en: "AGREED IN WRITING", ar: "اتفاق مكتوب" },
+  proof_preview_value: { en: "UI preview", ar: "معاينة واجهة" },
+  proof_preview_label: { en: "Design direction only", ar: "توجّه تصميمي فقط" },
+  proof_scope_value: { en: "Scope", ar: "النطاق" },
+  proof_scope_label: { en: "Agreed in writing", ar: "اتفاق مكتوب" },
   lede: {
-    en: "Datom engineers custom software, digital platforms, AI automation and the systems your business runs on. We show you the design direction first — then decide together under a written agreement.",
+    en: "Datom designs and builds the web platforms, business systems and AI automation your company runs on. You see the design direction first, then we agree on the work in writing.",
     ar: "داتوم بنبني برمجيات مخصصة ومنصات رقمية وحلول ذكاء اصطناعي وأنظمة تشغيل لشركتك. بنعرضلك التوجّه التصميمي في الأول — وبعدها بنقرر سوا تحت اتفاق مكتوب.",
   },
   cta_start: { en: "Start a project", ar: "ابدأ مشروعك" },
-  cta_work: { en: "Explore capabilities", ar: "استكشف قدراتنا" },
+  cta_work: { en: "See what we build", ar: "استكشف قدراتنا" },
 
   // Live Interactive Sketch
   try_label: { en: "Test the engine: type your business name", ar: "جرّب المحرك: اكتب اسم شغلك" },
@@ -80,17 +80,17 @@ export const translations = {
 
   // Positioning Section (The Datom Thesis)
   pos_eyebrow: { en: "THE DATOM THESIS // STRATEGIC ENGINEERING", ar: "رؤية داتوم // هندسة استراتيجية حقيقية" },
-  pos_h: { en: "We don't just sell websites. We engineer long-term digital infrastructure.", ar: "مش مجرد بنبيع مواقع؛ بنبني البنية التحتية الرقمية لنمو شركتك." },
+  pos_h: { en: "We build more than websites. We build the digital foundation your business grows on.", ar: "مش مجرد بنبيع مواقع؛ بنبني البنية التحتية الرقمية لنمو شركتك." },
   pos_sub: {
-    en: "Datom operates as your dedicated technology partner, combining engineering discipline, business strategy, modern design, and enduring reliability.",
+    en: "Datom works as your technology partner, pairing engineering discipline with business sense, modern design and reliability that lasts.",
     ar: "داتوم شريكك التقني الدائم، بنجمع بين الانضباط الهندسي، والفهم التجاري، والتصميم العصري، والاستقرار طويل الأمد.",
   },
-  pos_f1_t: { en: "Strategic Architecture", ar: "هندسة برمجية استراتيجية" },
-  pos_f1_d: { en: "Every system is designed from the data model and operational workflow up, with performance, fault tolerance, and scalability in mind.", ar: "بنبني النظام من قواعد البيانات والمنطق التشغيلي، مع التركيز على الأداء والاستقرار وقابلية التوسع." },
-  pos_f3_t: { en: "Design Preview Before Commitment", ar: "معاينة تصميم قبل أي التزام" },
-  pos_f3_d: { en: "See a UI design preview built for your business under agreed conditions. It shows layout and visual direction, not a live system — so you decide with clear expectations.", ar: "هتشوف معاينة تصميم واجهة مصممة لبيزنسك بشروط متفق عليها. بتوضح الشكل والتوجّه البصري، مش نظام شغال — عشان تاخد قرارك بتوقعات واضحة." },
-  pos_f4_t: { en: "Direct Engineer Access", ar: "تواصل مباشر مع المهندسين" },
-  pos_f4_d: { en: "Collaborate directly with our founders and senior engineers building your platform. Zero account-manager middlemen.", ar: "تواصل مباشر مع المؤسسين ومهندسي الأنظمة اللي بيكتبوا الكود، بدون وسطاء مبيعات." },
+  pos_f1_t: { en: "Architecture that scales", ar: "هندسة برمجية استراتيجية" },
+  pos_f1_d: { en: "Every system starts with your data model and how the work actually flows, then gets built for speed, uptime and growth.", ar: "بنبني النظام من قواعد البيانات والمنطق التشغيلي، مع التركيز على الأداء والاستقرار وقابلية التوسع." },
+  pos_f3_t: { en: "See the design before you commit", ar: "معاينة تصميم قبل أي التزام" },
+  pos_f3_d: { en: "You get a UI preview made for your business under agreed terms. It shows layout and direction, not a live system, so you decide with clear expectations.", ar: "هتشوف معاينة تصميم واجهة مصممة لبيزنسك بشروط متفق عليها. بتوضح الشكل والتوجّه البصري، مش نظام شغال — عشان تاخد قرارك بتوقعات واضحة." },
+  pos_f4_t: { en: "Talk to the engineers", ar: "تواصل مباشر مع المهندسين" },
+  pos_f4_d: { en: "You work directly with the founders and senior engineers building your platform. No account-manager middlemen.", ar: "تواصل مباشر مع المؤسسين ومهندسي الأنظمة اللي بيكتبوا الكود، بدون وسطاء مبيعات." },
 
   // Solutions Matrix
   sol_p1_from: { en: "Manual Spreadsheets & Disjointed Pipelines", ar: "فوضى الإكسيل والطلبات الضائعة" },
@@ -147,6 +147,30 @@ export const translations = {
   w3_date: { en: "DECEMBER 2025", ar: "ديسمبر ٢٠٢٥" },
   w4_date: { en: "JANUARY 2026", ar: "يناير ٢٠٢٦" },
   w5_date: { en: "SEPTEMBER 2025", ar: "سبتمبر ٢٠٢٥" },
+  w6_tag: { en: "Health platform", ar: "منصة صحية" },
+  w6_alt: { en: "MediLink health app website", ar: "موقع تطبيق MediLink الصحي" },
+  w6_p: {
+    en: "Arabic-first health record app. Keep reports, prescriptions and appointments in one place, and share them with a doctor through a QR permission you control.",
+    ar: "تطبيق عربي للسجل الصحي: احفظ التقارير والوصفات والمواعيد في مكان واحد، وشاركها مع طبيبك عبر صلاحية QR تتحكم فيها أنت.",
+  },
+  w7_tag: { en: "CRM & operations", ar: "إدارة العمليات" },
+  w7_alt: { en: "Data Power CRM login portal", ar: "بوابة تسجيل الدخول لنظام Data Power" },
+  w7_p: {
+    en: "Production order management CRM with a secure sign-in portal.",
+    ar: "نظام CRM لإدارة طلبات الإنتاج مع بوابة دخول آمنة.",
+  },
+  w8_tag: { en: "AI education", ar: "تعليم بالذكاء الاصطناعي" },
+  w8_alt: { en: "Nabe3 AI education app website", ar: "موقع تطبيق نابغ التعليمي" },
+  w8_p: {
+    en: "AI study companion with instant explanations, photo-based problem solving and progress tracking, plus Android and web downloads.",
+    ar: "رفيق دراسي بالذكاء الاصطناعي: شرح فوري، وحل الأسئلة من الصور، ومتابعة التقدم، مع تحميل لأندرويد والويب.",
+  },
+  w9_tag: { en: "E-commerce", ar: "متجر إلكتروني" },
+  w9_alt: { en: "weels1980 clothing store website", ar: "متجر weels1980 للملابس" },
+  w9_p: {
+    en: "Online clothing storefront for weels1980.",
+    ar: "متجر إلكتروني للملابس لعلامة weels1980.",
+  },
 
   // Process / Roadmap (MotionPath Waypoints)
   proc_h: { en: "Delivery Protocol", ar: "بروتوكول التنفيذ والتسليم" },
@@ -275,62 +299,62 @@ export const translations = {
   pos_v2_eyebrow: { en: "01 / THE DATOM THESIS", ar: "٠١ / رؤية داتوم" },
   cap_eyebrow: { en: "02 / CAPABILITIES", ar: "٠٢ / قدراتنا" },
   cap_h: {
-    en: "Engineering for the whole business.",
+    en: "One team for the whole stack.",
     ar: "هندسة لكل أجزاء شغلك.",
   },
   cap_sub: {
-    en: "From first idea to production systems and ongoing support, Datom covers the technology your operation depends on.",
+    en: "From the first sketch to production and support, Datom looks after the technology your business depends on.",
     ar: "من أول فكرة لأنظمة شغالة ودعم مستمر، داتوم بتغطّي التقنية اللي شغلك بيعتمد عليها.",
   },
   cap1_t: { en: "Software Engineering", ar: "هندسة البرمجيات" },
   cap1_p: {
-    en: "Custom software, web and mobile applications built around your workflows, with clean APIs and maintainable code.",
+    en: "Custom web and mobile software built around how you actually work, with clean APIs and code your team can maintain.",
     ar: "برمجيات مخصصة وتطبيقات ويب وموبايل مبنية على طريقة شغلك، بواجهات برمجية واضحة وكود قابل للصيانة.",
   },
   cap2_t: { en: "Digital Products", ar: "المنتجات الرقمية" },
   cap2_p: {
-    en: "Websites, SaaS platforms, commerce experiences and business dashboards designed for speed and clarity.",
+    en: "Websites, SaaS platforms, online stores and dashboards made for speed and clarity.",
     ar: "مواقع ومنصات SaaS ومتاجر ولوحات بيانات مصممة للسرعة والوضوح.",
   },
   cap3_t: { en: "AI & Automation", ar: "الذكاء الاصطناعي والأتمتة" },
   cap3_p: {
-    en: "Practical AI integrations and automated pipelines that remove repetitive manual work.",
+    en: "Practical AI features and automated pipelines that take repetitive work off your plate.",
     ar: "دمج عملي للذكاء الاصطناعي وأتمتة للعمليات بيقلّل الشغل اليدوي المتكرر.",
   },
   cap4_t: { en: "Business Systems", ar: "أنظمة الأعمال" },
   cap4_p: {
-    en: "ERP, CRM, booking engines, dispatch and inventory portals that connect daily operations.",
+    en: "ERP, CRM, booking, dispatch and inventory tools that keep daily operations in one place.",
     ar: "أنظمة ERP و CRM وحجز وتوزيع ومخزون بتربط العمليات اليومية في مكان واحد.",
   },
   cap5_t: { en: "Cloud & Integrations", ar: "السحابة والربط البرمجي" },
   cap5_p: {
-    en: "Cloud deployment, API integrations and infrastructure chosen for reliability and scale.",
+    en: "Cloud hosting, API connections and infrastructure picked for reliability and room to grow.",
     ar: "استضافة سحابية وربط واجهات برمجية وبنية تحتية مختارة للاستقرار والتوسع.",
   },
   cap6_t: { en: "Continuous Engineering", ar: "هندسة مستمرة" },
   cap6_p: {
-    en: "Monitoring, security updates and small feature tweaks under a clear written agreement; larger features are quoted separately.",
+    en: "Monitoring, security updates and small improvements under a clear written agreement. Bigger features get their own quote.",
     ar: "متابعة مستمرة، وتحديثات أمان، وتعديلات بسيطة في الميزات تحت اتفاق مكتوب وواضح؛ أما الميزات الكبيرة فبيتم تسعيرها بشكل منفصل.",
   },
 
   sol_eyebrow: { en: "03 / SOLUTIONS", ar: "٠٣ / حلولنا" },
-  sol_h: { en: "From friction to flow.", ar: "من التعقيد إلى التدفق." },
+  sol_h: { en: "Less friction. More flow.", ar: "من التعقيد إلى التدفق." },
   sol_sub: {
-    en: "We translate real operational problems into systems people can actually use.",
+    en: "We turn real operational problems into systems your people actually enjoy using.",
     ar: "بنحوّل مشاكل تشغيلية حقيقية لأنظمة الناس تقدر تستخدمها فعلياً.",
   },
   sol_p4_from: { en: "Scattered Data & Manual Reporting", ar: "بيانات مشتتة وتقارير يدوية" },
   sol_p4_to: { en: "Live Dashboards & One Source of Truth", ar: "لوحات حية ومصدر بيانات واحد" },
 
   work_eyebrow: { en: "05 / SELECTED WORK", ar: "٠٥ / أعمال مختارة" },
-  work_h2: { en: "Work we've shipped.", ar: "أعمال نفّذناها." },
+  work_h2: { en: "Systems we've shipped.", ar: "أعمال نفّذناها." },
   work_sub2: {
-    en: "Real systems we built, shared with the permission of the people who own them.",
+    en: "Real products we built, shared with permission from the people who own them.",
     ar: "أنظمة حقيقية بنيناها، معروضة بإذن أصحابها.",
   },
 
   proc_eyebrow: { en: "04 / PROCESS", ar: "٠٤ / المنهجية" },
-  proc_h2: { en: "A clear path from preview to production.", ar: "طريق واضح من المعاينة للإنتاج." },
+  proc_h2: { en: "From first preview to production.", ar: "طريق واضح من المعاينة للإنتاج." },
 
   why_eyebrow: { en: "05 / WHY DATOM", ar: "٠٥ / ليه داتوم" },
   why_h: { en: "A technology partner, not a vendor.", ar: "شريك تقني، مش مجرد مورّد." },
@@ -338,12 +362,12 @@ export const translations = {
   eng_eyebrow: { en: "06 / ENGAGEMENT", ar: "٠٦ / التعاقد" },
   eng_h: { en: "Two ways to work together.", ar: "طريقتين للعمل مع بعض." },
   eng_sub: {
-    en: "Choose full handover after delivery, or keep us as your continuous engineering team.",
+    en: "Take full handover when we're done, or keep us as your engineering team.",
     ar: "اختار تسليم كامل بعد التنفيذ، أو خلّينا فريقك الهندسي الدائم.",
   },
-  team_h2: { en: "The people you work with.", ar: "الناس اللي هتشتغل معاهم." },
+  team_h2: { en: "The people you'll work with.", ar: "الناس اللي هتشتغل معاهم." },
   team_sub2: {
-    en: "Direct access to the founders and engineers building your product. No account-manager middlemen.",
+    en: "Talk directly to the founders and engineers building your product. No middlemen.",
     ar: "تواصل مباشر مع المؤسسين والمهندسين اللي بيبنوا منتجك، بدون وسطاء.",
   },
   team_lanyard_hint: { en: "DRAG · CLICK TO FLIP", ar: "اسحب · اضغط للقلب" },
@@ -352,13 +376,13 @@ export const translations = {
   con_h2: { en: "Let's design your preview.", ar: "خلّينا نصمّم معاينتك." },
 
   visual_preview: { en: "PREVIEW ENVIRONMENT", ar: "بيئة المعاينة" },
-  visual_live: { en: "LIVE SYSTEM", ar: "نظام حي" },
+  visual_live: { en: "Live system", ar: "نظام حي" },
   visual_metric1: { en: "Workflows", ar: "سير العمل" },
   visual_metric2: { en: "Tasks routed", ar: "مهام موزّعة" },
   visual_metric3: { en: "Uptime", ar: "الاستقرار" },
   visual_activity: { en: "Activity", ar: "النشاط" },
-  visual_module: { en: "Operations overview · illustrative", ar: "نظرة على العمليات · عرض توضيحي" },
-  visual_caption: { en: "Sample interface — numbers shown for demonstration only.", ar: "واجهة نموذجية — الأرقام المعروضة للتوضيح فقط." },
+  visual_module: { en: "Operations overview · sample", ar: "نظرة على العمليات · عرض توضيحي" },
+  visual_caption: { en: "Sample interface. Numbers are illustrative only.", ar: "واجهة نموذجية — الأرقام المعروضة للتوضيح فقط." },
 };
 
 export const WHATSAPP_NUMBER = "+20 10 1656 7186";

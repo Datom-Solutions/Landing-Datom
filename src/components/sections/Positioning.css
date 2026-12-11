@@ -68,7 +68,7 @@
 .positioning-card:hover {
   transform: translateY(-4px);
   border-color: var(--cobalt);
-  box-shadow: 0 20px 40px rgba(59, 134, 247, 0.09);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
 }
 
 .positioning-card__head {

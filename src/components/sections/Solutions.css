@@ -33,7 +33,7 @@
 .solution-card:hover {
   transform: translateY(-3px);
   border-color: var(--cobalt);
-  box-shadow: 0 16px 36px rgba(59, 134, 247, 0.08);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
 }
 
 @media (min-width: 900px) {

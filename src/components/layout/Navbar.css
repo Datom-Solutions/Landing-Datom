@@ -51,7 +51,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 0 8px rgba(59, 134, 247, 0.45));
   transition: transform var(--dur-base) var(--ease-out);
 }
 

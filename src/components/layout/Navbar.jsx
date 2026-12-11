@@ -59,10 +59,17 @@ export function Navbar() {
     () => {
       if (reducedMotion || !navRef.current) return;
 
-      gsap.fromTo(
-        [".navbar__brand", ".navbar__dock"],
-        { opacity: 0, y: -16 },
-        { opacity: 1, y: 0, duration: 0.75, stagger: 0.1, ease: "power3.out", delay: 0.1 }
+      const tl = gsap.timeline({ delay: 0.2 });
+
+      tl.fromTo(
+        [".navbar__brand", ".navbar__capsule", ".navbar__mobile"],
+        { opacity: 0, y: -90 },
+        { opacity: 1, y: 0, duration: 1.15, stagger: 0.16, ease: "power3.out" }
+      ).fromTo(
+        ".navbar__logo-glyph",
+        { opacity: 0, rotate: -25, scale: 0.8 },
+        { opacity: 1, rotate: 0, scale: 1, duration: 1.25, ease: "power3.out" },
+        "-=0.75"
       );
     },
     { scope: navRef, dependencies: [reducedMotion], revertOnUpdate: true }

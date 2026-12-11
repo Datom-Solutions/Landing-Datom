@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { LanguageProvider } from "./context/LanguageContext";
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
-import { Hero } from "./components/sections/Hero";
 import { Positioning } from "./components/sections/Positioning";
 import { Capabilities } from "./components/sections/Capabilities";
 import { Solutions } from "./components/sections/Solutions";
@@ -10,10 +9,10 @@ import { Process } from "./components/sections/Process";
 import { Work } from "./components/sections/Work";
 import { Engagement } from "./components/sections/Engagement";
 import { Contact } from "./components/sections/Contact";
-import { DigitalInfrastructureScene } from "./components/webgl/DigitalInfrastructureScene";
 import { ScrollIndicator } from "./components/ui/ScrollIndicator";
 import { ScrollSmoother, ScrollTrigger } from "./animations/gsapConfig";
 import { useReducedMotion } from "./hooks/useReducedMotion";
+import { NewHero } from "./components/sections/NewHero";
 
 import "./styles/global.css";
 
@@ -75,9 +74,6 @@ function AppContent() {
       {/* Brand-integrated Scroll Progress Indicator */}
       <ScrollIndicator reducedMotion={reducedMotion} />
 
-      {/* Cinematic WebGL Infrastructure Background */}
-      <DigitalInfrastructureScene />
-
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
@@ -89,7 +85,8 @@ function AppContent() {
       <div id="smooth-wrapper" ref={wrapperRef}>
         <div id="smooth-content" ref={contentRef}>
           <main id="main-content" tabIndex={-1}>
-            <Hero />
+            {/* <Hero /> */}
+            <NewHero/>
             <Positioning />
             <Capabilities />
             <Solutions />

@@ -7,7 +7,7 @@
 :root {
   /* ── Surfaces ── */
   --navy-950: #070b12;
-  --navy-900: #0b111b;
+  --navy-900: #000000;
   --navy-850: #111b28;
   --navy-800: #172434;
   --navy-700: #223349;
@@ -86,9 +86,9 @@
   --cyan-border: rgba(168, 201, 255, 0.28);
 
   /* ── Type ── */
-  --font-display: "Expose", "General Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Space Grotesk", "Expose", "General Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: "General Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --font-ar: "IBM Plex Sans Arabic", "General Sans", sans-serif;
   --font-body-ar: var(--font-ar);
 
