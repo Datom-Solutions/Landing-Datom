@@ -158,6 +158,19 @@ export function Navbar() {
 
         {/* Mobile controls */}
         <div className="navbar__mobile">
+          <nav className="navbar__mobile-nav" aria-label={t("nav_primary")}>
+            {navLinks.slice(0, 2).map(({ link, label }) => (
+              <a
+                key={link}
+                href={link}
+                className={`navbar__mobile-link ${
+                  activeLink === link ? "navbar__mobile-link--active" : ""
+                }`}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
           <StaggeredMenu
             key={dir}
             items={[...navLinks, { link: "#contact", label: t("nav_contact") }]}

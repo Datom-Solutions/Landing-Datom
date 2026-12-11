@@ -79,6 +79,7 @@ export function Work() {
                   alt=""
                   className="work-card__shot"
                   loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
                 />
 
                 <div className="work-card__info">

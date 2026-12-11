@@ -225,7 +225,37 @@
 .navbar__mobile {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
+}
+
+.navbar__mobile-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.navbar__mobile-link {
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--radius-pill);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.navbar__mobile-link:hover,
+.navbar__mobile-link--active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+@media (max-width: 380px) {
+  .navbar__mobile-link {
+    padding-inline: 0.4rem;
+    font-size: 0.68rem;
+  }
 }
 
 @media (min-width: 1024px) {

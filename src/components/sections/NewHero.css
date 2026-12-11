@@ -482,13 +482,21 @@
 @media (max-width: 767px) {
   .new-hero {
     min-height: 540px;
-    padding: 8px;
+    padding: 0;
+    background-image: url("../../assets/BG.jpg");
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+  }
+
+  .new-hero .hero__shape {
+    display: none;
   }
 
   .new-hero .hero__content {
-    padding-top: calc(var(--cut-top) + 0.85rem);
-    padding-bottom: calc(var(--cut-bottom) + 0.85rem);
-    padding-inline: 1rem;
+    padding-top: clamp(5rem, 16vh, 7rem);
+    padding-bottom: clamp(1.5rem, 5vh, 2.5rem);
+    padding-inline: 1.25rem;
   }
 
   .new-hero__title {
