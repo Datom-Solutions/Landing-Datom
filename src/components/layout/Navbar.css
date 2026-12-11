@@ -231,7 +231,31 @@
 .navbar__mobile-nav {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+@media (max-width: 1023px) {
+  .navbar {
+    height: auto;
+  }
+
+  .navbar__inner {
+    flex-wrap: wrap;
+    padding-block: 0.55rem;
+    row-gap: 0.4rem;
+  }
+
+  .navbar__mobile-nav {
+    order: 3;
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .navbar__mobile-nav {
+    display: none;
+  }
 }
 
 .navbar__mobile-link {
