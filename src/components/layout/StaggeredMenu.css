@@ -85,14 +85,14 @@
   height: 46px;
   min-width: 46px;
   min-height: 46px;
-  background: #ffffff;
+  background: transparent;
   border: 0;
   cursor: pointer;
-  color: #000000;
+  color: #ffffff;
   padding: 10px;
   line-height: 1;
   overflow: visible;
-  border-radius: 50%;
+  border-radius: 8px;
 }
 
 .sm-toggle:focus-visible {
