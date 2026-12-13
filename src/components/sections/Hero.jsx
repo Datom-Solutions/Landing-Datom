@@ -7,6 +7,7 @@ import { TextType } from '../reactbits/TextType.jsx';
 import { AtomLogo } from '../ui/AtomLogo';
 import { GlowBorder } from '../ui/GlowBorder';
 import GradientASCII from '../reactbits/HeroBG.jsx';
+import { useLiteMode } from '../../hooks/usePerformanceMode';
 import './Hero.css';
 
 export function Hero() {
@@ -14,6 +15,7 @@ export function Hero() {
   const heroRef = useRef(null);
   const visualRef = useRef(null);
   const reducedMotion = useReducedMotion();
+  const liteMode = useLiteMode();
 
   // Mouse tilt interaction on desktop
   useEffect(() => {
@@ -228,6 +230,8 @@ export function Hero() {
           scrambleRadius={0.12}
           clickEffect="wave"
           intro
+          paused={liteMode}
+          dpr={liteMode ? 0.8 : undefined}
           lightMode={false}
         />
       </div>

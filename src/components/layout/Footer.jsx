@@ -4,6 +4,7 @@ import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useNearViewport } from '../../hooks/useNearViewport';
+import { useLiteMode } from '../../hooks/usePerformanceMode';
 import TechText from '../reactbits/TechText_footer';
 
 import './Footer.css';
@@ -20,10 +21,16 @@ const SOCIAL_CHANNELS = [
 
 function FooterHorizonGrid() {
   const containerRef = useRef(null);
-  const ready = useNearViewport(containerRef, '700px 0px');
+  const liteMode = useLiteMode();
+  const nearViewport = useNearViewport(containerRef, '700px 0px');
+  const ready = nearViewport && !liteMode;
 
   return (
-    <div ref={containerRef} className="footer-horizon" aria-hidden="true">
+    <div
+      ref={containerRef}
+      className={`footer-horizon${liteMode ? ' footer-horizon--static' : ''}`}
+      aria-hidden="true"
+    >
       {ready ? (
         <Suspense fallback={null}>
           <AcidSquares
