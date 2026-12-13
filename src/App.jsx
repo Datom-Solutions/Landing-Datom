@@ -14,6 +14,7 @@ import { DigitalInfrastructureScene } from './components/webgl/DigitalInfrastruc
 import { ScrollIndicator } from './components/ui/ScrollIndicator';
 import { ScrollSmoother, ScrollTrigger } from './animations/gsapConfig';
 import { useReducedMotion } from './hooks/useReducedMotion';
+import { useLiteMode } from './hooks/usePerformanceMode';
 
 import './styles/global.css';
 
@@ -23,10 +24,13 @@ function AppContent() {
   const contentRef = useRef(null);
   const smootherRef = useRef(null);
   const reducedMotion = useReducedMotion();
+  const liteMode = useLiteMode();
 
-  // Initialize GSAP ScrollSmoother before child effects wire up ScrollTriggers
+  // Initialize GSAP ScrollSmoother before child effects wire up ScrollTriggers.
+  // Native scrolling is meaningfully faster on touch devices and WebKit, so the
+  // smoother is reserved for full-power desktop browsers.
   useLayoutEffect(() => {
-    if (reducedMotion || typeof window === 'undefined') return undefined;
+    if (reducedMotion || liteMode || typeof window === 'undefined') return undefined;
     if (!wrapperRef.current || !contentRef.current) return undefined;
 
     const isTouch = window.matchMedia?.('(hover: none) and (pointer: coarse)').matches ?? false;
@@ -67,7 +71,7 @@ function AppContent() {
       smootherRef.current = null;
       smoother.kill();
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, liteMode]);
 
   return (
     <div className="app-container">

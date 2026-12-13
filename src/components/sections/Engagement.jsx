@@ -4,6 +4,7 @@ import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useNearViewport } from '../../hooks/useNearViewport';
+import { useLiteMode } from '../../hooks/usePerformanceMode';
 import { BlurInText } from '../ui/BlurInText';
 import datom from '../../assets/datom-logo.png';
 import { TEAM_MEMBERS } from '../../data/team';
@@ -68,7 +69,9 @@ export function Engagement() {
   const modelsRef = useRef(null);
   const teamRef = useRef(null);
   const reducedMotion = useReducedMotion();
-  const heavyReady = useNearViewport(sectionRef, '900px 0px');
+  const liteMode = useLiteMode();
+  const nearViewport = useNearViewport(sectionRef, '900px 0px');
+  const heavyReady = nearViewport && !liteMode;
 
   useGSAP(
     () => {

@@ -445,6 +445,7 @@ const GradientASCII = ({
   scrambleRadius = 0.1,
   clickEffect = 'wave',
   intro = true,
+  paused = false,
   lightMode = false,
   fontFamily = DEFAULT_FONT,
   dpr,
@@ -480,6 +481,7 @@ const GradientASCII = ({
     scrambleRadius: clamp(scrambleRadius, 0.02, 0.4),
     clickEffect: CLICK_EFFECTS[clickEffect] ?? 1,
     intro,
+    paused,
     lightMode,
     fontFamily: fontFamily || DEFAULT_FONT,
     dpr,
@@ -536,7 +538,9 @@ const GradientASCII = ({
       return rgb;
     };
 
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const reduce =
+      settingsRef.current.paused ||
+      (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
     const view = { width: 1, height: 1, ratio: 1 };
     const ramp = new Float32Array(MAX_COLORS * 3);
     const clickData = new Float32Array(MAX_CLICKS * 4);

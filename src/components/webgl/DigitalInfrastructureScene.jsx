@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Renderer, Camera, Transform, Program, Mesh, Plane, Geometry } from 'ogl';
 import { ScrollTrigger } from '../../animations/gsapConfig';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useLiteMode } from '../../hooks/usePerformanceMode';
 import './DigitalInfrastructureScene.css';
 
 /**
@@ -89,10 +90,11 @@ function isProgramValid(gl, program) {
 export function DigitalInfrastructureScene() {
   const containerRef = useRef(null);
   const reducedMotion = useReducedMotion();
+  const liteMode = useLiteMode();
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || reducedMotion) return undefined;
+    if (!container || reducedMotion || liteMode) return undefined;
 
     let animId = null;
     let isVisible = true;
@@ -321,7 +323,9 @@ export function DigitalInfrastructureScene() {
     document.addEventListener('visibilitychange', onVisibilityChange);
 
     // ── Render Loop (Frame-paced & delta-normalized for 30/60/120Hz parity) ──
-    const minFrameMs = isMobile ? 32 : isLowPower ? 24 : 15;
+    // The background is decorative: 30fps is enough and avoids competing with
+    // scroll compositing on high-refresh displays.
+    const minFrameMs = 1000 / 30;
     let lastTime = 0;
     let prevLinkCount = maxLinks;
 
@@ -411,9 +415,16 @@ export function DigitalInfrastructureScene() {
       document.removeEventListener('visibilitychange', onVisibilityChange);
       disposeResources();
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, liteMode]);
 
-  if (reducedMotion) return null;
+  if (reducedMotion || liteMode) {
+    return (
+      <div
+        className="digital-infrastructure-scene digital-infrastructure-scene--static"
+        aria-hidden="true"
+      />
+    );
+  }
 
   return <div ref={containerRef} className="digital-infrastructure-scene" aria-hidden="true" />;
 }

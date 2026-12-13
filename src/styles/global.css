@@ -516,6 +516,36 @@ ol {
   animation: status-pulse 2.8s ease-in-out infinite;
 }
 
+/* ── Lite performance tier ──
+   Phones, WebKit/Safari and low-power devices skip the full-screen blend
+   layer and backdrop blur, both of which force expensive per-frame
+   compositing while scrolling. */
+html[data-perf='light'] #smooth-content {
+  will-change: auto;
+}
+
+html[data-perf='light'] body::before {
+  mix-blend-mode: normal;
+  opacity: 0.015;
+}
+
+html[data-perf='light'] *,
+html[data-perf='light'] *::before,
+html[data-perf='light'] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-perf='light'] .hero__glow {
+  filter: blur(36px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-perf='light'] {
+    scroll-behavior: smooth;
+  }
+}
+
 /* ── Reduced motion ── */
 
 @media (prefers-reduced-motion: reduce) {
