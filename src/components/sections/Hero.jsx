@@ -134,6 +134,22 @@ export function Hero() {
           '-=0.4',
         );
 
+      // ── Premium Atmosphere Intro ──
+      gsap.fromTo(
+        '.hero__atmosphere',
+        { opacity: 0, scale: 1.02 },
+        { opacity: 1, scale: 1, duration: 1.2, ease: 'power2.out' },
+        0,
+      );
+
+      // Subtle background particles fade in
+      gsap.fromTo(
+        '.hero__atmosphere canvas',
+        { opacity: 0, filter: 'blur(2px)' },
+        { opacity: 1, filter: 'blur(0px)', duration: 1.5, ease: 'power2.out' },
+        0.2,
+      );
+
       // ── Scroll-Linked Parallax Architecture ──
       const mm = gsap.matchMedia();
       mm.add('(min-width: 900px)', () => {
