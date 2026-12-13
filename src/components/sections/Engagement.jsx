@@ -221,7 +221,7 @@ export function Engagement() {
         <div className="engagement__team" id="team">
           <div className="engagement__team-head">
             <div>
-              <span className="section-eyebrow font-mono">06 / LEADERSHIP &amp; SYSTEMS</span>
+              <span className="section-eyebrow font-mono">{t('team_section_eyebrow')}</span>
               <h3 className="font-display">{t('team_h2')}</h3>
             </div>
             <p>{t('team_sub2')}</p>

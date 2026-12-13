@@ -415,6 +415,7 @@ export const translations = {
   why_h: { en: 'A technology partner, not a vendor.', ar: 'شريك تقني، مش مجرد مورّد.' },
 
   eng_eyebrow: { en: '06 / ENGAGEMENT', ar: '٠٦ / التعاقد' },
+  team_section_eyebrow: { en: '06 / LEADERSHIP & SYSTEMS', ar: '٠٦ / القيادة والأنظمة' },
   eng_h: { en: 'Two ways to work together.', ar: 'طريقتين للعمل مع بعض.' },
   eng_sub: {
     en: 'Choose full handover after delivery, or keep us as your continuous engineering team.',
