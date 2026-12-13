@@ -28,13 +28,29 @@ test('public/_headers enforces a strict, same-origin content security policy', (
   assert.match(headers, /Permissions-Policy: [^\n]*microphone=\(\)/);
   assert.match(headers, /Permissions-Policy: [^\n]*geolocation=\(\)/);
 
-  // HTML must revalidate; hashed assets may be cached forever.
+  // HTML must revalidate; hashed assets may be cached forever. Rules are
+  // path-scoped because Pages concatenates every matching block, so a global
+  // Cache-Control would conflict with the immutable asset rule.
+  assert.doesNotMatch(
+    headers,
+    /^\/\*\n\s+Cache-Control:/m,
+    'the global block must not set Cache-Control',
+  );
   assert.match(
     headers,
-    /\/\*\n\s+Cache-Control: public, max-age=0, must-revalidate/,
+    /^\/\n\s+Cache-Control: public, max-age=0, must-revalidate/m,
     'HTML responses must not be cached',
   );
-  assert.match(headers, /\/assets\/\*\n\s+Cache-Control: public, max-age=31536000, immutable/);
+  assert.match(
+    headers,
+    /^\/index\.html\n\s+Cache-Control: public, max-age=0, must-revalidate/m,
+    'index.html must not be cached',
+  );
+  assert.match(
+    headers,
+    /^\/assets\/\*\n\s+Cache-Control: public, max-age=31536000, immutable/m,
+    'hashed assets must be immutable',
+  );
 });
 
 test('the built-in CSP meta policy never allows unsafe script execution', () => {
