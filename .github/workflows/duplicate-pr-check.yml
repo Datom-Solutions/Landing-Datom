@@ -62,11 +62,12 @@ jobs:
           echo "Checking for duplicates by @${author}..."
 
           # Get recent closed PRs by same author from the same repository (not forks)
+          jq_query='.[] | select(.merged_at == null and .head.repo.full_name == "'"${repo}"'") | "\(.number) \(.head.sha) \(.title)"'
           closed_prs=$(gh api \
             --paginate \
             -H "Accept: application/vnd.github+json" \
             "repos/${repo}/pulls?state=closed&author=${author}&per_page=20" \
-            --jq '.[] | select(.merged_at == null and .head.repo.full_name == "'"${repo}"'") | "\(.number) \(.head.sha) \(.title)"')
+            --jq "${jq_query}")
 
           if [[ -z "$closed_prs" ]]; then
             echo "No recent closed PRs by this author"
