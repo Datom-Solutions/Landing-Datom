@@ -201,8 +201,8 @@ export const translations = {
   },
   s2_h: { en: 'Alignment Session', ar: 'جلسة تحديد الرؤية' },
   s2_p: {
-    en: 'Scheduled at your convenience in Alexandria or remotely anywhere in the world to align on product architecture.',
-    ar: 'بميعاد يناسبك في الإسكندرية أو عن بُعد من أي مكان في العالم عشان نتفق على هيكلة المنتج.',
+    en: 'Scheduled at your convenience remotely anywhere in the world to align on product architecture.',
+    ar: 'بميعاد يناسبك عن بُعد من أي مكان في العالم عشان نتفق على هيكلة المنتج.',
   },
   s3_h: { en: 'We Design Your UI Preview', ar: 'بنصمّم معاينة واجهتك' },
   s3_p: {
@@ -319,8 +319,8 @@ export const translations = {
   r_mail: { en: 'Direct Dispatch Email', ar: 'البريد الإلكتروني' },
   r_where: { en: 'Coordinates', ar: 'الموقع' },
   r_where_v: {
-    en: 'Alexandria · Working with clients worldwide',
-    ar: 'الإسكندرية · نعمل مع عملاء حول العالم',
+    en: 'Working with clients worldwide',
+    ar: 'نعمل مع عملاء حول العالم',
   },
   r_social: { en: 'Network', ar: 'الشبكات' },
 
@@ -425,7 +425,7 @@ export const translations = {
     en: 'Direct access to the founders and engineers building your product. No account-manager middlemen.',
     ar: 'تواصل مباشر مع المؤسسين والمهندسين اللي بيبنوا منتجك، بدون وسطاء.',
   },
-  team_lanyard_hint: { en: 'DRAG · CLICK TO FLIP', ar: 'اسحب · اضغط للقلب' },
+  team_lanyard_hint: { en: '', ar: '' },
 
   con_eyebrow: { en: '07 / START', ar: '٠٧ / ابدأ' },
   con_h2: { en: "Let's design your preview.", ar: 'خلّينا نصمّم معاينتك.' },
