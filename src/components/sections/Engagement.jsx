@@ -40,6 +40,9 @@ const MODELS = [
 function ModelBody({ model, t }) {
   return (
     <>
+      <span className="engagement-card__watermark font-display" aria-hidden="true">
+        {model.number}
+      </span>
       <div className="engagement-card__top">
         <div className="engagement-card__tags">
           <span className="engagement-card__badge font-mono">{t(model.badgeKey)}</span>
@@ -173,7 +176,10 @@ export function Engagement() {
 
             if (!heavyReady) {
               return (
-                <article key={model.number} className="engagement-card engagement-card--no-frame">
+                <article
+                  key={model.number}
+                  className="engagement-card engagement-card--no-frame engagement-card--accent"
+                >
                   <ModelBody model={model} t={t} />
                 </article>
               );
@@ -183,13 +189,13 @@ export function Engagement() {
               <Suspense
                 key={model.number}
                 fallback={
-                  <article className="engagement-card engagement-card--no-frame">
+                  <article className="engagement-card engagement-card--no-frame engagement-card--accent">
                     <ModelBody model={model} t={t} />
                   </article>
                 }
               >
                 <ReflectiveCard
-                  className="engagement-card engagement-card--no-frame"
+                  className="engagement-card engagement-card--no-frame engagement-card--accent"
                   webcam={false}
                   theme="dark"
                   metalness={1}
