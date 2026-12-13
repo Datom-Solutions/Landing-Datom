@@ -6,8 +6,10 @@
 # same-origin bundles: no inline scripts, no `eval`, no third-party JavaScript.
 #
 # HTML must always be revalidated so a new deploy is picked up immediately.
+# Cache rules are scoped to concrete paths instead of `/*`: Cloudflare Pages
+# merges matching header blocks, so a global Cache-Control would be combined
+# with the immutable asset rule into one conflicting header.
 /*
-  Cache-Control: public, max-age=0, must-revalidate
   Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://api.fontshare.com https://fonts.googleapis.com; font-src 'self' data: https://cdn.fontshare.com https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; child-src 'none'; worker-src 'self' blob:; manifest-src 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; frame-ancestors 'none'; upgrade-insecure-requests
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
@@ -18,6 +20,9 @@
   X-DNS-Prefetch-Control: off
   X-Frame-Options: DENY
   X-Permitted-Cross-Domain-Policies: none
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
 
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
