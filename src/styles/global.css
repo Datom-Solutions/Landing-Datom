@@ -529,15 +529,21 @@ html[data-perf='light'] body::before {
   opacity: 0.015;
 }
 
-html[data-perf='light'] *,
-html[data-perf='light'] *::before,
-html[data-perf='light'] *::after {
+html[data-perf='light'] *:not(.navbar):not(.navbar *),
+html[data-perf='light'] *:not(.navbar):not(.navbar *)::before,
+html[data-perf='light'] *:not(.navbar):not(.navbar *)::after {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
 html[data-perf='light'] .hero__glow {
   filter: blur(36px);
+}
+
+/* Skip expensive off-screen paint on constrained devices. */
+html[data-perf='light'] .section:not(#hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
 }
 
 @media (prefers-reduced-motion: no-preference) {

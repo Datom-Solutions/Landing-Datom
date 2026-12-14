@@ -38,7 +38,7 @@ const SOLUTIONS = [
 ];
 
 export function Solutions() {
-  const { t, dir, lang } = useLanguage();
+  const { t, lang } = useLanguage();
   const sectionRef = useRef(null);
   const listRef = useRef(null);
   const reducedMotion = useReducedMotion();
@@ -89,7 +89,7 @@ export function Solutions() {
         },
       );
     },
-    { scope: sectionRef, dependencies: [reducedMotion, dir], revertOnUpdate: true },
+    { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true },
   );
 
   return (
@@ -133,19 +133,7 @@ export function Solutions() {
 
               {/* The Transformation Bridge */}
               <div className="solution-card__bridge" aria-hidden="true">
-                <div className="solution-card__arrow">
-                  <svg viewBox="0 0 32 14" fill="none">
-                    <path
-                      d={
-                        dir === 'rtl' ? 'M31 7H1M1 7L7 1M1 7L7 13' : 'M1 7H31M31 7L25 1M31 7L25 13'
-                      }
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
+                <span className="solution-card__arrow" />
               </div>
 
               {/* The Sovereign Flow State */}

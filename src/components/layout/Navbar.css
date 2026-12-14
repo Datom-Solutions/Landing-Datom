@@ -8,10 +8,10 @@
   display: flex;
   align-items: center;
   border-bottom: 1px solid transparent;
+  transform: translateZ(0);
   transition:
     background-color var(--dur-base) var(--ease-out),
     border-color var(--dur-base) var(--ease-out),
-    backdrop-filter var(--dur-base) var(--ease-out),
     box-shadow var(--dur-base) var(--ease-out);
 }
 
@@ -20,11 +20,11 @@
 }
 
 .navbar--scrolled {
-  background: rgba(7, 11, 18, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(168, 201, 255, 0.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  background: rgba(14, 22, 38, 0.32);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(168, 201, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
 .navbar__inner {

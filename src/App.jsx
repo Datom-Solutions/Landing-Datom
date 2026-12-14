@@ -10,7 +10,6 @@ import { Process } from './components/sections/Process';
 import { Work } from './components/sections/Work';
 import { Engagement } from './components/sections/Engagement';
 import { Contact } from './components/sections/Contact';
-import { DigitalInfrastructureScene } from './components/webgl/DigitalInfrastructureScene';
 import { ScrollIndicator } from './components/ui/ScrollIndicator';
 import { ScrollSmoother, ScrollTrigger } from './animations/gsapConfig';
 import { useReducedMotion } from './hooks/useReducedMotion';
@@ -77,9 +76,6 @@ function AppContent() {
     <div className="app-container">
       {/* Brand-integrated Scroll Progress Indicator */}
       <ScrollIndicator reducedMotion={reducedMotion} />
-
-      {/* Cinematic WebGL Infrastructure Background */}
-      <DigitalInfrastructureScene />
 
       <a className="skip-link" href="#main-content">
         Skip to main content

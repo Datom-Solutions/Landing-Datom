@@ -96,6 +96,31 @@ function DirectAccessVisual({ isAr }) {
   );
 }
 
+function SecurityVisual({ isAr }) {
+  const checks = isAr
+    ? ['صلاحيات محدودة', 'نشر مراقَب', 'تحديثات مختبرة']
+    : ['Least-privilege access', 'Monitored releases', 'Tested deployments'];
+  return (
+    <div className="pos-visual pos-visual--security" aria-hidden="true">
+      <div className="pos-sec">
+        <div className="pos-sec__head font-mono">
+          <span className="pos-sec__dot" />
+          <span>{isAr ? 'حالة النظام' : 'SYSTEM STATUS'}</span>
+          <span className="pos-sec__state">{isAr ? 'محمي' : 'PROTECTED'}</span>
+        </div>
+        <ul className="pos-sec__list">
+          {checks.map((item) => (
+            <li key={item} className="pos-sec__item">
+              <span className="pos-sec__check font-mono">✓</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export function Positioning() {
   const { t, lang } = useLanguage();
   const sectionRef = useRef(null);
@@ -220,6 +245,21 @@ export function Positioning() {
             </div>
             <div className="positioning-card__visual">
               <DirectAccessVisual isAr={isAr} />
+            </div>
+          </article>
+
+          {/* Pillar 04 */}
+          <article className="positioning-card">
+            <div className="positioning-card__head">
+              <span className="positioning-card__number font-mono">04</span>
+              <span className="positioning-card__pill font-mono">RELIABILITY</span>
+            </div>
+            <div className="positioning-card__body">
+              <h3 className="font-display">{t('pos_f2_t')}</h3>
+              <p>{t('pos_f2_d')}</p>
+            </div>
+            <div className="positioning-card__visual">
+              <SecurityVisual isAr={isAr} />
             </div>
           </article>
         </div>

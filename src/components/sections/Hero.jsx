@@ -225,31 +225,34 @@ export function Hero() {
       tabIndex={-1}
     >
       <div className="hero__atmosphere" aria-hidden="true">
-        <GradientASCII
-          colors={['#132ea3', '#1e4fd8', '#38bdf8', '#cfe1ff']}
-          shape="horizon"
-          characters=" 010101#"
-          cellSize={18}
-          density={0.42}
-          glyphOpacity={0.35}
-          glow={0.12}
-          depthOfField={0}
-          flicker={0.15}
-          softness={0.55}
-          scale={1.05}
-          flow={0.35}
-          speed={0.5}
-          gradientOpacity={0.72}
-          grain={0.06}
-          variation={0}
-          mouseInteraction
-          scrambleRadius={0.12}
-          clickEffect="wave"
-          intro
-          paused={liteMode}
-          dpr={liteMode ? 0.8 : undefined}
-          lightMode={false}
-        />
+        {liteMode ? (
+          <div className="hero__atmosphere-fallback" />
+        ) : (
+          <GradientASCII
+            colors={['#132ea3', '#1e4fd8', '#38bdf8', '#cfe1ff']}
+            shape="horizon"
+            characters=" 010101#"
+            cellSize={18}
+            density={0.34}
+            glyphOpacity={0.28}
+            glow={0.08}
+            depthOfField={0}
+            flicker={0.06}
+            softness={0.6}
+            scale={1.05}
+            flow={0.2}
+            speed={0.28}
+            gradientOpacity={0.66}
+            grain={0.04}
+            variation={0}
+            mouseInteraction
+            scrambleRadius={0.08}
+            clickEffect="none"
+            intro
+            dpr={1}
+            lightMode={false}
+          />
+        )}
       </div>
 
       <div className="site-wrap hero__inner">

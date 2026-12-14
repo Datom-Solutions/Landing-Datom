@@ -1,20 +1,11 @@
-import { lazy, Suspense, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { useNearViewport } from '../../hooks/useNearViewport';
-import { useLiteMode } from '../../hooks/usePerformanceMode';
 import { BlurInText } from '../ui/BlurInText';
-import datom from '../../assets/datom-logo.png';
 import { TEAM_MEMBERS } from '../../data/team';
 import './Engagement.css';
-
-// The reflective card and the hanging lanyards are the heaviest parts of the
-// page (WebGL + three.js). Load them only when the section approaches the
-// viewport instead of shipping them in the initial bundle.
-const Lanyard = lazy(() => import('../ui/Lanyard'));
-const ReflectiveCard = lazy(() => import('../reactbits/ReflectiveCard'));
 
 const MODELS = [
   {
@@ -67,14 +58,12 @@ function ModelBody({ model, t }) {
 }
 
 export function Engagement() {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   const sectionRef = useRef(null);
   const modelsRef = useRef(null);
   const teamRef = useRef(null);
   const reducedMotion = useReducedMotion();
-  const liteMode = useLiteMode();
-  const nearViewport = useNearViewport(sectionRef, '900px 0px');
-  const heavyReady = nearViewport && !liteMode;
+  const [activeTeam, setActiveTeam] = useState(0);
 
   useGSAP(
     () => {
@@ -117,21 +106,21 @@ export function Engagement() {
         },
       );
 
-      // ── Engineering Team Grid Entrance ──
+      // ── Engineering Team Deck Entrance ──
       const teamCards = gsap.utils.toArray('.team-card');
       gsap.fromTo(
         teamCards,
-        { opacity: 0, y: 30, scale: 0.94 },
+        { opacity: 0, y: 24 },
         {
           opacity: 1,
           y: 0,
-          scale: 1,
-          duration: 0.7,
+          duration: 0.65,
           stagger: 0.08,
           ease: ANIMATION_TOKENS.easings.precision,
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: teamRef.current,
-            start: 'top 80%',
+            start: 'top 82%',
             once: true,
           },
         },
@@ -139,6 +128,110 @@ export function Engagement() {
     },
     { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true },
   );
+
+  useEffect(() => {
+    const root = teamRef.current;
+    if (!root) return undefined;
+
+    const cards = Array.from(root.querySelectorAll('.team-card'));
+    if (!cards.length) return undefined;
+
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      const rect = root.getBoundingClientRect();
+      const mid = rect.left + rect.width / 2;
+      const maxDist = rect.width * 0.55;
+      let closest = 0;
+      let closestDist = Infinity;
+
+      cards.forEach((card, i) => {
+        const r = card.getBoundingClientRect();
+        const cardMid = r.left + r.width / 2;
+        const d = Math.abs(cardMid - mid);
+        if (d < closestDist) {
+          closestDist = d;
+          closest = i;
+        }
+        const dist = (cardMid - mid) / Math.max(maxDist, 1);
+        const clamped = Math.max(-1, Math.min(1, dist));
+        const abs = Math.abs(clamped);
+        const scale = 1 - abs * 0.04;
+        const y = abs * 8;
+
+        card.style.transform = `translateY(${y}px) scale(${scale})`;
+        card.style.zIndex = String(10 - Math.round(abs * 10));
+      });
+      setActiveTeam((prev) => (prev === closest ? prev : closest));
+    };
+
+    const onScroll = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(update);
+    };
+
+    // Center the first card on mount for the "hand of cards" feel.
+    const first = cards[0];
+    if (first) {
+      const rr = root.getBoundingClientRect();
+      const cr = first.getBoundingClientRect();
+      root.scrollLeft += cr.left + cr.width / 2 - (rr.left + rr.width / 2);
+    }
+
+    update();
+    root.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+
+    // Desktop drag-to-scroll (pointer) for the "card hand" feel.
+    let down = false;
+    let startX = 0;
+    let startLeft = 0;
+    let pid = null;
+
+    const onDown = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      down = true;
+      startX = e.clientX;
+      startLeft = root.scrollLeft;
+      pid = e.pointerId;
+      root.classList.add('is-dragging');
+    };
+    const onMove = (e) => {
+      if (!down || e.pointerId !== pid) return;
+      root.scrollLeft = startLeft - (e.clientX - startX);
+    };
+    const onUp = (e) => {
+      if (e.pointerId !== pid) return;
+      down = false;
+      pid = null;
+      root.classList.remove('is-dragging');
+    };
+
+    root.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      root.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      root.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    };
+  }, []);
+
+  const scrollTeam = (step) => {
+    const root = teamRef.current;
+    if (!root) return;
+    const card = root.querySelector('.team-card');
+    const amount = card ? card.offsetWidth + 24 : 320;
+    const sign = dir === 'rtl' ? -1 : 1;
+    root.scrollBy({ left: step * amount * sign, behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
 
   return (
     <section
@@ -160,59 +253,14 @@ export function Engagement() {
 
         {/* Distinctive Asymmetric Engagement Models */}
         <div ref={modelsRef} className="engagement__models">
-          {MODELS.map((model) => {
-            const isReflective = model.number === '02';
-
-            if (!isReflective) {
-              return (
-                <article
-                  key={model.number}
-                  className={`engagement-card ${model.isAccent ? 'engagement-card--accent' : ''}`}
-                >
-                  <ModelBody model={model} t={t} />
-                </article>
-              );
-            }
-
-            if (!heavyReady) {
-              return (
-                <article
-                  key={model.number}
-                  className="engagement-card engagement-card--no-frame engagement-card--accent"
-                >
-                  <ModelBody model={model} t={t} />
-                </article>
-              );
-            }
-
-            return (
-              <Suspense
-                key={model.number}
-                fallback={
-                  <article className="engagement-card engagement-card--no-frame engagement-card--accent">
-                    <ModelBody model={model} t={t} />
-                  </article>
-                }
-              >
-                <ReflectiveCard
-                  className="engagement-card engagement-card--no-frame engagement-card--accent"
-                  webcam={false}
-                  theme="dark"
-                  metalness={1}
-                  roughness={0.3}
-                  blurStrength={6}
-                  glare={1}
-                  grayscale={0.7}
-                  shine={1.5}
-                  enableTilt={false}
-                  width={950}
-                  height={250}
-                >
-                  <ModelBody model={model} t={t} />
-                </ReflectiveCard>
-              </Suspense>
-            );
-          })}
+          {MODELS.map((model) => (
+            <article
+              key={model.number}
+              className={`engagement-card ${model.isAccent ? 'engagement-card--accent' : ''}`}
+            >
+              <ModelBody model={model} t={t} />
+            </article>
+          ))}
         </div>
 
         <p className="engagement__note font-mono">{t('after_note')}</p>
@@ -224,74 +272,102 @@ export function Engagement() {
               <span className="section-eyebrow font-mono">{t('team_section_eyebrow')}</span>
               <h3 className="font-display">{t('team_h2')}</h3>
             </div>
-            <p>{t('team_sub2')}</p>
-          </div>
-          <div ref={teamRef} className="engagement__team-grid">
-            {TEAM_MEMBERS.map((member, index) => (
-              <article key={member.id} className="team-card">
-                <div className="team-card__stage">
-                  <div className="team-card__hud" aria-hidden="true">
-                    <span className="team-card__index font-mono">0{index + 1}</span>
-                    <span className="team-card__hint font-mono">{t('team_lanyard_hint')}</span>
-                  </div>
-                  {heavyReady ? (
-                    <Suspense
-                      fallback={
-                        <img
-                          className="team-card__placeholder"
-                          src={member.photo}
-                          alt=""
-                          width="270"
-                          height="338"
-                          loading="lazy"
-                          decoding="async"
-                          aria-hidden="true"
-                        />
-                      }
-                    >
-                      <Lanyard
-                        frontImage={member.photo}
-                        backImage={datom}
-                        strapImage={datom}
-                        imageFit="cover"
-                        cardColor="#050912"
-                        orientation="portrait"
-                        finish="glossy"
-                        cornerRadius={0.38}
-                        size={0.64}
-                        anchor="center"
-                        strapLength={0.26}
-                        strapColor="#132136"
-                        strapWidth={0.62}
-                        metal="silver"
-                        gravity={1}
-                        damping={0.55}
-                        elasticity={0.45}
-                        breeze={0.4}
-                        interactive
-                        intro={!reducedMotion}
-                        className="team-card__lanyard"
+            <div className="engagement__team-head-aside">
+              <p>{t('team_sub2')}</p>
+              <div className="team-deck__controls">
+                <span className="team-deck__hint font-mono">DRAG / SWIPE</span>
+                <div className="team-deck__buttons">
+                  <button
+                    type="button"
+                    className="team-deck__btn"
+                    aria-label="Previous team member"
+                    onClick={() => scrollTeam(-1)}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M15 18l-6-6 6-6"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                       />
-                    </Suspense>
-                  ) : (
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    className="team-deck__btn"
+                    aria-label="Next team member"
+                    onClick={() => scrollTeam(1)}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M9 6l6 6-6 6"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="team-deck" aria-label="Team members">
+            <div className="team-deck__bg-index font-display" aria-hidden="true">
+              0{activeTeam + 1}
+            </div>
+            <div className="team-deck__side team-deck__side--left font-mono" aria-hidden="true">
+              <span className="team-deck__side-line" />
+              <span className="team-deck__side-text">DATOM TEAM</span>
+            </div>
+            <div className="team-deck__side team-deck__side--right font-mono" aria-hidden="true">
+              <span className="team-deck__side-text">SCROLL TO EXPLORE</span>
+              <span className="team-deck__side-line" />
+            </div>
+            <div ref={teamRef} className="team-deck__track">
+              {TEAM_MEMBERS.map((member, index) => (
+                <article key={member.id} className="team-card">
+                  <div className="team-card__stage">
+                    <div className="team-card__hud" aria-hidden="true">
+                      <span className="team-card__index font-mono">0{index + 1}</span>
+                      <span className="team-card__hint font-mono">PROFILE</span>
+                    </div>
                     <img
-                      className="team-card__placeholder"
+                      className="team-card__portrait"
                       src={member.photo}
-                      alt=""
-                      width="270"
-                      height="338"
+                      alt={t(member.nameKey)}
+                      width="540"
+                      height="676"
                       loading="lazy"
                       decoding="async"
-                      aria-hidden="true"
+                      draggable="false"
                     />
-                  )}
-                </div>
-                <div className="team-card__meta">
-                  <h4>{t(member.nameKey)}</h4>
-                  <p className="font-mono">{t(member.roleKey)}</p>
-                </div>
-              </article>
-            ))}
+                  </div>
+                  <div className="team-card__meta">
+                    <h4>{t(member.nameKey)}</h4>
+                    <p className="font-mono">{t(member.roleKey)}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="team-deck__status" aria-hidden="true">
+              <span className="team-deck__count font-mono">
+                <span className="team-deck__count-current">0{activeTeam + 1}</span>
+                <span className="team-deck__count-sep">/</span>
+                <span>0{TEAM_MEMBERS.length}</span>
+              </span>
+              <div className="team-deck__progress">
+                <span
+                  className="team-deck__progress-fill"
+                  style={{ width: `${((activeTeam + 1) / TEAM_MEMBERS.length) * 100}%` }}
+                />
+              </div>
+              <span className="team-deck__active-name font-mono">
+                {t(TEAM_MEMBERS[activeTeam]?.nameKey || TEAM_MEMBERS[0].nameKey)}
+              </span>
+            </div>
           </div>
         </div>
       </div>

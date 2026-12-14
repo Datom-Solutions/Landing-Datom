@@ -1,17 +1,11 @@
-import { lazy, Suspense, useRef } from 'react';
+import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { useNearViewport } from '../../hooks/useNearViewport';
-import { useLiteMode } from '../../hooks/usePerformanceMode';
 import TechText from '../reactbits/TechText_footer';
 
 import './Footer.css';
-
-// The footer shader is purely decorative; defer its WebGL bundle until the
-// footer is close to the viewport.
-const AcidSquares = lazy(() => import('../reactbits/AcidSquares'));
 
 const SOCIAL_CHANNELS = [
   { name: 'LinkedIn', href: 'https://www.linkedin.com/company/datom01' },
@@ -20,58 +14,10 @@ const SOCIAL_CHANNELS = [
 ];
 
 function FooterHorizonGrid() {
-  const containerRef = useRef(null);
-  const liteMode = useLiteMode();
-  const nearViewport = useNearViewport(containerRef, '700px 0px');
-  const ready = nearViewport && !liteMode;
-
   return (
-    <div
-      ref={containerRef}
-      className={`footer-horizon${liteMode ? ' footer-horizon--static' : ''}`}
-      aria-hidden="true"
-    >
-      {ready ? (
-        <Suspense fallback={null}>
-          <AcidSquares
-            color="#120f17"
-            accentColor="#ffffff"
-            secondaryColor="#3b6bff"
-            tileSize={1}
-            gap={0.12}
-            roundness={0.25}
-            rotation={35}
-            waves={1}
-            pulse={1}
-            lighting="split"
-            tilt={0.7}
-            grain={0.12}
-            intro
-            mouseInteraction
-            softness={0.5}
-            bulge={0.3}
-            gloss={0.6}
-            waveScale={1}
-            speed={0.6}
-            shape="square"
-            pulseSpeed={0.45}
-            pulseSpacing={1}
-            pulseWidth={1}
-            pulseOrigin="center"
-            brightness={1}
-            zoom={1}
-            depth={10}
-            fade={0}
-            opacity={1}
-            hoverEffect="press"
-            mouseStrength={1}
-            mouseRadius={0.35}
-            pulseOnClick
-            detail="medium"
-            lightMode={false}
-          />
-        </Suspense>
-      ) : null}
+    <div className="footer-horizon footer-horizon--static" aria-hidden="true">
+      <div className="footer-horizon__glow" />
+      <div className="footer-horizon__grid" />
     </div>
   );
 }
@@ -205,6 +151,14 @@ export function Footer() {
           <span className="footer-bottom-location">{t('r_where_v')}</span>
 
           <div className="footer-bottom-meta">
+            <div className="footer-bottom-legal">
+              <a className="footer-social-link" href="/privacy.html">
+                {t('footer_privacy')}
+              </a>
+              <a className="footer-social-link" href="/terms.html">
+                {t('footer_terms')}
+              </a>
+            </div>
             <div className="footer-bottom-socials">
               {SOCIAL_CHANNELS.map(({ name, href }) => (
                 <a
