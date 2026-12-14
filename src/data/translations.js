@@ -102,6 +102,11 @@ export const translations = {
     en: 'Every system is designed from the data model and operational workflow up, with performance, fault tolerance, and scalability in mind.',
     ar: 'بنبني النظام من قواعد البيانات والمنطق التشغيلي، مع التركيز على الأداء والاستقرار وقابلية التوسع.',
   },
+  pos_f2_t: { en: 'Secure & Reliable by Default', ar: 'أمان واستقرار من الأساس' },
+  pos_f2_d: {
+    en: 'Hardened inputs, least-privilege access, monitored deployments, and tested releases. Your platform stays fast, stable, and protected as it grows.',
+    ar: 'حماية للمدخلات، صلاحيات محدودة، نشر مراقَب، وتحديثات مختبرة. منصتك تفضل سريعة ومستقرة ومحمية مع النمو.',
+  },
   pos_f3_t: { en: 'Design Preview Before Commitment', ar: 'معاينة تصميم قبل أي التزام' },
   pos_f3_d: {
     en: 'See a UI design preview built for your business under agreed conditions. It shows layout and visual direction, not a live system — so you decide with clear expectations.',
@@ -277,7 +282,7 @@ export const translations = {
   t1_n: { en: 'Baraa Hesham', ar: 'براء هشام' },
   t1_r: { en: 'CEO & Business Lead', ar: 'الرئيس التنفيذي ومسؤول الأعمال' },
   t2_n: { en: 'Mahmoud Awaad', ar: 'محمود عواد' },
-  t2_r: { en: 'CTO & Systems Architect', ar: 'المدير التقني ومهندس الأنظمة' },
+  t2_r: { en: 'CTO & Technology Strategist', ar: 'المدير التقني واستراتيجي التكنولوجيا' },
   t3_n: { en: 'Mohab Raafat', ar: 'مهاب رأفت' },
   t3_r: { en: 'Senior Developer & Front-End Designer', ar: 'مطوّر أول ومصمم واجهات' },
   t4_n: { en: 'Mohamed Ayman', ar: 'محمد أيمن' },
@@ -326,6 +331,8 @@ export const translations = {
 
   // Footer
   foot_copy: { en: '© 2026 DATOM. ALL RIGHTS RESERVED.', ar: '© 2026 داتوم. جميع الحقوق محفوظة.' },
+  footer_privacy: { en: 'Privacy Policy', ar: 'سياسة الخصوصية' },
+  footer_terms: { en: 'Terms of Service', ar: 'شروط الخدمة' },
   footer_architecture: { en: 'Architecture', ar: 'الهندسة' },
   footer_navigation: { en: 'Navigation', ar: 'التنقل' },
   footer_link_systems: { en: 'Custom Software Systems', ar: 'أنظمة برمجية مخصصة' },

@@ -295,3 +295,66 @@
     margin-bottom: 2rem;
   }
 }
+
+/* Visual 5: Security / Reliability */
+.pos-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pos-sec__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.pos-sec__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.pos-sec__state {
+  margin-inline-start: auto;
+  color: #059669;
+  font-weight: 600;
+}
+
+.pos-sec__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pos-sec__item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.74rem;
+  color: var(--ink-2);
+}
+
+.pos-sec__check {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: rgba(5, 150, 105, 0.08);
+  border: 1px solid rgba(5, 150, 105, 0.2);
+  color: #059669;
+  font-size: 0.62rem;
+  line-height: 1;
+}
