@@ -150,7 +150,10 @@ export function Engagement() {
         const r = card.getBoundingClientRect();
         const cardMid = r.left + r.width / 2;
         const d = Math.abs(cardMid - mid);
-        if (d < closestDist) { closestDist = d; closest = i; }
+        if (d < closestDist) {
+          closestDist = d;
+          closest = i;
+        }
         const dist = (cardMid - mid) / Math.max(maxDist, 1);
         const clamped = Math.max(-1, Math.min(1, dist));
         const abs = Math.abs(clamped);
@@ -173,7 +176,7 @@ export function Engagement() {
     if (first) {
       const rr = root.getBoundingClientRect();
       const cr = first.getBoundingClientRect();
-      root.scrollLeft += (cr.left + cr.width / 2) - (rr.left + rr.width / 2);
+      root.scrollLeft += cr.left + cr.width / 2 - (rr.left + rr.width / 2);
     }
 
     update();
@@ -356,9 +359,14 @@ export function Engagement() {
                 <span>0{TEAM_MEMBERS.length}</span>
               </span>
               <div className="team-deck__progress">
-                <span className="team-deck__progress-fill" style={{ width: `${((activeTeam + 1) / TEAM_MEMBERS.length) * 100}%` }} />
+                <span
+                  className="team-deck__progress-fill"
+                  style={{ width: `${((activeTeam + 1) / TEAM_MEMBERS.length) * 100}%` }}
+                />
               </div>
-              <span className="team-deck__active-name font-mono">{t(TEAM_MEMBERS[activeTeam]?.nameKey || TEAM_MEMBERS[0].nameKey)}</span>
+              <span className="team-deck__active-name font-mono">
+                {t(TEAM_MEMBERS[activeTeam]?.nameKey || TEAM_MEMBERS[0].nameKey)}
+              </span>
             </div>
           </div>
         </div>

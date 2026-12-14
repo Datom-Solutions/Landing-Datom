@@ -589,7 +589,9 @@
 }
 
 @media (max-width: 560px) {
-  .team-deck__active-name { display: none; }
+  .team-deck__active-name {
+    display: none;
+  }
 }
 
 .team-deck {
@@ -660,7 +662,9 @@
 }
 
 @media (min-width: 1280px) {
-  .team-deck__side { display: flex; }
+  .team-deck__side {
+    display: flex;
+  }
 }
 
 .team-deck__track {
@@ -909,7 +913,12 @@
   width: 100%;
   height: 1px;
   margin-bottom: 1rem;
-  background: linear-gradient(90deg, rgba(168, 201, 255, 0.28), rgba(212, 212, 212, 0.08) 45%, transparent);
+  background: linear-gradient(
+    90deg,
+    rgba(168, 201, 255, 0.28),
+    rgba(212, 212, 212, 0.08) 45%,
+    transparent
+  );
 }
 
 .team-card h4 {
