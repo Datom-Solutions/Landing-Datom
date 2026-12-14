@@ -154,6 +154,16 @@
   display: block;
 }
 
+.hero .hero__line--second {
+  min-height: 1.2em;
+}
+
+@media (max-width: 640px) {
+  .hero .hero__line--second {
+    min-height: 2.4em;
+  }
+}
+
 /* Line 1 — crisp pure white, full weight, tight tracking */
 .hero .hero__line--first {
   color: #ffffff;
