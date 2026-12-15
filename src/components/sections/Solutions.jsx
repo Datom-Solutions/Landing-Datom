@@ -1,8 +1,4 @@
-import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { BlurInText } from '../ui/BlurInText';
 import './Solutions.css';
 
@@ -39,62 +35,12 @@ const SOLUTIONS = [
 
 export function Solutions() {
   const { t, lang } = useLanguage();
-  const sectionRef = useRef(null);
-  const listRef = useRef(null);
-  const reducedMotion = useReducedMotion();
   const isAr = lang === 'ar';
 
-  useGSAP(
-    () => {
-      if (reducedMotion || !sectionRef.current) return;
-
-      // ── Head Reveal ──
-      gsap.fromTo(
-        '.solutions .section-intro',
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          ease: ANIMATION_TOKENS.easings.smooth,
-          scrollTrigger: {
-            trigger: '.solutions .section-head',
-            start: 'top 85%',
-            once: true,
-          },
-        },
-      );
-
-      // ── Transformation Panels Sequential Reveal ──
-      const rows = gsap.utils.toArray('.solution-card');
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: listRef.current,
-          start: 'top 82%',
-          once: true,
-        },
-      });
-
-      tl.fromTo(
-        rows,
-        { opacity: 0, y: 35, scale: 0.98 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.75,
-          stagger: 0.12,
-          ease: ANIMATION_TOKENS.easings.precision,
-        },
-      );
-    },
-    { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true },
-  );
+  // Scroll entrances are handled by the CSS data-reveal system.
 
   return (
     <section
-      ref={sectionRef}
       id="solutions"
       className="section section--light solutions"
       aria-labelledby="solutions-title"
@@ -102,18 +48,27 @@ export function Solutions() {
       <div className="site-wrap">
         <div className="section-head">
           <div>
-            <span className="section-eyebrow font-mono">{t('sol_eyebrow')}</span>
+            <span className="section-eyebrow font-mono" data-reveal="fade">
+              {t('sol_eyebrow')}
+            </span>
             <h2 id="solutions-title" className="section-title">
               <BlurInText text={t('sol_h')} by="words" duration={0.65} stagger={0.045} />
             </h2>
           </div>
-          <p className="section-intro">{t('sol_sub')}</p>
+          <p className="section-intro" data-reveal style={{ '--reveal-delay': '120ms' }}>
+            {t('sol_sub')}
+          </p>
         </div>
 
         {/* ── High-Contrast Transformation Grid ── */}
-        <div ref={listRef} className="solutions__grid">
+        <div className="solutions__grid">
           {SOLUTIONS.map((solution, index) => (
-            <article key={solution.fromKey} className="solution-card">
+            <article
+              key={solution.fromKey}
+              className="solution-card"
+              data-reveal
+              style={{ '--reveal-delay': `${index * 120}ms` }}
+            >
               <div className="solution-card__index-col">
                 <span className="solution-card__index font-mono">0{index + 1}</span>
               </div>
@@ -151,6 +106,13 @@ export function Solutions() {
               </div>
             </article>
           ))}
+
+          <div className="section-cta" data-reveal>
+            <p>{t('sol_cta')}</p>
+            <a className="btn btn--primary" href="#contact">
+              <span>{t('cta_start')}</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

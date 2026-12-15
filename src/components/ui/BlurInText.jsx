@@ -1,50 +1,23 @@
-import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import { gsap } from '../../animations/gsapConfig';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { useLiteMode } from '../../hooks/usePerformanceMode';
 import './BlurInText.css';
 
 /**
- * Calm single-element reveal. The text stays whole — no per-character
- * splitting, blur or stagger — so headings never flicker while scrolling.
+ * Calm heading reveal via the shared CSS `[data-reveal]` system:
+ * hidden before first paint (scripting-only CSS), then a soft
+ * fade + de-blur + short rise when scrolled into view. No GSAP
+ * flash/pop, and no-JS/reduced-motion visitors just see the text.
  */
-export function BlurInText({ text, className = '', duration = 0.45, delay = 0, as: Tag = 'span' }) {
-  const containerRef = useRef(null);
+export function BlurInText({ text, className = '', delay = 0, as: Tag = 'span' }) {
   const reducedMotion = useReducedMotion();
-  const liteMode = useLiteMode();
 
-  useGSAP(
-    () => {
-      if (reducedMotion || liteMode || !containerRef.current) return;
-
-      gsap.fromTo(
-        containerRef.current,
-        { opacity: 0, y: 10 },
-        {
-          opacity: 1,
-          y: 0,
-          duration,
-          delay,
-          ease: 'power2.out',
-          clearProps: 'opacity,transform',
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top 92%',
-            once: true,
-          },
-        },
-      );
-    },
-    {
-      scope: containerRef,
-      dependencies: [text, duration, delay, reducedMotion, liteMode],
-      revertOnUpdate: true,
-    },
-  );
+  const animated = !reducedMotion;
 
   return (
-    <Tag ref={containerRef} className={`reveal-text ${className}`.trim()}>
+    <Tag
+      className={`reveal-text ${className}`.trim()}
+      data-reveal={animated ? 'fade' : undefined}
+      style={animated && delay ? { '--reveal-delay': `${delay * 1000}ms` } : undefined}
+    >
       {text}
     </Tag>
   );

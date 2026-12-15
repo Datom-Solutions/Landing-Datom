@@ -1,25 +1,34 @@
-import { useId, useRef, useState } from 'react';
-import { useGSAP } from '@gsap/react';
-import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useLanguage } from '../../hooks/useLanguage';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { BlurInText } from '../ui/BlurInText';
 import { WHATSAPP_NUMBER, WHATSAPP_RAW, EMAIL_ADDRESS } from '../../data/translations';
 import './Contact.css';
+
+// Contact protection: the email path posts to the Pages Function in
+// `functions/api/contact.js` (Turnstile-verified server-side). It only
+// activates when VITE_TURNSTILE_SITE_KEY is set at build time and the
+// matching server secrets exist in Cloudflare Pages; until then the
+// form keeps its WhatsApp brief flow unchanged.
 
 export function Contact({ contactName, onContactNameChange }) {
   const { lang, t, dir } = useLanguage();
   const [need, setNeed] = useState('site');
   const [note, setNote] = useState('');
+  const [email, setEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [emailStatus, setEmailStatus] = useState(null);
+  const [sendingEmail, setSendingEmail] = useState(false);
+  const turnstileTokenRef = useRef('');
+  const turnstileBoxRef = useRef(null);
   const [copied, setCopied] = useState(false);
   const isAr = lang === 'ar';
 
   const nameId = useId();
+  const emailId = useId();
   const needId = useId();
   const noteId = useId();
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
-  const reducedMotion = useReducedMotion();
 
   const getNeedLabel = () => {
     switch (need) {
@@ -43,6 +52,64 @@ export function Contact({ contactName, onContactNameChange }) {
   const arrowPath =
     dir === 'rtl' ? 'M12 7H2M2 7L6.5 2.5M2 7L6.5 11.5' : 'M2 7H12M12 7L7.5 2.5M12 7L7.5 11.5';
 
+  const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+
+  useEffect(() => {
+    if (!turnstileSiteKey || !turnstileBoxRef.current) return undefined;
+    const renderWidget = () => {
+      if (globalThis.turnstile) {
+        globalThis.turnstile.render(turnstileBoxRef.current, {
+          sitekey: turnstileSiteKey,
+          callback: (token) => {
+            turnstileTokenRef.current = token;
+          },
+        });
+      }
+    };
+    if (globalThis.turnstile) {
+      renderWidget();
+      return undefined;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    script.async = true;
+    script.onload = renderWidget;
+    document.head.appendChild(script);
+    return () => script.remove();
+  }, [turnstileSiteKey]);
+
+  const handleEmailSubmit = async () => {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setEmailStatus('invalid-email');
+      return;
+    }
+    if (!turnstileSiteKey) {
+      setEmailStatus('not-configured');
+      return;
+    }
+    setSendingEmail(true);
+    setEmailStatus(null);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: contactName,
+          email,
+          need,
+          note,
+          website: honeypot,
+          turnstileToken: turnstileTokenRef.current,
+        }),
+      });
+      setEmailStatus(res.ok ? 'sent' : 'failed');
+    } catch {
+      setEmailStatus('failed');
+    } finally {
+      setSendingEmail(false);
+    }
+  };
+
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(compiledMessage);
@@ -53,50 +120,7 @@ export function Contact({ contactName, onContactNameChange }) {
     }
   };
 
-  useGSAP(
-    () => {
-      if (reducedMotion || !sectionRef.current) return;
-
-      // ── Head Reveal ──
-      gsap.fromTo(
-        '.contact .section-intro, .contact__hero-banner',
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: ANIMATION_TOKENS.easings.smooth,
-          scrollTrigger: {
-            trigger: '.contact .section-head',
-            start: 'top 85%',
-            once: true,
-          },
-        },
-      );
-
-      // ── Dual Panels Entrance ──
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: gridRef.current,
-          start: 'top 82%',
-          once: true,
-        },
-      });
-
-      tl.fromTo(
-        '.contact__form-panel',
-        { opacity: 0, y: 35, scale: 0.98 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: ANIMATION_TOKENS.easings.precision },
-      ).fromTo(
-        '.contact__quick-panel',
-        { opacity: 0, y: 35, scale: 0.98 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: ANIMATION_TOKENS.easings.precision },
-        '-=0.6',
-      );
-    },
-    { scope: sectionRef, dependencies: [reducedMotion, dir], revertOnUpdate: true },
-  );
+  // Scroll entrances are handled by the CSS data-reveal system.
 
   return (
     <section
@@ -110,16 +134,20 @@ export function Contact({ contactName, onContactNameChange }) {
       <div className="site-wrap">
         <div className="section-head">
           <div>
-            <span className="section-eyebrow font-mono">{t('con_eyebrow')}</span>
+            <span className="section-eyebrow font-mono" data-reveal="fade">
+              {t('con_eyebrow')}
+            </span>
             <h2 id="contact-title" className="section-title">
               <BlurInText text={t('con_h2')} by="words" duration={0.65} stagger={0.045} />
             </h2>
           </div>
-          <p className="section-intro">{t('con_p')}</p>
+          <p className="section-intro" data-reveal style={{ '--reveal-delay': '120ms' }}>
+            {t('con_p')}
+          </p>
         </div>
 
         {/* ── High-Impact Direct WhatsApp Fast-Track Banner ── */}
-        <div className="contact__hero-banner">
+        <div className="contact__hero-banner" data-reveal style={{ '--reveal-delay': '150ms' }}>
           <div className="contact__hero-banner-content">
             <div className="contact__hero-banner-tag font-mono">
               <span className="pulse-dot pulse-dot--green" />
@@ -151,9 +179,31 @@ export function Contact({ contactName, onContactNameChange }) {
           </a>
         </div>
 
+        {/* What happens next: three concrete steps remove decision friction. */}
+        <ol className="contact__next-steps" data-reveal>
+          <li>
+            <span className="contact__next-num font-mono" aria-hidden="true">
+              1
+            </span>
+            <span>{t('con_next_1')}</span>
+          </li>
+          <li>
+            <span className="contact__next-num font-mono" aria-hidden="true">
+              2
+            </span>
+            <span>{t('con_next_2')}</span>
+          </li>
+          <li>
+            <span className="contact__next-num font-mono" aria-hidden="true">
+              3
+            </span>
+            <span>{t('con_next_3')}</span>
+          </li>
+        </ol>
+
         <div ref={gridRef} className="contact__grid">
           {/* Left Panel: Custom Brief Builder */}
-          <div className="contact__form-panel">
+          <div className="contact__form-panel" data-reveal style={{ '--reveal-delay': '100ms' }}>
             <div className="contact__form-header">
               <span className="contact__form-badge font-mono">CONFIGURATOR</span>
               <h4 className="font-display">
@@ -185,6 +235,47 @@ export function Contact({ contactName, onContactNameChange }) {
                   value={contactName}
                   onChange={(event) => onContactNameChange(event.target.value)}
                 />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor={emailId} className="form-label font-mono">
+                  {t('f_email')}
+                </label>
+                <input
+                  id={emailId}
+                  type="email"
+                  autoComplete="email"
+                  className="form-input"
+                  maxLength={254}
+                  placeholder="you@company.com"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                />
+              </div>
+
+              {/* Honeypot: hidden from humans, traps naive bots. */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  left: '-9999px',
+                  top: 'auto',
+                  width: 1,
+                  height: 1,
+                  overflow: 'hidden',
+                }}
+              >
+                <label>
+                  Website
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(event) => setHoneypot(event.target.value)}
+                  />
+                </label>
               </div>
 
               <div className="form-group">
@@ -232,6 +323,47 @@ export function Contact({ contactName, onContactNameChange }) {
                 </svg>
               </button>
 
+              {turnstileSiteKey ? (
+                <div ref={turnstileBoxRef} className="contact__turnstile" />
+              ) : null}
+
+              <button
+                type="button"
+                className="btn btn--secondary form-submit"
+                onClick={handleEmailSubmit}
+                disabled={sendingEmail}
+              >
+                <span>
+                  {sendingEmail
+                    ? isAr
+                      ? 'جارٍ الإرسال…'
+                      : 'Sending…'
+                    : isAr
+                      ? 'أرسل عبر البريد الإلكتروني'
+                      : 'Send via Email'}
+                </span>
+              </button>
+
+              {emailStatus ? (
+                <p className="contact__email-status font-mono" role="status">
+                  {emailStatus === 'sent'
+                    ? isAr
+                      ? '✓ تم استلام رسالتك، سنرد قريباً.'
+                      : '✓ Message received — we will reply soon.'
+                    : emailStatus === 'invalid-email'
+                      ? isAr
+                        ? 'من فضلك أدخل بريداً إلكترونياً صحيحاً.'
+                        : 'Please enter a valid email address.'
+                      : emailStatus === 'not-configured'
+                        ? isAr
+                          ? 'البريد غير مهيأ بعد — واتساب أسرع حالياً.'
+                          : 'Email is not configured yet — WhatsApp above is fastest.'
+                        : isAr
+                          ? 'تعذر الإرسال الآن، جرّب واتساب بالأعلى.'
+                          : 'Could not send right now — please use WhatsApp above.'}
+                </p>
+              ) : null}
+
               <div className="contact__guarantee font-mono">
                 <span className="contact__guarantee-chk">✓</span>
                 <span>
@@ -244,7 +376,7 @@ export function Contact({ contactName, onContactNameChange }) {
           </div>
 
           {/* Right Panel: Direct Inquiries & Interactive Terminal Message */}
-          <div className="contact__quick-panel">
+          <div className="contact__quick-panel" data-reveal style={{ '--reveal-delay': '220ms' }}>
             {/* Direct Channels Card */}
             <div className="contact__direct-card">
               <div className="contact__direct-header">

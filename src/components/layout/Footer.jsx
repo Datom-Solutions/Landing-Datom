@@ -1,8 +1,5 @@
 import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
 import TechText from '../reactbits/TechText_footer';
 
 import './Footer.css';
@@ -15,7 +12,7 @@ const SOCIAL_CHANNELS = [
 
 function FooterHorizonGrid() {
   return (
-    <div className="footer-horizon footer-horizon--static" aria-hidden="true">
+    <div className="footer-horizon footer-horizon--static" aria-hidden="true" data-reveal="fade">
       <div className="footer-horizon__glow" />
       <div className="footer-horizon__grid" />
     </div>
@@ -25,61 +22,8 @@ function FooterHorizonGrid() {
 export function Footer() {
   const { t, dir } = useLanguage();
   const footerRef = useRef(null);
-  const reducedMotion = useReducedMotion();
 
-  useGSAP(
-    () => {
-      if (reducedMotion || !footerRef.current) return;
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: footerRef.current,
-          start: 'top 85%',
-          once: true,
-        },
-      });
-
-      tl.fromTo(
-        '.footer-horizon',
-        { opacity: 0 },
-        {
-          opacity: 1,
-          duration: 1.1,
-          ease: ANIMATION_TOKENS.easings.smooth,
-        },
-      )
-        .fromTo(
-          '.footer-top-row',
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            ease: ANIMATION_TOKENS.easings.precision,
-          },
-          '-=0.7',
-        )
-        .fromTo(
-          '.footer-heroic-brand',
-          { opacity: 0, y: 40, scale: 0.96 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.85,
-            ease: ANIMATION_TOKENS.easings.precision,
-          },
-          '-=0.5',
-        )
-        .fromTo(
-          '.footer-bottom-bar',
-          { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
-          '-=0.4',
-        );
-    },
-    { scope: footerRef, dependencies: [reducedMotion], revertOnUpdate: true },
-  );
+  // Scroll entrances are handled by the CSS data-reveal system.
 
   return (
     <footer ref={footerRef} className="site-footer" dir={dir} aria-label={t('brand_footer')}>
@@ -88,7 +32,7 @@ export function Footer() {
 
       <div className="site-wrap footer-inner">
         {/* ── TOP SECTION: Mission paragraph (left) + Clean horizontal navigation (right) ── */}
-        <div className="footer-top-row">
+        <div className="footer-top-row" data-reveal style={{ '--reveal-delay': '100ms' }}>
           <div className="footer-mission-col">
             <p className="footer-mission font-body">{t('lede')}</p>
           </div>
@@ -97,12 +41,13 @@ export function Footer() {
             <a href="#approach" className="footer-nav-link">
               {t('nav_approach')}
             </a>
-            <a href="#capabilities" className="footer-nav-link">
-              {t('nav_services')}
-            </a>
             <a href="#work" className="footer-nav-link">
               {t('nav_work')}
             </a>
+            <a href="#capabilities" className="footer-nav-link">
+              {t('nav_services')}
+            </a>
+
             <a href="#process" className="footer-nav-link">
               {t('nav_process')}
             </a>
@@ -113,7 +58,7 @@ export function Footer() {
         </div>
 
         {/* ── CENTER SECTION: Giant heroic brand lockup (Atom Logo + DATOM) ── */}
-        <div className="footer-heroic-brand">
+        <div className="footer-heroic-brand" data-reveal style={{ '--reveal-delay': '200ms' }}>
           <TechText
             text="Datom"
             fontWeight={600}
@@ -136,7 +81,7 @@ export function Footer() {
             speed={1}
             bounce={0.4}
             selection
-            labels
+            labels={false}
             color="currentColor"
             align="center"
             draggable
@@ -145,7 +90,11 @@ export function Footer() {
         </div>
 
         {/* ── BOTTOM UTILITY BAR: Copyright (left) · Location (center) · Socials & Back-to-top (right) ── */}
-        <div className="footer-bottom-bar font-mono">
+        <div
+          className="footer-bottom-bar font-mono"
+          data-reveal="fade"
+          style={{ '--reveal-delay': '300ms' }}
+        >
           <span className="footer-bottom-copy">{t('foot_copy')}</span>
 
           <span className="footer-bottom-location">{t('r_where_v')}</span>

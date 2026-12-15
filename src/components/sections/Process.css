@@ -4,8 +4,6 @@
 
 .process {
   position: relative;
-  background:
-    radial-gradient(circle at 10% 20%, rgba(59, 134, 247, 0.08), transparent 45%), var(--navy-900);
   overflow: hidden;
 }
 

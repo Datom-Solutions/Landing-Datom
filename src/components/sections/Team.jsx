@@ -28,13 +28,13 @@ export function Team() {
         cards.forEach((card, index) => {
           gsap.fromTo(
             card,
-            { opacity: 0, y: 18 },
+            { opacity: 0.5, y: 8 },
             {
               opacity: 1,
               y: 0,
               duration: 0.48,
               delay: Math.min(index * 0.04, 0.12),
-              ease: 'power3.out',
+              ease: 'power2.out',
               scrollTrigger: { trigger: card, start: 'top 88%', once: true, fastScrollEnd: true },
             },
           );
@@ -44,13 +44,13 @@ export function Team() {
       media.add('(min-width: 900px)', () => {
         gsap.fromTo(
           cards,
-          { opacity: 0, y: 28 },
+          { opacity: 0.5, y: 8 },
           {
             opacity: 1,
             y: 0,
             duration: 0.5,
             stagger: 0.1,
-            ease: 'power3.out',
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: sectionRef.current,
               start: 'top 75%',

@@ -1,8 +1,4 @@
-import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { BlurInText } from '../ui/BlurInText';
 import './Positioning.css';
 
@@ -123,63 +119,12 @@ function SecurityVisual({ isAr }) {
 
 export function Positioning() {
   const { t, lang } = useLanguage();
-  const sectionRef = useRef(null);
-  const gridRef = useRef(null);
-  const reducedMotion = useReducedMotion();
   const isAr = lang === 'ar';
 
-  useGSAP(
-    () => {
-      if (reducedMotion || !sectionRef.current) return;
-
-      // ── Head & Statement Reveal ──
-      const headTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: '.positioning .section-head',
-          start: 'top 85%',
-          once: true,
-        },
-      });
-
-      headTl
-        .fromTo(
-          '.positioning .section-intro',
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.65, ease: ANIMATION_TOKENS.easings.smooth },
-        )
-        .fromTo(
-          '.positioning__statement',
-          { opacity: 0, y: 30, scale: 0.98 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: ANIMATION_TOKENS.easings.precision },
-          '-=0.3',
-        );
-
-      // ── Methodology Pillar Cards Sequential Entrance ──
-      const cards = gsap.utils.toArray('.positioning-card');
-      gsap.fromTo(
-        cards,
-        { opacity: 0, y: 40, scale: 0.96 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.8,
-          stagger: 0.14,
-          ease: ANIMATION_TOKENS.easings.precision,
-          scrollTrigger: {
-            trigger: gridRef.current,
-            start: 'top 82%',
-            once: true,
-          },
-        },
-      );
-    },
-    { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true },
-  );
+  // Scroll entrances are handled by the CSS data-reveal system.
 
   return (
     <section
-      ref={sectionRef}
       id="approach"
       className="section section--light positioning"
       aria-labelledby="positioning-title"
@@ -187,24 +132,28 @@ export function Positioning() {
       <div className="site-wrap">
         <div className="section-head">
           <div>
-            <span className="section-eyebrow font-mono">{t('pos_v2_eyebrow')}</span>
+            <span className="section-eyebrow font-mono" data-reveal="fade">
+              {t('pos_v2_eyebrow')}
+            </span>
             <h2 id="positioning-title" className="section-title">
               <BlurInText text={t('why_h')} by="words" duration={0.65} stagger={0.045} />
             </h2>
           </div>
-          <p className="section-intro">{t('pos_sub')}</p>
+          <p className="section-intro" data-reveal style={{ '--reveal-delay': '120ms' }}>
+            {t('pos_sub')}
+          </p>
         </div>
 
         {/* Editorial Big Statement */}
-        <div className="positioning__statement">
+        <div className="positioning__statement" data-reveal>
           <span className="positioning__quote font-display">“</span>
           <p className="font-display">{t('pos_h')}</p>
         </div>
 
         {/* Asymmetric 2x2 Architectural Grid with Visuals */}
-        <div ref={gridRef} className="positioning__grid">
+        <div className="positioning__grid">
           {/* Pillar 01 */}
-          <article className="positioning-card">
+          <article className="positioning-card" data-reveal style={{ '--reveal-delay': '0ms' }}>
             <div className="positioning-card__head">
               <span className="positioning-card__number font-mono">01</span>
               <span className="positioning-card__pill font-mono">ARCHITECTURE</span>
@@ -219,7 +168,7 @@ export function Positioning() {
           </article>
 
           {/* Pillar 02 */}
-          <article className="positioning-card">
+          <article className="positioning-card" data-reveal style={{ '--reveal-delay': '110ms' }}>
             <div className="positioning-card__head">
               <span className="positioning-card__number font-mono">02</span>
               <span className="positioning-card__pill font-mono">TRANSPARENCY</span>
@@ -234,7 +183,7 @@ export function Positioning() {
           </article>
 
           {/* Pillar 03 */}
-          <article className="positioning-card">
+          <article className="positioning-card" data-reveal style={{ '--reveal-delay': '220ms' }}>
             <div className="positioning-card__head">
               <span className="positioning-card__number font-mono">03</span>
               <span className="positioning-card__pill font-mono">ENGINEERING</span>
@@ -249,7 +198,7 @@ export function Positioning() {
           </article>
 
           {/* Pillar 04 */}
-          <article className="positioning-card">
+          <article className="positioning-card" data-reveal style={{ '--reveal-delay': '330ms' }}>
             <div className="positioning-card__head">
               <span className="positioning-card__number font-mono">04</span>
               <span className="positioning-card__pill font-mono">RELIABILITY</span>

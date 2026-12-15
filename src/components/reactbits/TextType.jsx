@@ -9,7 +9,7 @@
  * in both LTR and Arabic layouts.
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import './TextType.css';
 
@@ -26,25 +26,40 @@ export function TextType({
   const prefersReducedMotion = useReducedMotion();
   const [displayed, setDisplayed] = useState(prefersReducedMotion ? (texts[0] ?? '') : '');
 
-  const timerRef = useRef(null);
+  // Key the animation on the text *content*, not array identity: callers
+  // pass inline arrays (new identity on every render), and restarting on
+  // identity change reset typing mid-word — visible as the partial text
+  // deleting itself and retyping from the start.
+  const textsKey = texts.join('');
+  const textsRef = useRef(texts);
 
-  // Stable callback — the recursive scheduler lives entirely inside setTimeout
-  const startAnimation = useCallback(() => {
+  // Sync ref in an effect (declared first so it runs before the
+  // animation effect below whenever the texts content changes).
+  useEffect(() => {
+    textsRef.current = texts;
+  });
+
+  useEffect(() => {
+    if (!textsRef.current.length || prefersReducedMotion) return undefined;
+
+    setDisplayed('');
     let textIndex = 0;
     let charCount = 0;
     let phase = 'typing'; // "typing" | "deleting"
+    let timer;
 
     const tick = () => {
-      const currentText = texts[textIndex] ?? '';
+      const list = textsRef.current;
+      const currentText = list[textIndex % list.length] ?? '';
 
       if (phase === 'typing') {
         if (charCount < currentText.length) {
           charCount += 1;
           setDisplayed(currentText.slice(0, charCount));
-          timerRef.current = setTimeout(tick, typingSpeed);
+          timer = setTimeout(tick, typingSpeed);
         } else {
           // Pause before deleting
-          timerRef.current = setTimeout(() => {
+          timer = setTimeout(() => {
             phase = 'deleting';
             tick();
           }, pauseDuration);
@@ -54,26 +69,21 @@ export function TextType({
         if (charCount > 0) {
           charCount -= 1;
           setDisplayed(currentText.slice(0, charCount));
-          timerRef.current = setTimeout(tick, deletingSpeed);
+          timer = setTimeout(tick, deletingSpeed);
         } else {
           // Move to next text
-          const nextIndex = (textIndex + 1) % texts.length;
+          const nextIndex = (textIndex + 1) % list.length;
           if (!loop && nextIndex === 0) return;
           textIndex = nextIndex;
           phase = 'typing';
-          timerRef.current = setTimeout(tick, typingSpeed);
+          timer = setTimeout(tick, typingSpeed);
         }
       }
     };
 
-    timerRef.current = setTimeout(tick, typingSpeed);
-  }, [texts, typingSpeed, deletingSpeed, pauseDuration, loop]);
-
-  useEffect(() => {
-    if (!texts.length || prefersReducedMotion) return undefined;
-    startAnimation();
-    return () => clearTimeout(timerRef.current);
-  }, [startAnimation, texts.length, prefersReducedMotion]);
+    timer = setTimeout(tick, typingSpeed);
+    return () => clearTimeout(timer);
+  }, [textsKey, typingSpeed, deletingSpeed, pauseDuration, loop, prefersReducedMotion]);
 
   const showCursor = cursor && !prefersReducedMotion;
 

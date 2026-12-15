@@ -728,65 +728,6 @@
   background: rgba(168, 201, 255, 0.28);
 }
 
-/* ── Quiet capability chips (kept clear of the dashboard preview) ── */
-
-.hero__chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  pointer-events: none;
-}
-
-.hero__chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.42rem 0.85rem;
-  border: 1px solid rgba(168, 201, 255, 0.2);
-  border-radius: var(--radius-pill);
-  background: rgba(11, 17, 27, 0.94);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-}
-
-.hero__chip::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-.hero__chip--one {
-  border-color: rgba(56, 189, 248, 0.4);
-}
-
-.hero__chip--one::before {
-  background: #38bdf8;
-}
-
-.hero__chip--two {
-  border-color: rgba(59, 134, 247, 0.5);
-}
-
-.hero__chip--two::before {
-  background: var(--blue-400);
-}
-
-.hero__chip--three {
-  border-color: rgba(168, 201, 255, 0.35);
-}
-
-.hero__chip--three::before {
-  background: #a8c9ff;
-}
-
 /* ── Scroll indicator ── */
 
 .hero__scroll {
@@ -869,10 +810,6 @@
 
   .preview-shell__body {
     min-height: clamp(240px, 34dvh, 360px);
-  }
-
-  .hero__chip-row {
-    gap: 0.4rem;
   }
 }
 
@@ -1065,16 +1002,6 @@
   .preview-rows span {
     padding-block: clamp(0.16rem, 0.4dvh, 0.25rem);
     gap: 0.45rem;
-  }
-
-  .hero__chip-row {
-    margin-top: clamp(0.45rem, 1.2dvh, 0.8rem);
-    gap: 0.35rem;
-  }
-
-  .hero__chip {
-    padding: 0.3rem 0.6rem;
-    font-size: 0.5rem;
   }
 
   .hero__scroll {
@@ -1290,10 +1217,6 @@
   .preview-rows {
     display: none;
   }
-
-  .hero__chip-row {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1304,30 +1227,60 @@
 
   .preview-metric polyline,
   .preview-activity__chart span,
-  .hero__chip,
   .hero__scroll-line::after {
     animation: none;
   }
 }
 
-.hero__atmosphere-fallback {
+/* Unified "data horizon" background — the exact same layered CSS on
+   phone and desktop. Aurora glows + blueprint grid + a slow light beam.
+   Transform/opacity-only animation; disabled under reduced motion. */
+.hero__atmosphere-glow {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 70% 55% at 72% 42%, rgba(59, 134, 247, 0.28), transparent 68%),
-    radial-gradient(ellipse 45% 40% at 58% 58%, rgba(56, 189, 248, 0.16), transparent 72%),
-    linear-gradient(180deg, #0a1222 0%, #07101d 45%, #050a14 100%);
+    radial-gradient(ellipse 62% 52% at 76% 38%, rgba(59, 134, 247, 0.3), transparent 68%),
+    radial-gradient(ellipse 44% 40% at 58% 62%, rgba(56, 189, 248, 0.15), transparent 72%),
+    radial-gradient(ellipse 38% 30% at 12% 88%, rgba(37, 99, 235, 0.14), transparent 70%),
+    linear-gradient(180deg, #0a1322 0%, #060e1a 48%, #04080f 100%);
 }
 
-.hero__atmosphere-fallback::after {
-  content: '';
+.hero__atmosphere-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(110, 169, 251, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(110, 169, 251, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(125, 170, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 170, 255, 0.07) 1px, transparent 1px);
   background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 70% 70% at 65% 45%, black 20%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 65% 45%, black 20%, transparent 100%);
-  opacity: 0.7;
+  mask-image: radial-gradient(ellipse 78% 72% at 68% 42%, black 18%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 68% 42%, black 18%, transparent 100%);
+  opacity: 0.75;
+}
+
+.hero__atmosphere-beam {
+  position: absolute;
+  inset: -20% -30%;
+  background: linear-gradient(
+    105deg,
+    transparent 44%,
+    rgba(147, 197, 253, 0.07) 50%,
+    transparent 57%
+  );
+  animation: hero-beam-drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes hero-beam-drift {
+  from {
+    transform: translateX(-4%);
+  }
+  to {
+    transform: translateX(4%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__atmosphere-beam {
+    animation: none;
+  }
 }

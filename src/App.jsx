@@ -1,7 +1,8 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { LanguageProvider } from './context/LanguageContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
+import { StickyCta } from './components/ui/StickyCta';
 import { Hero } from './components/sections/Hero';
 import { Positioning } from './components/sections/Positioning';
 import { Capabilities } from './components/sections/Capabilities';
@@ -12,6 +13,7 @@ import { Engagement } from './components/sections/Engagement';
 import { Contact } from './components/sections/Contact';
 import { ScrollIndicator } from './components/ui/ScrollIndicator';
 import { ScrollSmoother, ScrollTrigger } from './animations/gsapConfig';
+import { initScrollReveal } from './utils/scrollReveal';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { useLiteMode } from './hooks/usePerformanceMode';
 
@@ -24,6 +26,10 @@ function AppContent() {
   const smootherRef = useRef(null);
   const reducedMotion = useReducedMotion();
   const liteMode = useLiteMode();
+
+  // CSS scroll reveals: pre-hidden in CSS (scripting-only), revealed by
+  // IntersectionObserver shortly before entering the viewport.
+  useEffect(() => initScrollReveal(), []);
 
   // Initialize GSAP ScrollSmoother before child effects wire up ScrollTriggers.
   // Native scrolling is meaningfully faster on touch devices and WebKit, so the
@@ -74,6 +80,9 @@ function AppContent() {
 
   return (
     <div className="app-container">
+      {/* Single fixed background layer shared by every dark section */}
+      <div className="data-horizon" aria-hidden="true" />
+
       {/* Brand-integrated Scroll Progress Indicator */}
       <ScrollIndicator reducedMotion={reducedMotion} />
 
@@ -90,10 +99,10 @@ function AppContent() {
           <main id="main-content" tabIndex={-1}>
             <Hero />
             <Positioning />
+            <Work />
             <Capabilities />
             <Solutions />
             <Process />
-            <Work />
             <Engagement />
             <Contact contactName={contactName} onContactNameChange={setContactName} />
           </main>
@@ -101,6 +110,9 @@ function AppContent() {
           <Footer />
         </div>
       </div>
+
+      {/* Mobile conversion bar (fixed; outside the smoother transform) */}
+      <StickyCta />
     </div>
   );
 }

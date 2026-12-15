@@ -193,23 +193,39 @@ export function Work() {
     <section
       ref={sectionRef}
       id="work"
-      className="section work-section"
+      className="section section--dark work-section"
       aria-labelledby="work-title"
     >
       <div ref={stageRef} className="work-showcase__stage">
         <div className="site-wrap work-showcase__container">
           {/* Section Header & Interactive Project HUD */}
           <div className="work-showcase__header">
-            <div className="work-showcase__heading-box">
+            <div className="work-showcase__heading-box" data-reveal>
               <span className="section-eyebrow font-mono">{t('work_eyebrow')}</span>
               <h2 id="work-title" className="section-title work-showcase__title">
                 <BlurInText text={t('work_h2')} by="words" duration={0.65} stagger={0.04} />
               </h2>
-              <p className="work-showcase__sub">{t('work_sub2')}</p>
+              <p className="work-showcase__sub" data-reveal style={{ '--reveal-delay': '140ms' }}>
+                {t('work_sub2')}
+              </p>
+              <a
+                className="work-showcase__next-cta"
+                href="#contact"
+                data-reveal="fade"
+                style={{ '--reveal-delay': '240ms' }}
+              >
+                {t('work_cta_line')} <span>{t('cta_preview_btn')}</span>
+              </a>
             </div>
 
             {/* Project Quick-Selector Pagination */}
-            <div className="work-showcase__nav" role="group" aria-label={t('work_projects_list')}>
+            <div
+              className="work-showcase__nav"
+              data-reveal="fade"
+              style={{ '--reveal-delay': '200ms' }}
+              role="group"
+              aria-label={t('work_projects_list')}
+            >
               <div className="work-showcase__pills">
                 {PORTFOLIO.map((item, idx) => (
                   <button
@@ -250,7 +266,6 @@ export function Work() {
                     rel="noopener noreferrer"
                     className="work-card"
                     tabIndex={isCurrent ? 0 : -1}
-                    aria-label={`${project.title} — ${t(project.tagKey)}`}
                   >
                     {/* Left Column: Editorial Information & CTA */}
                     <div className="work-card__info">
@@ -332,8 +347,8 @@ export function Work() {
                             src={project.image}
                             alt={t(project.altKey)}
                             className="work-card__site-frame work-card__site-shot"
-                            width="1200"
-                            height="675"
+                            width={project.imageWidth ?? 1200}
+                            height={project.imageHeight ?? 675}
                             loading={index === 0 ? 'eager' : 'lazy'}
                             decoding="async"
                             fetchPriority={index === 0 ? 'high' : 'auto'}

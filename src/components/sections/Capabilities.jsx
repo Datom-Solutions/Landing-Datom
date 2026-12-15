@@ -1,8 +1,4 @@
-import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { BlurInText } from '../ui/BlurInText';
 import './Capabilities.css';
 
@@ -401,57 +397,11 @@ function ContinuousEngineeringMockup() {
 
 export function Capabilities() {
   const { t } = useLanguage();
-  const sectionRef = useRef(null);
-  const gridRef = useRef(null);
-  const reducedMotion = useReducedMotion();
 
-  useGSAP(
-    () => {
-      if (reducedMotion || !sectionRef.current) return;
-
-      // ── Section Header Reveal ──
-      gsap.fromTo(
-        '.capabilities .section-intro',
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          ease: ANIMATION_TOKENS.easings.smooth,
-          scrollTrigger: {
-            trigger: '.capabilities .section-head',
-            start: 'top 85%',
-            once: true,
-          },
-        },
-      );
-
-      // ── Asymmetric Showcase Cards Staggered Entrance ──
-      const cards = gsap.utils.toArray('.cap-feature');
-      gsap.fromTo(
-        cards,
-        { opacity: 0, y: 45, scale: 0.97 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: ANIMATION_TOKENS.easings.precision,
-          scrollTrigger: {
-            trigger: gridRef.current,
-            start: 'top 82%',
-            once: true,
-          },
-        },
-      );
-    },
-    { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true },
-  );
+  // Scroll entrances are handled by the CSS data-reveal system.
 
   return (
     <section
-      ref={sectionRef}
       id="capabilities"
       className="section section--dark capabilities"
       aria-labelledby="capabilities-title"
@@ -459,18 +409,26 @@ export function Capabilities() {
       <div className="site-wrap">
         <div className="section-head">
           <div>
-            <span className="section-eyebrow font-mono">{t('cap_eyebrow')}</span>
+            <span className="section-eyebrow font-mono" data-reveal="fade">
+              {t('cap_eyebrow')}
+            </span>
             <h2 id="capabilities-title" className="section-title">
               <BlurInText text={t('cap_h')} by="words" duration={0.65} stagger={0.045} />
             </h2>
           </div>
-          <p className="section-intro">{t('cap_sub')}</p>
+          <p className="section-intro" data-reveal style={{ '--reveal-delay': '120ms' }}>
+            {t('cap_sub')}
+          </p>
         </div>
 
         {/* ── EventBeds-Inspired Asymmetric Bento Feature Showcase ── */}
-        <div ref={gridRef} className="capabilities__showcase">
+        <div className="capabilities__showcase">
           {/* Card 1: Enterprise Business Systems (Heroic Wide Card) */}
-          <article className="cap-feature cap-feature--wide cap-feature--erp">
+          <article
+            className="cap-feature cap-feature--wide cap-feature--erp"
+            data-reveal
+            style={{ '--reveal-delay': '0ms' }}
+          >
             <div className="cap-feature__meta">
               <div className="cap-feature__tag-row">
                 <span className="cap-feature__num font-mono">01</span>
@@ -485,7 +443,11 @@ export function Capabilities() {
           </article>
 
           {/* Card 2: Custom Web & Mobile Platforms */}
-          <article className="cap-feature cap-feature--half cap-feature--software">
+          <article
+            className="cap-feature cap-feature--half cap-feature--software"
+            data-reveal
+            style={{ '--reveal-delay': '110ms' }}
+          >
             <div className="cap-feature__meta">
               <div className="cap-feature__tag-row">
                 <span className="cap-feature__num font-mono">02</span>
@@ -500,7 +462,11 @@ export function Capabilities() {
           </article>
 
           {/* Card 3: Digital Products & E-Commerce */}
-          <article className="cap-feature cap-feature--half cap-feature--products">
+          <article
+            className="cap-feature cap-feature--half cap-feature--products"
+            data-reveal
+            style={{ '--reveal-delay': '220ms' }}
+          >
             <div className="cap-feature__meta">
               <div className="cap-feature__tag-row">
                 <span className="cap-feature__num font-mono">03</span>
@@ -515,7 +481,11 @@ export function Capabilities() {
           </article>
 
           {/* Card 4: AI Solutions & Automation */}
-          <article className="cap-feature cap-feature--half cap-feature--ai">
+          <article
+            className="cap-feature cap-feature--half cap-feature--ai"
+            data-reveal
+            style={{ '--reveal-delay': '330ms' }}
+          >
             <div className="cap-feature__meta">
               <div className="cap-feature__tag-row">
                 <span className="cap-feature__num font-mono">04</span>
@@ -530,7 +500,11 @@ export function Capabilities() {
           </article>
 
           {/* Card 5: Cloud Architecture & High-Scale Infrastructure */}
-          <article className="cap-feature cap-feature--half cap-feature--cloud">
+          <article
+            className="cap-feature cap-feature--half cap-feature--cloud"
+            data-reveal
+            style={{ '--reveal-delay': '440ms' }}
+          >
             <div className="cap-feature__meta">
               <div className="cap-feature__tag-row">
                 <span className="cap-feature__num font-mono">05</span>
@@ -545,7 +519,11 @@ export function Capabilities() {
           </article>
 
           {/* Card 6: Continuous Engineering & Dedicated SLAs (Full Width Anchoring) */}
-          <article className="cap-feature cap-feature--wide cap-feature--sla">
+          <article
+            className="cap-feature cap-feature--wide cap-feature--sla"
+            data-reveal
+            style={{ '--reveal-delay': '550ms' }}
+          >
             <div className="cap-feature__meta">
               <div className="cap-feature__tag-row">
                 <span className="cap-feature__num font-mono">06</span>
@@ -560,6 +538,13 @@ export function Capabilities() {
               <ContinuousEngineeringMockup />
             </div>
           </article>
+
+          <div className="section-cta" data-reveal>
+            <p>{t('cap_cta')}</p>
+            <a className="btn btn--primary" href="#contact">
+              <span>{t('cta_start')}</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useGSAP } from '@gsap/react';
-import { gsap, ScrollTrigger } from '../../animations/gsapConfig';
+import { ScrollTrigger } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { LanguageToggle } from '../ui/LanguageToggle';
@@ -53,24 +52,13 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  useGSAP(
-    () => {
-      if (reducedMotion || !navRef.current) return;
-
-      gsap.fromTo(
-        ['.navbar__brand', '.navbar__dock'],
-        { opacity: 0, y: -16 },
-        { opacity: 1, y: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out', delay: 0.1 },
-      );
-    },
-    { scope: navRef, dependencies: [reducedMotion], revertOnUpdate: true },
-  );
+  // Entrance uses the CSS data-reveal system (see global.css).
 
   const navLinks = [
     { link: '#approach', label: t('nav_approach') },
+    { link: '#work', label: t('nav_work') },
     { link: '#capabilities', label: t('nav_services') },
     { link: '#process', label: t('nav_process') },
-    { link: '#work', label: t('nav_work') },
   ];
 
   return (
@@ -80,7 +68,13 @@ export function Navbar() {
       className={`navbar ${scrolled ? 'navbar--scrolled' : 'navbar--hero'}`}
     >
       <div className="navbar__inner site-wrap">
-        <a href="#top" className="navbar__brand" dir="ltr" aria-label={t('brand_home')}>
+        <a
+          href="#top"
+          className="navbar__brand"
+          data-reveal="fade"
+          dir="ltr"
+          aria-label={t('brand_home')}
+        >
           <span className="navbar__logo-glyph">
             <AtomLogo size={32} />
           </span>
