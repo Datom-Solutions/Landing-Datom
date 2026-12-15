@@ -7,7 +7,7 @@
  * itself (audit D67) regardless of origin/edge settings. Binary images
  * and fonts are already compressed and are skipped.
  */
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 
@@ -29,13 +29,16 @@ let count = 0;
 let savedBytes = 0;
 
 function walk(dir) {
-  for (const entry of readdirSync(dir)) {
-    const full = join(dir, entry);
-    if (statSync(full).isDirectory()) {
+  // Dirent-based traversal: no separate stat/access check before reading
+  // (avoids check-then-use filesystem races on the file paths).
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
       walk(full);
       continue;
     }
-    const ext = entry.slice(entry.lastIndexOf('.')).toLowerCase();
+    if (!entry.isFile()) continue;
+    const ext = entry.name.slice(entry.name.lastIndexOf('.')).toLowerCase();
     if (!COMPRESSIBLE.has(ext)) continue;
     const original = readFileSync(full);
     if (original.length === 0) continue;
