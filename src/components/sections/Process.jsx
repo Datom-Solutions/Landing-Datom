@@ -13,7 +13,7 @@ const STEP_METAS = [
   { phase: 'PHASE 03', deliverable: 'Bespoke UI Design Preview' },
   { phase: 'PHASE 04', deliverable: 'Zero-Risk Walkthrough' },
   { phase: 'PHASE 05', deliverable: 'Fixed-Cost Agreement' },
-  { phase: 'PHASE 06', deliverable: 'Production Launch & 90-Day SLA' },
+  { phase: 'PHASE 06', deliverable: 'Production Launch & 90-Day Support' },
 ];
 
 export function Process() {

@@ -13,15 +13,15 @@ function ArchitectureVisual() {
       <div className="pos-arch__code font-mono">
         <div className="pos-arch__line">
           <span className="pos-arch__kw">type</span>{' '}
-          <span className="pos-arch__type">SovereignCore</span> = &#123;
+          <span className="pos-arch__type">YourSystem</span> = &#123;
         </div>
         <div className="pos-arch__line pos-arch__line--indent">
           <span className="pos-arch__prop">dataModel</span>:{' '}
-          <span className="pos-arch__str">"Postgres + Timescale"</span>;
+          <span className="pos-arch__str">"organized and secure"</span>;
         </div>
         <div className="pos-arch__line pos-arch__line--indent">
           <span className="pos-arch__prop">edgeDelivery</span>:{' '}
-          <span className="pos-arch__str">"Global Sub-50ms"</span>;
+          <span className="pos-arch__str">"fast worldwide"</span>;
         </div>
         <div className="pos-arch__line pos-arch__line--indent">
           <span className="pos-arch__prop">vendorLockIn</span>:{' '}

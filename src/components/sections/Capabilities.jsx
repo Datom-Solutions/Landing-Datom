@@ -179,7 +179,7 @@ function EcommerceMockup() {
           <span className="dot dot--green" />
         </div>
         <span className="cap-mockup__title-bar font-mono">store.varna.com/cart</span>
-        <span className="cap-ecom__badge font-mono">0.32s SPEED</span>
+        <span className="cap-ecom__badge font-mono">FAST MOBILE PAGES</span>
       </div>
 
       <div className="cap-ecom__content">
@@ -208,8 +208,10 @@ function EcommerceMockup() {
             <span className="cap-ecom__highlight">INSTAPAY / CARD</span>
           </div>
           <div className="cap-ecom__summary-line">
-            <span>{isAr ? 'معدل التحويل' : 'CONVERSION RATE'}</span>
-            <span className="cap-ecom__highlight">4.8% (HIGH)</span>
+            <span>{isAr ? 'شراء سريع' : 'FAST CHECKOUT'}</span>
+            <span className="cap-ecom__highlight">
+              {isAr ? 'خطوات قليلة للدفع' : 'FEW TAPS TO PAY'}
+            </span>
           </div>
           <button type="button" tabIndex={-1} className="cap-ecom__btn">
             {isAr ? 'إتمام الشراء السريع ↗' : 'Instant Checkout ↗'}
@@ -255,7 +257,7 @@ function AiAutomationMockup() {
             <span className="cap-ai__bubble-author font-mono">
               {isAr ? 'وكيل داتوم الذكي' : 'DATOM AI AGENT'}
             </span>
-            <span className="cap-ai__latency font-mono">140ms</span>
+            <span className="cap-ai__latency font-mono">{isAr ? 'رد فوري' : 'INSTANT REPLY'}</span>
           </div>
           <p>
             {isAr
@@ -296,7 +298,7 @@ function CloudApiMockup() {
           <span className="dot dot--green" />
         </div>
         <span className="cap-mockup__title-bar font-mono">edge.infrastructure.log</span>
-        <span className="cap-cloud__latency-pill font-mono">18ms AVG</span>
+        <span className="cap-cloud__latency-pill font-mono">GLOBAL EDGE DELIVERY</span>
       </div>
 
       <div className="cap-cloud__body font-mono">
@@ -306,10 +308,10 @@ function CloudApiMockup() {
           <span className="cap-cloud__key">"cdn_delivery"</span>:{' '}
           <span className="cap-cloud__val">"Cloudflare Workers"</span>,<br />
           <span className="cap-cloud__key">"ssl_transport"</span>:{' '}
-          <span className="cap-cloud__val">"TLS 1.3 / ChaCha20"</span>,<br />
-          <span className="cap-cloud__key">"cache_hit_ratio"</span>:{' '}
-          <span className="cap-cloud__num">0.968</span>,<br />
-          <span className="cap-cloud__key">"sovereignty"</span>:{' '}
+          <span className="cap-cloud__val">"ENCRYPTED CONNECTIONS"</span>,<br />
+          <span className="cap-cloud__key">"fast_loading"</span>:{' '}
+          <span className="cap-cloud__val">"FAST ON MOBILE"</span>,<br />
+          <span className="cap-cloud__key">"full_ownership"</span>:{' '}
           <span className="cap-cloud__bool">true</span>
         </div>
 
@@ -317,17 +319,17 @@ function CloudApiMockup() {
           <div className="cap-cloud__node">
             <span className="pulse-dot pulse-dot--green" />
             <span>ALEXANDRIA</span>
-            <span className="cap-cloud__ms">12ms</span>
+            <span className="cap-cloud__ms">FAST</span>
           </div>
           <div className="cap-cloud__node">
             <span className="pulse-dot pulse-dot--green" />
             <span>CAIRO</span>
-            <span className="cap-cloud__ms">18ms</span>
+            <span className="cap-cloud__ms">FAST</span>
           </div>
           <div className="cap-cloud__node">
             <span className="pulse-dot pulse-dot--green" />
             <span>FRANKFURT</span>
-            <span className="cap-cloud__ms">46ms</span>
+            <span className="cap-cloud__ms">GLOBAL</span>
           </div>
         </div>
       </div>
@@ -347,14 +349,14 @@ function ContinuousEngineeringMockup() {
           <span className="dot dot--green" />
         </div>
         <span className="cap-mockup__title-bar font-mono">sla.monitoring.datom</span>
-        <span className="cap-sla__uptime-badge font-mono">99.98% SLA</span>
+        <span className="cap-sla__uptime-badge font-mono">PROACTIVE MONITORING</span>
       </div>
 
       <div className="cap-sla__body">
         <div className="cap-sla__uptime-row">
           <div className="cap-sla__uptime-header font-mono">
             <span>{isAr ? 'استقرار النظام خلال ٩٠ يوماً' : '90-Day Continuous Health'}</span>
-            <span className="cap-sla__uptime-num">100% OPERATIONAL</span>
+            <span className="cap-sla__uptime-num">MONITORED 24/7</span>
           </div>
           {/* Uptime bars grid */}
           <div className="cap-sla__bars" aria-hidden="true">
@@ -382,7 +384,7 @@ function ContinuousEngineeringMockup() {
               {isAr ? 'ترقيات استباقية' : 'Continuous'} <span className="cap-sla__check">✓</span>
             </p>
             <span className="cap-sla__card-sub font-mono">
-              {isAr ? 'حماية مستمرة' : 'Zero-Day Hardened'}
+              {isAr ? 'تحديثات أمان استباقية' : 'Proactive Security Updates'}
             </span>
           </div>
         </div>
