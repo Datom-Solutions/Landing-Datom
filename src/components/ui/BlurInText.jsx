@@ -2,95 +2,50 @@ import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap } from '../../animations/gsapConfig';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useLiteMode } from '../../hooks/usePerformanceMode';
 import './BlurInText.css';
 
 /**
- * Split text animation that keeps the original text available to assistive
- * technology and is skipped entirely for reduced-motion users.
+ * Calm single-element reveal. The text stays whole — no per-character
+ * splitting, blur or stagger — so headings never flicker while scrolling.
  */
-export function BlurInText({
-  text,
-  by = 'chars',
-  className = '',
-  duration = 0.7,
-  delay = 0,
-  stagger = 0.02,
-  ease = 'power3.out',
-  once = true,
-  as: Tag = 'span',
-}) {
+export function BlurInText({ text, className = '', duration = 0.45, delay = 0, as: Tag = 'span' }) {
   const containerRef = useRef(null);
   const reducedMotion = useReducedMotion();
-
-  const words = String(text).split(/\s+/).filter(Boolean);
-  const units = by === 'words' ? words : [...String(text)];
+  const liteMode = useLiteMode();
 
   useGSAP(
     () => {
-      if (reducedMotion || !containerRef.current) return;
+      if (reducedMotion || liteMode || !containerRef.current) return;
 
-      const targets = containerRef.current.querySelectorAll('.blur-unit');
-      if (!targets.length) return;
-
-      const isMobile = window.innerWidth < 768;
       gsap.fromTo(
-        targets,
-        { opacity: 0, filter: isMobile ? 'blur(4px)' : 'blur(8px)', yPercent: 20 },
+        containerRef.current,
+        { opacity: 0, y: 10 },
         {
           opacity: 1,
-          filter: 'blur(0px)',
-          yPercent: 0,
+          y: 0,
           duration,
           delay,
-          stagger,
-          ease,
-          force3D: true,
-          onComplete: () => {
-            gsap.set(targets, { clearProps: 'filter,willChange' });
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top 92%',
+            once: true,
           },
-          scrollTrigger: once
-            ? { trigger: containerRef.current, start: 'top 90%', once: true }
-            : undefined,
         },
       );
     },
     {
       scope: containerRef,
-      dependencies: [text, by, duration, delay, stagger, ease, once, reducedMotion],
+      dependencies: [text, duration, delay, reducedMotion, liteMode],
       revertOnUpdate: true,
     },
   );
 
-  if (reducedMotion) {
-    return <Tag className={className}>{text}</Tag>;
-  }
-
-  if (by === 'words') {
-    return (
-      <Tag ref={containerRef} className={className}>
-        <span className="sr-only">{text}</span>
-        <span aria-hidden="true">
-          {units.map((word, wordIndex) => (
-            <span className="blur-word" key={`word-${wordIndex}`}>
-              <span className="blur-unit">{word}</span>
-              {wordIndex < units.length - 1 && <span className="blur-space">&nbsp;</span>}
-            </span>
-          ))}
-        </span>
-      </Tag>
-    );
-  }
-
   return (
-    <Tag ref={containerRef} className={className}>
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true">
-        {units.map((char, index) => (
-          <span className="blur-unit" key={`char-${index}`}>
-            {char === ' ' ? '\u00A0' : char}
-          </span>
-        ))}
-      </span>
+    <Tag ref={containerRef} className={`reveal-text ${className}`.trim()}>
+      {text}
     </Tag>
   );
 }

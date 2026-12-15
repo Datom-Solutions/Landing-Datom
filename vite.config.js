@@ -9,14 +9,9 @@ const contentSecurityPolicy = {
   'default-src': ["'self'"],
   'base-uri': ["'self'"],
   'object-src': ["'none'"],
-  'script-src': ["'self'"],
-  'style-src': [
-    "'self'",
-    "'unsafe-inline'",
-    'https://api.fontshare.com',
-    'https://fonts.googleapis.com',
-  ],
-  'font-src': ["'self'", 'data:', 'https://cdn.fontshare.com', 'https://fonts.gstatic.com'],
+  'script-src': ["'self'", "'sha256-kJl8MhVyr62sGSCNPM1BzdNCKoH0n/IW31QJjdWHQPc='"],
+  'style-src': ["'self'", "'unsafe-inline'"],
+  'font-src': ["'self'", 'data:'],
   'img-src': ["'self'", 'data:', 'blob:'],
   'media-src': ["'self'", 'blob:'],
   'connect-src': ["'self'"],
@@ -26,10 +21,28 @@ const contentSecurityPolicy = {
   'form-action': ["'self'", 'https://wa.me', 'https://api.whatsapp.com'],
 };
 
+// Preview deployments are built once and reused for both preview and
+// production, so mark the preview build as noindex at build time. The
+// production CI build leaves the normal indexable meta tag in place.
+function previewNoIndex() {
+  return {
+    name: 'preview-no-index',
+    apply: 'build',
+    transformIndexHtml(html) {
+      if (globalThis.process?.env?.SITE_ENV !== 'preview') return html;
+      return html.replace(
+        /<meta name="robots" content="[^"]*" \/>/,
+        '<meta name="robots" content="noindex, nofollow" />',
+      );
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
+    previewNoIndex(),
     // Inject a defence-in-depth CSP meta tag into the built HTML. The plugin
     // only runs for builds; the dev server stays usable with Vite's HMR.
     // Attribute hashing is disabled: it emits empty `*-src-attr` directives,

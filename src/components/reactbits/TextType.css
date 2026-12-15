@@ -1,8 +1,8 @@
 /* ── TextType — Typewriter Component Styles ── */
 
 .text-type {
-  display: inline;
-  white-space: pre-wrap;
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .text-type__text {

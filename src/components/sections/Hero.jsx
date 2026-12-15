@@ -176,38 +176,6 @@ export function Hero() {
             scrub: 1,
           },
         });
-
-        // Floating chips with staggered parallax velocities
-        gsap.to('.hero__chip--one', {
-          y: -40,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.2,
-          },
-        });
-        gsap.to('.hero__chip--two', {
-          y: 60,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.8,
-          },
-        });
-        gsap.to('.hero__chip--three', {
-          y: -55,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.4,
-          },
-        });
       });
 
       return () => mm.revert();
@@ -265,13 +233,8 @@ export function Hero() {
               <TextType
                 texts={
                   dir === 'rtl'
-                    ? ['في الصميم.', 'في كل حل.', 'يقود النمو.', 'يصنع الفارق.']
-                    : [
-                        'at its core.',
-                        'in every solution.',
-                        'that drives growth.',
-                        'that makes the difference.',
-                      ]
+                    ? ['في الصميم.', 'بالتصميم.', 'في الحركة.', 'قابلة للتوسع.']
+                    : ['at its core.', 'by design.', 'in motion.', 'that scales.']
                 }
                 typingSpeed={75}
                 deletingSpeed={40}
@@ -446,9 +409,11 @@ export function Hero() {
             </div>
           </div>
 
-          <span className="hero__chip hero__chip--one">Strategy</span>
-          <span className="hero__chip hero__chip--two">Engineering</span>
-          <span className="hero__chip hero__chip--three">Scale</span>
+          <div className="hero__chip-row">
+            <span className="hero__chip hero__chip--one">Strategy</span>
+            <span className="hero__chip hero__chip--two">Engineering</span>
+            <span className="hero__chip hero__chip--three">Scale</span>
+          </div>
         </div>
       </div>
     </section>

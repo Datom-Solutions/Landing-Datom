@@ -55,8 +55,10 @@
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-.navbar__brand:hover .navbar__logo-glyph {
-  transform: rotate(12deg) scale(1.06);
+@media (hover: hover) and (pointer: fine) {
+  .navbar__brand:hover .navbar__logo-glyph {
+    transform: rotate(12deg) scale(1.06);
+  }
 }
 
 .navbar__brand-text {
