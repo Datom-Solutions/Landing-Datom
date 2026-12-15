@@ -11,7 +11,7 @@ export const PORTFOLIO = [
     category: 'Hospitality & Mobile Fleet',
     isExternal: true,
     domain: 'standardcatering.org',
-    image: '/work/standard-catering.jpeg',
+    image: '/work/standard-catering.webp',
   },
   {
     id: 'hagar-crm',
@@ -25,7 +25,7 @@ export const PORTFOLIO = [
     category: 'Recovery Centre Operations',
     isExternal: true,
     domain: 'crm-demo.web-hub-info-2026.workers.dev',
-    image: '/work/hagar-dashboard.jpeg',
+    image: '/work/hagar-dashboard.webp',
   },
   {
     id: 'hagar-website',
@@ -39,7 +39,7 @@ export const PORTFOLIO = [
     category: '7GR Recovery Center',
     isExternal: true,
     domain: '7grweb.web-hub-info-2026.workers.dev',
-    image: '/work/hagar-website.jpeg',
+    image: '/work/7gr-recovery-center.webp',
   },
   {
     id: 'w3y',
@@ -53,7 +53,7 @@ export const PORTFOLIO = [
     category: 'Digital Wellbeing App',
     isExternal: true,
     domain: 'w3y.web-hub-info-2026.workers.dev',
-    image: '/work/w3y.jpeg',
+    image: '/work/w3y.webp',
   },
   {
     id: 'varna',
@@ -67,6 +67,6 @@ export const PORTFOLIO = [
     category: "Women's Footwear Store",
     isExternal: true,
     domain: 'varna.web-hub-info-2026.workers.dev',
-    image: '/work/varna.jpeg',
+    image: '/work/varna.webp',
   },
 ];
