@@ -19,7 +19,10 @@
   },
   "scripts": {
     "dev": "vite",
+    "predev": "node scripts/generate-config.mjs",
     "build": "vite build",
+    "prebuild": "node scripts/generate-config.mjs",
+    "config:generate": "node scripts/generate-config.mjs",
     "preview": "vite preview",
     "test": "node --test $(find tests/unit tests/integration -name '*.test.js' | tr '\\n' ' ')",
     "test:unit": "node --test $(find tests/unit -name '*.test.js' | tr '\\n' ' ')",
