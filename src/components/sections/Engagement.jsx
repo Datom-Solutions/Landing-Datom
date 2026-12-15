@@ -72,7 +72,7 @@ export function Engagement() {
       // ── Head Reveal ──
       gsap.fromTo(
         '.engagement .section-intro',
-        { opacity: 0, y: 20 },
+        { opacity: 0.5, y: 8 },
         {
           opacity: 1,
           y: 0,
@@ -90,14 +90,14 @@ export function Engagement() {
       const models = gsap.utils.toArray('.engagement-card');
       gsap.fromTo(
         models,
-        { opacity: 0, y: 40, scale: 0.96 },
+        { opacity: 0.5, y: 8 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
           duration: 0.8,
           stagger: 0.15,
-          ease: ANIMATION_TOKENS.easings.precision,
+          ease: ANIMATION_TOKENS.easings.smooth,
           scrollTrigger: {
             trigger: modelsRef.current,
             start: 'top 82%',
@@ -110,13 +110,13 @@ export function Engagement() {
       const teamCards = gsap.utils.toArray('.team-card');
       gsap.fromTo(
         teamCards,
-        { opacity: 0, y: 24 },
+        { opacity: 0.5, y: 8 },
         {
           opacity: 1,
           y: 0,
           duration: 0.65,
           stagger: 0.08,
-          ease: ANIMATION_TOKENS.easings.precision,
+          ease: ANIMATION_TOKENS.easings.smooth,
           clearProps: 'transform',
           scrollTrigger: {
             trigger: teamRef.current,

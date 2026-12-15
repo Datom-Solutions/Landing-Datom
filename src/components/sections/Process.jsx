@@ -30,7 +30,7 @@ export function Process() {
       // ── Head Reveal ──
       gsap.fromTo(
         '.process .section-intro',
-        { opacity: 0, y: 20 },
+        { opacity: 0.5, y: 8 },
         {
           opacity: 1,
           y: 0,
@@ -48,13 +48,13 @@ export function Process() {
       const steps = gsap.utils.toArray('.process-step');
       gsap.fromTo(
         steps,
-        { opacity: 0, y: 35 },
+        { opacity: 0.5, y: 8 },
         {
           opacity: 1,
           y: 0,
           duration: 0.7,
           stagger: 0.1,
-          ease: ANIMATION_TOKENS.easings.precision,
+          ease: ANIMATION_TOKENS.easings.smooth,
           scrollTrigger: {
             trigger: trackRef.current,
             start: 'top 82%',

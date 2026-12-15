@@ -412,7 +412,7 @@ export function Capabilities() {
       // ── Section Header Reveal ──
       gsap.fromTo(
         '.capabilities .section-intro',
-        { opacity: 0, y: 20 },
+        { opacity: 0.5, y: 8 },
         {
           opacity: 1,
           y: 0,
@@ -430,14 +430,14 @@ export function Capabilities() {
       const cards = gsap.utils.toArray('.cap-feature');
       gsap.fromTo(
         cards,
-        { opacity: 0, y: 45, scale: 0.97 },
+        { opacity: 0.5, y: 8 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
           duration: 0.8,
           stagger: 0.12,
-          ease: ANIMATION_TOKENS.easings.precision,
+          ease: ANIMATION_TOKENS.easings.smooth,
           scrollTrigger: {
             trigger: gridRef.current,
             start: 'top 82%',

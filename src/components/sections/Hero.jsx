@@ -71,52 +71,52 @@ export function Hero() {
     () => {
       if (reducedMotion) return;
 
-      const tl = gsap.timeline({ defaults: { ease: ANIMATION_TOKENS.easings.precision } });
+      const tl = gsap.timeline({ defaults: { ease: ANIMATION_TOKENS.easings.smooth } });
 
       // ── Initial Coordinated Entrance ──
       tl.fromTo(
         '.hero__title .hero__line',
-        { opacity: 0, y: 32, skewY: 1 },
-        { opacity: 1, y: 0, skewY: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' },
+        { opacity: 0.5, y: 12, skewY: 0 },
+        { opacity: 1, y: 0, skewY: 0, duration: 0.85, stagger: 0.12, ease: 'power2.out' },
       )
         .fromTo(
           '.hero__lede',
-          { opacity: 0, y: 18 },
+          { opacity: 0.5, y: 8 },
           { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' },
           '-=0.45',
         )
         .fromTo(
           '.hero__proof-item',
-          { opacity: 0, y: 14, scale: 0.95 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.08, ease: 'back.out(1.4)' },
+          { opacity: 0.5, y: 8 },
+          { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'power2.out' },
           '-=0.4',
         )
         .fromTo(
           '.hero__actions .btn',
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power3.out' },
+          { opacity: 0.5, y: 8 },
+          { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out' },
           '-=0.35',
         )
         // 3D Dashboard shell entrance
         .fromTo(
           '.preview-shell',
-          { opacity: 0, y: 48, scale: 0.94, rotateX: 10, rotateY: -6 },
+          { opacity: 0.5, y: 20, scale: 0.98, rotateX: 4, rotateY: -2 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
             rotateX: 2,
             rotateY: -3,
-            duration: 1.1,
-            ease: 'power3.out',
+            duration: 0.8,
+            ease: 'power2.out',
           },
           '-=0.85',
         )
         // Internal metric cards reveal
         .fromTo(
           '.preview-metric',
-          { opacity: 0, y: 16, scale: 0.96 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.45, stagger: 0.08, ease: 'power2.out' },
+          { opacity: 0.5, y: 8 },
+          { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'power2.out' },
           '-=0.55',
         )
         // Activity chart bars upward growth
@@ -125,13 +125,6 @@ export function Hero() {
           { scaleY: 0 },
           { scaleY: 1, duration: 0.6, stagger: 0.03, ease: 'power2.out' },
           '-=0.45',
-        )
-        // Floating chips entrance with soft bounce
-        .fromTo(
-          '.hero__chip',
-          { opacity: 0, scale: 0.75, y: 14 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'back.out(1.6)' },
-          '-=0.4',
         );
 
       // ── Premium Atmosphere Intro ──
@@ -246,7 +239,7 @@ export function Hero() {
             {/* Stable, screen-reader-friendly heading while the typewriter
                 animation cycles through its phrases. */}
             <span className="sr-only">
-              {t('h1_a')} {t('h1_b')}
+              Datom Solutions — {t('h1_a')} {t('h1_b')}
             </span>
           </h1>
 
@@ -407,12 +400,6 @@ export function Hero() {
                 </div>
               </div>
             </div>
-          </div>
-
-          <div className="hero__chip-row">
-            <span className="hero__chip hero__chip--one">Strategy</span>
-            <span className="hero__chip hero__chip--two">Engineering</span>
-            <span className="hero__chip hero__chip--three">Scale</span>
           </div>
         </div>
       </div>

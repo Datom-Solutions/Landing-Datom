@@ -1,0 +1,6 @@
+# TODO(custom-domain): when a domain is attached in Cloudflare Pages, replace
+# this comment with a permanent redirect from the old host. Example:
+# https://datom-solutions.pages.dev/* https://YOUR_DOMAIN/:splat 301
+#
+# Keep this file active with comments only until the domain exists, so no
+# catch-all redirect interferes with the current pages.dev deployment.

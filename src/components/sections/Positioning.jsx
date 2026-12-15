@@ -144,13 +144,13 @@ export function Positioning() {
       headTl
         .fromTo(
           '.positioning .section-intro',
-          { opacity: 0, y: 20 },
+          { opacity: 0.5, y: 8 },
           { opacity: 1, y: 0, duration: 0.65, ease: ANIMATION_TOKENS.easings.smooth },
         )
         .fromTo(
           '.positioning__statement',
-          { opacity: 0, y: 30, scale: 0.98 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: ANIMATION_TOKENS.easings.precision },
+          { opacity: 0.5, y: 8 },
+          { opacity: 1, y: 0, duration: 0.55, ease: ANIMATION_TOKENS.easings.smooth },
           '-=0.3',
         );
 
@@ -158,14 +158,14 @@ export function Positioning() {
       const cards = gsap.utils.toArray('.positioning-card');
       gsap.fromTo(
         cards,
-        { opacity: 0, y: 40, scale: 0.96 },
+        { opacity: 0.5, y: 8 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
           duration: 0.8,
           stagger: 0.14,
-          ease: ANIMATION_TOKENS.easings.precision,
+          ease: ANIMATION_TOKENS.easings.smooth,
           scrollTrigger: {
             trigger: gridRef.current,
             start: 'top 82%',

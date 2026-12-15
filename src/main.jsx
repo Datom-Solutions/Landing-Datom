@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
+import { ErrorBoundary } from './components/ui/ErrorBoundary.jsx';
 import { detectLiteMode } from './hooks/usePerformanceMode.js';
 
 // Set the performance tier before the first paint so lightweight CSS wins the
@@ -8,7 +9,9 @@ import { detectLiteMode } from './hooks/usePerformanceMode.js';
 document.documentElement.dataset.perf = detectLiteMode() ? 'light' : 'full';
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+  <ErrorBoundary>
+    <StrictMode>
+      <App />
+    </StrictMode>
+  </ErrorBoundary>,
 );

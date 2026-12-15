@@ -58,8 +58,12 @@ test('the built-in CSP meta policy never allows unsafe script execution', () => 
 
   const scriptSrc = viteConfig.match(/'script-src': \[([^\]]+)\]/)?.[1] ?? '';
   assert.match(scriptSrc, /"'self'"/, 'same-origin scripts must remain allowed');
-  assert.match(scriptSrc, /'sha256-[^']+'/, 'the inline JSON-LD must be hash-allowed');
   assert.doesNotMatch(scriptSrc, /unsafe-inline|unsafe-eval|https?:/);
+
+  const headers = read('public/_headers');
+  const headerScriptSrc = headers.match(/script-src ([^;]+);/)?.[1] ?? '';
+  assert.match(headerScriptSrc, /'sha256-[^']+'/, 'JSON-LD sha256 hash must be present');
+  assert.match(headerScriptSrc, /'sha384-[^']+'/, 'JSON-LD sha384 hash must be present');
   assert.match(viteConfig, /'frame-src': \["'none'"\]/);
   assert.match(viteConfig, /'object-src': \["'none'"\]/);
   assert.match(viteConfig, /onDev: 'skip'/, 'the CSP plugin must not break dev HMR');
