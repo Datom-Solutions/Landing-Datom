@@ -7,6 +7,10 @@ import { BlurInText } from '../ui/BlurInText';
 import { WHATSAPP_NUMBER, WHATSAPP_RAW, EMAIL_ADDRESS } from '../../data/translations';
 import './Contact.css';
 
+// TODO(contact-protection): current mailto/WhatsApp links are kept by owner
+// decision. If scraping becomes a problem, add Turnstile + a Pages Function
+// with a relay env var (CONTACT_TO_EMAIL) and replace these direct links.
+
 export function Contact({ contactName, onContactNameChange }) {
   const { lang, t, dir } = useLanguage();
   const [need, setNeed] = useState('site');
@@ -60,7 +64,7 @@ export function Contact({ contactName, onContactNameChange }) {
       // ── Head Reveal ──
       gsap.fromTo(
         '.contact .section-intro, .contact__hero-banner',
-        { opacity: 0, y: 20 },
+        { opacity: 0.5, y: 8 },
         {
           opacity: 1,
           y: 0,
@@ -86,12 +90,12 @@ export function Contact({ contactName, onContactNameChange }) {
 
       tl.fromTo(
         '.contact__form-panel',
-        { opacity: 0, y: 35, scale: 0.98 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: ANIMATION_TOKENS.easings.precision },
+        { opacity: 0.5, y: 8 },
+        { opacity: 1, y: 0, duration: 0.55, ease: ANIMATION_TOKENS.easings.smooth },
       ).fromTo(
         '.contact__quick-panel',
-        { opacity: 0, y: 35, scale: 0.98 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: ANIMATION_TOKENS.easings.precision },
+        { opacity: 0.5, y: 8 },
+        { opacity: 1, y: 0, duration: 0.55, ease: ANIMATION_TOKENS.easings.smooth },
         '-=0.6',
       );
     },

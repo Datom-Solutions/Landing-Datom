@@ -50,30 +50,30 @@ export function Footer() {
       )
         .fromTo(
           '.footer-top-row',
-          { opacity: 0, y: 24 },
+          { opacity: 0.5, y: 8 },
           {
             opacity: 1,
             y: 0,
             duration: 0.7,
-            ease: ANIMATION_TOKENS.easings.precision,
+            ease: ANIMATION_TOKENS.easings.smooth,
           },
           '-=0.7',
         )
         .fromTo(
           '.footer-heroic-brand',
-          { opacity: 0, y: 40, scale: 0.96 },
+          { opacity: 0.5, y: 8 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
             duration: 0.85,
-            ease: ANIMATION_TOKENS.easings.precision,
+            ease: ANIMATION_TOKENS.easings.smooth,
           },
           '-=0.5',
         )
         .fromTo(
           '.footer-bottom-bar',
-          { opacity: 0, y: 15 },
+          { opacity: 0.5, y: 8 },
           { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
           '-=0.4',
         );

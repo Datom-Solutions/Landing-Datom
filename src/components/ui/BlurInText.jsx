@@ -9,7 +9,7 @@ import './BlurInText.css';
  * Calm single-element reveal. The text stays whole — no per-character
  * splitting, blur or stagger — so headings never flicker while scrolling.
  */
-export function BlurInText({ text, className = '', duration = 0.45, delay = 0, as: Tag = 'span' }) {
+export function BlurInText({ text, className = '', duration = 0.4, delay = 0, as: Tag = 'span' }) {
   const containerRef = useRef(null);
   const reducedMotion = useReducedMotion();
   const liteMode = useLiteMode();
@@ -20,7 +20,7 @@ export function BlurInText({ text, className = '', duration = 0.45, delay = 0, a
 
       gsap.fromTo(
         containerRef.current,
-        { opacity: 0, y: 10 },
+        { opacity: 0.5, y: 6 },
         {
           opacity: 1,
           y: 0,
@@ -30,7 +30,7 @@ export function BlurInText({ text, className = '', duration = 0.45, delay = 0, a
           clearProps: 'opacity,transform',
           scrollTrigger: {
             trigger: containerRef.current,
-            start: 'top 92%',
+            start: 'top 94%',
             once: true,
           },
         },

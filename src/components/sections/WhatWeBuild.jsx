@@ -87,13 +87,13 @@ export function WhatWeBuild() {
       const cards = cardRefs.current.filter(Boolean);
       gsap.fromTo(
         cards,
-        { opacity: 0, y: 28 },
+        { opacity: 0.5, y: 8 },
         {
           opacity: 1,
           y: 0,
           duration: 0.6,
           stagger: 0.1,
-          ease: 'power3.out',
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top 75%',

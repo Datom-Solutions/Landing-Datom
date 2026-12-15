@@ -51,7 +51,7 @@ export function Solutions() {
       // ── Head Reveal ──
       gsap.fromTo(
         '.solutions .section-intro',
-        { opacity: 0, y: 20 },
+        { opacity: 0.5, y: 8 },
         {
           opacity: 1,
           y: 0,
@@ -78,14 +78,14 @@ export function Solutions() {
 
       tl.fromTo(
         rows,
-        { opacity: 0, y: 35, scale: 0.98 },
+        { opacity: 0.5, y: 8 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
           duration: 0.75,
           stagger: 0.12,
-          ease: ANIMATION_TOKENS.easings.precision,
+          ease: ANIMATION_TOKENS.easings.smooth,
         },
       );
     },
