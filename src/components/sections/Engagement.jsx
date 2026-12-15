@@ -21,7 +21,7 @@ const MODELS = [
     descKey: 'c2_p',
     pointsKey: 'c2_points',
     number: '02',
-    tag: 'CONTINUOUS ENGINEERING & SLA',
+    tag: 'CONTINUOUS SUPPORT & CARE',
     isAccent: true,
   },
 ];

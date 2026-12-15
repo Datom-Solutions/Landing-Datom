@@ -61,7 +61,7 @@ const PANELS_DATA = [
     tags: {
       en: [
         'Dedicated Engineering Pod',
-        'Uptime & Security SLAs',
+        'Uptime & Security Support',
         'Bi-Weekly Feature Sprints',
         'Direct WhatsApp Channel',
       ],

@@ -28,8 +28,8 @@ export const translations = {
   cta_work: { en: 'Client builds', ar: 'شغل عملائنا' },
   cta_preview_btn: { en: 'Request a UI preview', ar: 'اطلب معاينة الواجهة' },
   cap_cta: {
-    en: 'Not sure which of these you need yet? That is exactly what the preview brief settles.',
-    ar: 'مش عارف أي واحدة محتاجها لسه؟ ده بالظبط اللي بتوضّحه جلسة المعاينة.',
+    en: "Not sure which one fits your operation? Tell us the bottleneck and we'll point you to the right build.",
+    ar: 'مش عارف أنهي واحدة تناسب شغلك؟ احكيلنا المشكلة وهندلّك على الحل الصح.',
   },
   sol_cta: {
     en: 'Tell us the friction — your preview brief starts from the workflow that hurts most.',
@@ -119,8 +119,8 @@ export const translations = {
     ar: 'رؤية داتوم // هندسة استراتيجية حقيقية',
   },
   pos_h: {
-    en: "We don't just sell websites. We remove the manual work, delays and errors costing you time and money.",
-    ar: 'مش مجرد بنبيع مواقع؛ بنشيل الشغل اليدوي والتأخير والأخطاء اللي بتكلّفك وقت وفلوس.',
+    en: "We don't just sell websites. We become the technology bench your business can call on.",
+    ar: 'مش مجرد بنبيع مواقع؛ إحنا البنية التقنية اللي شركتك تقدر تعتمد عليها على طول.',
   },
   pos_sub: {
     en: 'Datom is your technology partner: we find where money and hours leak out of your operation, then build the software that plugs the leak.',
@@ -133,8 +133,8 @@ export const translations = {
   },
   pos_f2_t: { en: 'Secure & Reliable by Default', ar: 'أمان واستقرار من الأساس' },
   pos_f2_d: {
-    en: 'Hardened inputs, least-privilege access, monitored deployments, and tested releases — so downtime, errors and lost data stop eating your week.',
-    ar: 'حماية للمدخلات، صلاحيات محدودة، نشر مراقَب، وتحديثات مختبرة — عشان التوقف والأخطاء وفقدان البيانات مياكلوش أسبوعك.',
+    en: 'Strong access controls, monitored deployments, and tested releases — so downtime, errors and lost data stop eating your week.',
+    ar: 'ضوابط وصول قوية، ونشر مراقَب، وتحديثات مختبرة — عشان التوقف والأخطاء وفقدان البيانات مياكلوش أسبوعك.',
   },
   pos_f3_t: { en: 'Design Preview Before Commitment', ar: 'معاينة تصميم قبل أي التزام' },
   pos_f3_d: {
@@ -171,10 +171,10 @@ export const translations = {
     ar: 'اختر مشروعاً أو اسحب لمقارنة النماذج.',
   },
   work_p: {
-    en: 'Selected real systems running in production, shared with full client authorization.',
-    ar: 'نماذج حقيقية شغالة على أرض الواقع، معروضة بموافقة أصحابها الكاملة.',
+    en: 'Selected client work — live sites and interactive previews, shared with permission.',
+    ar: 'أعمال مختارة لعملاء — مواقع حية ومعاينات تفاعلية، معروضة بإذن أصحابها.',
   },
-  w1_tag: { en: 'Production Platform', ar: 'منصة لايف' },
+  w1_tag: { en: 'Live Production Platform', ar: 'منصة إنتاج حية' },
   w1_alt: {
     en: 'Screenshot of the Standard Catering website',
     ar: 'لقطة من موقع ستاندرد كيتيرينج',
@@ -183,25 +183,25 @@ export const translations = {
     en: 'Mobile catering & hospitality fleet across Egypt: food trucks, open buffets and live cooking stations. Arabic-first architecture with instant quote configurators and direct WhatsApp integration.',
     ar: 'ضيافة متنقلة في مصر: عربيات أكل وبوفيهات مفتوحة ومحطات حية. موقع عربي بالكامل فيه استعراض للباقات، وتكوين عروض الأسعار، وشات واتساب مباشر.',
   },
-  w2_tag: { en: 'CRM & Operations Portal', ar: 'لوحة CRM وتشغيل' },
+  w2_tag: { en: 'Interactive Demo', ar: 'عرض تفاعلي تجريبي' },
   w2_alt: { en: 'Screenshot of the Hagar CRM demo portal', ar: 'لقطة من بوابة هاجر CRM التجريبية' },
   w2_p: {
     en: "A comprehensive business operations and customer management system tailored specifically to the client's high-frequency daily logistics.",
     ar: 'نظام إدارة عمليات وعلاقات عملاء متكامل مبني بدقة حول الدورة التشغيلية واليومية للشركة بدون أي وسيط خارجي.',
   },
-  w3_tag: { en: 'Recovery Centre Website', ar: 'موقع مركز استشفاء' },
+  w3_tag: { en: 'Preview Build', ar: 'نسخة معاينة' },
   w3_alt: { en: 'Screenshot of the 7GR recovery website', ar: 'لقطة من موقع 7GR للاستشفاء' },
   w3_p: {
     en: 'Arabic-first website for 7GR, with service pathways, appointment booking and WhatsApp enquiry flows.',
     ar: 'موقع عربي لمركز 7GR، فيه مسارات الخدمات، وحجز الجلسات، والاستفسار عبر واتساب.',
   },
-  w4_tag: { en: 'Digital Product Website', ar: 'موقع منتج رقمي' },
+  w4_tag: { en: 'Interactive Demo', ar: 'عرض تفاعلي تجريبي' },
   w4_alt: { en: 'Screenshot of the W3Y app website', ar: 'لقطة من موقع تطبيق وعي W3Y' },
   w4_p: {
     en: 'Arabic product site for the W3Y wellbeing app, with explainer chapters, an interactive simulator and APK download flow.',
     ar: 'موقع عربي لتطبيق وعي W3Y، فيه شرح الفكرة، ومحاكي تفاعلي، ومسار تحميل ملف التطبيق.',
   },
-  w5_tag: { en: 'E-Commerce Storefront', ar: 'متجر إلكتروني' },
+  w5_tag: { en: 'Preview Build', ar: 'نسخة معاينة' },
   w5_alt: {
     en: "Screenshot of the Varna women's footwear store",
     ar: 'لقطة من متجر فارنا للأحذية',
@@ -211,8 +211,8 @@ export const translations = {
     ar: 'متجر إنجليزي لأحذية فارنا النسائية، فيه تجميعات حسب الطراز وصفحات للمنتجات.',
   },
   live_deployment: {
-    en: 'Visit live site',
-    ar: 'زيارة الموقع',
+    en: 'Visit project',
+    ar: 'زيارة المشروع',
   },
   view_project: { en: 'VIEW PROJECT', ar: 'استعراض المشروع' },
   work_projects_list: { en: 'Projects list', ar: 'قائمة المشاريع' },
@@ -282,12 +282,12 @@ export const translations = {
   c2_badge: { en: 'Continuity Model', ar: 'بنبني ونفضل موجودين' },
   c2_h: { en: 'Dedicated Continuous Partnership', ar: 'شراكة وتطوير مستمر' },
   c2_p: {
-    en: 'We act as your dedicated engineering arm: proactive security patches, continuous feature development, and uptime monitoring under a clear monthly SLA.',
+    en: 'We act as your dedicated engineering arm: proactive security patches, continuous feature development, and uptime monitoring under a clear monthly support agreement.',
     ar: 'بنكون ذراعك التقني الدائم: بنصون، ونأمّن، ونطوّر ميزات جديدة باستمرار وفق عقد شهري مكتوب وواضح.',
   },
   c2_points: {
     en: [
-      'Proactive vulnerability patching & uptime SLAs',
+      'Proactive security patching & uptime monitoring',
       'Small feature tweaks included; larger features quoted separately.',
       'Direct priority channel to lead engineers',
     ],
@@ -369,7 +369,7 @@ export const translations = {
   footer_link_erp: { en: 'Enterprise ERP & CRM', ar: 'أنظمة ERP و CRM' },
   footer_link_web: { en: 'Digital Flagships & Web Apps', ar: 'مواقع وتطبيقات ويب' },
   footer_link_ai: { en: 'AI & Automation Pipelines', ar: 'الذكاء الاصطناعي والأتمتة' },
-  footer_link_sla: { en: 'Dedicated Cloud SLAs', ar: 'دعم سحابي مخصص' },
+  footer_link_sla: { en: 'Dedicated Cloud Support', ar: 'دعم سحابي مخصص' },
   foot: {
     en: 'Custom software that gives you back your time and money.',
     ar: 'برمجيات مخصصة بترجّعلك وقتك وفلوسك.',
@@ -441,8 +441,8 @@ export const translations = {
   work_eyebrow: { en: '02 / SELECTED WORK', ar: '٠٢ / أعمال مختارة' },
   work_h2: { en: "Work we've shipped.", ar: 'أعمال نفّذناها.' },
   work_sub2: {
-    en: 'Real systems we built, shared with the permission of the people who own them.',
-    ar: 'أنظمة حقيقية بنيناها، معروضة بإذن أصحابها.',
+    en: 'Selected client work — live sites and interactive previews, shared with permission.',
+    ar: 'أعمال مختارة لعملاء — مواقع حية ومعاينات تفاعلية، معروضة بإذن أصحابها.',
   },
 
   proc_eyebrow: { en: '05 / PROCESS', ar: '٠٥ / المنهجية' },
@@ -451,11 +451,11 @@ export const translations = {
     ar: 'من المشكلة لنظام شغال، وكل حاجة مكتوبة.',
   },
 
-  why_eyebrow: { en: '05 / WHY DATOM', ar: '٠٥ / ليه داتوم' },
+  why_eyebrow: { en: '01 / WHY DATOM', ar: '٠١ / ليه داتوم' },
   why_h: { en: 'Software that solves business problems.', ar: 'برمجيات بتحل مشاكل البيزنس.' },
 
   eng_eyebrow: { en: '06 / ENGAGEMENT', ar: '٠٦ / التعاقد' },
-  team_section_eyebrow: { en: '06 / LEADERSHIP & SYSTEMS', ar: '٠٦ / القيادة والأنظمة' },
+  team_section_eyebrow: { en: '07 / LEADERSHIP & SYSTEMS', ar: '٠٧ / القيادة والأنظمة' },
   eng_h: { en: 'Two ways to work together.', ar: 'طريقتين للعمل مع بعض.' },
   eng_sub: {
     en: 'Own your system outright, or keep us on call to keep it saving you time.',
@@ -468,7 +468,7 @@ export const translations = {
   },
   team_lanyard_hint: { en: '', ar: '' },
 
-  con_eyebrow: { en: '07 / START', ar: '٠٧ / ابدأ' },
+  con_eyebrow: { en: '08 / START', ar: '٠٨ / ابدأ' },
   con_h2: {
     en: "Tell us what's costing you time and money.",
     ar: 'احكيلنا إيه اللي بيكلّفك وقت وفلوس.',
