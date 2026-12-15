@@ -14,18 +14,47 @@ export const translations = {
 
   //Hero
   scroll_to_services: { en: 'Scroll to our capabilities', ar: 'انتقل إلى قدراتنا' },
-  h1_a: { en: 'Data', ar: 'البيانات' },
-  h1_b: { en: 'at its core.', ar: 'في الصميم.' },
+  h1_a: { en: 'Software', ar: 'برمجيات' },
+  h1_b: { en: 'that saves time.', ar: 'بتوفّر وقتك.' },
   proof_preview_value: { en: 'UI PREVIEW', ar: 'معاينة واجهة' },
   proof_preview_label: { en: 'DESIGN DIRECTION ONLY', ar: 'توجّه تصميمي فقط' },
   proof_scope_value: { en: 'SCOPE', ar: 'النطاق' },
   proof_scope_label: { en: 'AGREED IN WRITING', ar: 'اتفاق مكتوب' },
   lede: {
-    en: 'Datom engineers custom software, digital platforms, AI automation and the systems your business runs on. We show you the design direction first — then decide together under a written agreement.',
-    ar: 'داتوم بنبني برمجيات مخصصة ومنصات رقمية وحلول ذكاء اصطناعي وأنظمة تشغيل لشركتك. بنعرضلك التوجّه التصميمي في الأول — وبعدها بنقرر سوا تحت اتفاق مكتوب.',
+    en: 'Datom builds software that removes the manual work, delays and errors costing your business time and money — from operations systems to automation and AI. Start with a design preview, then we agree scope, timeline and price in writing.',
+    ar: 'داتوم بتبني برمجيات بتشيل الشغل اليدوي والتأخير والأخطاء اللي بتكلّف شركتك وقت وفلوس — من أنظمة التشغيل للأتمتة والذكاء الاصطناعي. ابدأ بمعاينة تصميم، وبعدها نتفق على النطاق والمواعيد والسعر كتابةً.',
   },
-  cta_start: { en: 'Start a project', ar: 'ابدأ مشروعك' },
-  cta_work: { en: 'Explore capabilities', ar: 'استكشف قدراتنا' },
+  cta_start: { en: 'Book a discovery call', ar: 'احجز مكالمة استكشاف' },
+  cta_work: { en: 'Client builds', ar: 'شغل عملائنا' },
+  cta_preview_btn: { en: 'Request a UI preview', ar: 'اطلب معاينة الواجهة' },
+  cap_cta: {
+    en: 'Not sure which of these you need yet? That is exactly what the preview brief settles.',
+    ar: 'مش عارف أي واحدة محتاجها لسه؟ ده بالظبط اللي بتوضّحه جلسة المعاينة.',
+  },
+  sol_cta: {
+    en: 'Tell us the friction — your preview brief starts from the workflow that hurts most.',
+    ar: 'احكيلنا عن المشكلة — معاينتك هتبدأ من خطوة الشغل اللي بتوجعك أكتر.',
+  },
+  proc_cta: {
+    en: 'Step 1 is a 30-minute briefing. Bring the problem — we bring the map.',
+    ar: 'الخطوة الأولى مكالمة ٣٠ دقيقة. هات المشكلة — وسيب الخريطة علينا.',
+  },
+  work_cta_line: {
+    en: 'Your platform could be next.',
+    ar: 'منصّتك ممكن تكون اللي جاية.',
+  },
+  con_next_1: {
+    en: 'You review the draft before anything sends',
+    ar: 'بتراجع الرسالة بنفسك قبل ما تتبعت',
+  },
+  con_next_2: {
+    en: 'We reply with your UI preview direction',
+    ar: 'بنرد عليك بتوجّه معاينة الواجهة بتاعتك',
+  },
+  con_next_3: {
+    en: 'Scope, timeline & price agreed in writing — then we build',
+    ar: 'النطاق والمواعيد والسعر مكتوبين — وبعدها بننفّذ',
+  },
 
   // Live Interactive Sketch
   try_label: { en: 'Test the engine: type your business name', ar: 'جرّب المحرك: اكتب اسم شغلك' },
@@ -90,27 +119,27 @@ export const translations = {
     ar: 'رؤية داتوم // هندسة استراتيجية حقيقية',
   },
   pos_h: {
-    en: "We don't just sell websites. We engineer long-term digital infrastructure.",
-    ar: 'مش مجرد بنبيع مواقع؛ بنبني البنية التحتية الرقمية لنمو شركتك.',
+    en: "We don't just sell websites. We remove the manual work, delays and errors costing you time and money.",
+    ar: 'مش مجرد بنبيع مواقع؛ بنشيل الشغل اليدوي والتأخير والأخطاء اللي بتكلّفك وقت وفلوس.',
   },
   pos_sub: {
-    en: 'Datom operates as your dedicated technology partner, combining engineering discipline, business strategy, modern design, and enduring reliability.',
-    ar: 'داتوم شريكك التقني الدائم، بنجمع بين الانضباط الهندسي، والفهم التجاري، والتصميم العصري، والاستقرار طويل الأمد.',
+    en: 'Datom is your technology partner: we find where money and hours leak out of your operation, then build the software that plugs the leak.',
+    ar: 'داتوم شريكك التقني: بنلاقي الفلوس والساعات اللي بتضيع في شغلك، ونبني البرمجيات اللي بتلغي الضياع ده.',
   },
-  pos_f1_t: { en: 'Strategic Architecture', ar: 'هندسة برمجية استراتيجية' },
+  pos_f1_t: { en: 'Built Around Your Workflow', ar: 'مبني على طريقة شغلك' },
   pos_f1_d: {
-    en: 'Every system is designed from the data model and operational workflow up, with performance, fault tolerance, and scalability in mind.',
-    ar: 'بنبني النظام من قواعد البيانات والمنطق التشغيلي، مع التركيز على الأداء والاستقرار وقابلية التوسع.',
+    en: 'Every system starts from how your business actually runs day to day, so it removes busywork instead of adding new tools to learn.',
+    ar: 'كل نظام بيبدأ من طريقة شغلك اليومية الفعلية، عشان يشيل الشغل اليدوي بدل ما يضيف أدوات جديدة تتعلمها.',
   },
   pos_f2_t: { en: 'Secure & Reliable by Default', ar: 'أمان واستقرار من الأساس' },
   pos_f2_d: {
-    en: 'Hardened inputs, least-privilege access, monitored deployments, and tested releases. Your platform stays fast, stable, and protected as it grows.',
-    ar: 'حماية للمدخلات، صلاحيات محدودة، نشر مراقَب، وتحديثات مختبرة. منصتك تفضل سريعة ومستقرة ومحمية مع النمو.',
+    en: 'Hardened inputs, least-privilege access, monitored deployments, and tested releases — so downtime, errors and lost data stop eating your week.',
+    ar: 'حماية للمدخلات، صلاحيات محدودة، نشر مراقَب، وتحديثات مختبرة — عشان التوقف والأخطاء وفقدان البيانات مياكلوش أسبوعك.',
   },
   pos_f3_t: { en: 'Design Preview Before Commitment', ar: 'معاينة تصميم قبل أي التزام' },
   pos_f3_d: {
-    en: 'See a UI design preview built for your business under agreed conditions. It shows layout and visual direction, not a live system — so you decide with clear expectations.',
-    ar: 'هتشوف معاينة تصميم واجهة مصممة لبيزنسك بشروط متفق عليها. بتوضح الشكل والتوجّه البصري، مش نظام شغال — عشان تاخد قرارك بتوقعات واضحة.',
+    en: 'See a design preview of the fix built for your business under agreed conditions. It shows layout and visual direction, not a live system — so you decide with clear expectations.',
+    ar: 'هتشوف معاينة تصميم للحل المصمم لبيزنسك بشروط متفق عليها. بتوضح الشكل والتوجّه البصري، مش نظام شغال — عشان تاخد قرارك بتوقعات واضحة.',
   },
   pos_f4_t: { en: 'Direct Engineer Access', ar: 'تواصل مباشر مع المهندسين' },
   pos_f4_d: {
@@ -124,7 +153,7 @@ export const translations = {
     ar: 'فوضى الإكسيل والطلبات الضائعة',
   },
   sol_p1_to: { en: 'Centralized ERP & Live Dispatch Hub', ar: 'نظام ERP مركزي وتوزيع فوري للمهام' },
-  sol_p2_from: { en: 'Slow, Template-Heavy Website', ar: 'موقع بطيء بتصميم تقليدي' },
+  sol_p2_from: { en: 'A Slow Website Losing You Customers', ar: 'موقع بطيء بيضيّع منك عملاء' },
   sol_p2_to: { en: 'Sub-Second Flagship Platform', ar: 'منصة فائقة السرعة' },
   sol_p3_from: {
     en: 'Agency Lock-in & Black-Box Source Code',
@@ -161,7 +190,7 @@ export const translations = {
     ar: 'نظام إدارة عمليات وعلاقات عملاء متكامل مبني بدقة حول الدورة التشغيلية واليومية للشركة بدون أي وسيط خارجي.',
   },
   w3_tag: { en: 'Recovery Centre Website', ar: 'موقع مركز استشفاء' },
-  w3_alt: { en: 'Screenshot of the 7GR recovery centre website', ar: 'لقطة من موقع 7GR للاستشفاء' },
+  w3_alt: { en: 'Screenshot of the 7GR recovery website', ar: 'لقطة من موقع 7GR للاستشفاء' },
   w3_p: {
     en: 'Arabic-first website for 7GR, with service pathways, appointment booking and WhatsApp enquiry flows.',
     ar: 'موقع عربي لمركز 7GR، فيه مسارات الخدمات، وحجز الجلسات، والاستفسار عبر واتساب.',
@@ -201,8 +230,8 @@ export const translations = {
   },
   s1_h: { en: 'Discovery Briefing', ar: 'مكالمة استكشاف قصيرة' },
   s1_p: {
-    en: 'A 30-minute technical briefing to map your business model, customer touchpoints and core operational needs.',
-    ar: 'جلسة تقنية مدتها ٣٠ دقيقة بنرسم فيها نموذج شغلك، ونقاط تواصلك مع العملاء، واحتياجات التشغيل الأساسية.',
+    en: 'A 30-minute call to find where your business loses time and money — the manual work, delays and errors worth fixing first.',
+    ar: 'مكالمة ٣٠ دقيقة بنلاقي فيها شغلك بيضيع وقت وفلوس فين — الشغل اليدوي والتأخير والأخطاء اللي تستاهل تتصلح الأول.',
   },
   s2_h: { en: 'Alignment Session', ar: 'جلسة تحديد الرؤية' },
   s2_p: {
@@ -291,19 +320,20 @@ export const translations = {
   // Contact
   con_h: { en: 'Initiate Your Build', ar: 'ابدأ مشروعك معانا' },
   con_p: {
-    en: 'Configure your requirement below. We construct an encoded WhatsApp draft for a UI design preview instantly. You review it before sending.',
-    ar: 'حدّد متطلباتك تحت، وهنجهّزلك فوراً مسودة رسالة واتساب لطلب معاينة تصميم واجهة. بتراجعها بنفسك قبل ما تبعتها.',
+    en: "Tell us the problem below and we'll draft your preview request on WhatsApp instantly — you review it before sending.",
+    ar: 'احكيلنا المشكلة تحت وهنجهّزلك فوراً مسودة طلب المعاينة على واتساب — بتراجعها بنفسك قبل ما تبعتها.',
   },
   f_name: { en: 'Your Business or Company Name', ar: 'اسم شركتك أو مشروعك' },
-  f_need: { en: 'System Scope Required', ar: 'نوع المشروع المطلوب' },
+  f_email: { en: 'Your Email Address', ar: 'بريدك الإلكتروني' },
+  f_need: { en: 'What do you need fixed?', ar: 'محتاج تصلّح إيه؟' },
   n_site: { en: 'High-Performance Business Website', ar: 'موقع أو منصة أعمال متطورة' },
   n_store: { en: 'E-Commerce / Direct Sales Engine', ar: 'متجر إلكتروني / منصة مبيعات' },
   n_system: { en: 'Custom Operations or CRM System', ar: 'نظام تشغيل داخلي أو إدارة عملاء' },
   n_unsure: { en: 'Technical Advisory / Custom Product', ar: 'استشارة تقنية / منتج مخصص' },
   f_note: { en: 'Project Scope & Timelines (Optional)', ar: 'أي تفاصيل أو أفكار إضافية (اختياري)' },
   f_note_ph: {
-    en: 'Tell us about your objectives, scale, existing infrastructure, or target launch date...',
-    ar: 'احكيلنا عن أهدافك، أو نظامك الحالي، أو الموعد اللي حابب تطلق فيه...',
+    en: 'Describe the manual work, delays or errors you want gone — and when you need it fixed...',
+    ar: 'اوصف الشغل اليدوي أو التأخير أو الأخطاء اللي عايز تخلص منها — وامتى محتاجها تتصلح...',
   },
   f_send: { en: 'Launch WhatsApp Conversation', ar: 'افتح المحادثة على واتساب' },
   draft_preview: { en: 'Transmission Draft Preview', ar: 'معاينة مسودة الرسالة' },
@@ -341,8 +371,8 @@ export const translations = {
   footer_link_ai: { en: 'AI & Automation Pipelines', ar: 'الذكاء الاصطناعي والأتمتة' },
   footer_link_sla: { en: 'Dedicated Cloud SLAs', ar: 'دعم سحابي مخصص' },
   foot: {
-    en: 'High-scale software engineering, robust systems, and enduring partnership.',
-    ar: 'هندسة برمجيات عالية الكفاءة، وأنظمة راسخة، وشراكة مستمرة.',
+    en: 'Custom software that gives you back your time and money.',
+    ar: 'برمجيات مخصصة بترجّعلك وقتك وفلوسك.',
   },
   back_to_top: { en: 'Back to top', ar: 'إلى الأعلى' },
   footer_social: { en: 'Find Datom online', ar: 'تابع داتوم' },
@@ -358,75 +388,78 @@ export const translations = {
   nav_menu_title: { en: 'Explore Datom', ar: 'تصفح داتوم' },
 
   // ── v2 redesign copy ──
-  pos_v2_eyebrow: { en: '01 / THE DATOM THESIS', ar: '٠١ / رؤية داتوم' },
-  cap_eyebrow: { en: '02 / CAPABILITIES', ar: '٠٢ / قدراتنا' },
+  pos_v2_eyebrow: { en: '01 / BUSINESS PROBLEMS, SOLVED', ar: '٠١ / مشاكل بيزنس بتتحل' },
+  cap_eyebrow: { en: '03 / CAPABILITIES', ar: '٠٣ / قدراتنا' },
   cap_h: {
-    en: 'Engineering for the whole business.',
-    ar: 'هندسة لكل أجزاء شغلك.',
+    en: 'Software that fixes how your business runs.',
+    ar: 'برمجيات بتصلّح طريقة شغل شركتك.',
   },
   cap_sub: {
-    en: 'From first idea to production systems and ongoing support, Datom covers the technology your operation depends on.',
-    ar: 'من أول فكرة لأنظمة شغالة ودعم مستمر، داتوم بتغطّي التقنية اللي شغلك بيعتمد عليها.',
+    en: "Whatever is wasting your team's hours — manual operations, scattered data, slow follow-ups — we turn it into software that just works, and keep it running.",
+    ar: 'أي حاجة بتضيّع ساعات فريقك — عمليات يدوية وبيانات مشتتة ومتابعات بطيئة — بنحوّلها لبرمجيات شغالة على طول، وبنفضل متابعينها.',
   },
-  cap1_t: { en: 'Software Engineering', ar: 'هندسة البرمجيات' },
+  cap1_t: { en: 'Custom Software', ar: 'برمجيات مخصصة' },
   cap1_p: {
-    en: 'Custom software, web and mobile applications built around your workflows, with clean APIs and maintainable code.',
-    ar: 'برمجيات مخصصة وتطبيقات ويب وموبايل مبنية على طريقة شغلك، بواجهات برمجية واضحة وكود قابل للصيانة.',
+    en: 'Custom systems, web and mobile apps matched to your exact workflow — so your team stops fighting spreadsheets and disconnected tools.',
+    ar: 'أنظمة وتطبيقات ويب وموبايل مخصصة على طريقة شغلك بالظبط — عشان فريقك يبطل يعافر مع الإكسيل والأدوات المنفصلة.',
   },
-  cap2_t: { en: 'Digital Products', ar: 'المنتجات الرقمية' },
+  cap2_t: { en: 'Websites & Online Sales', ar: 'مواقع ومبيعات أونلاين' },
   cap2_p: {
-    en: 'Websites, SaaS platforms, commerce experiences and business dashboards designed for speed and clarity.',
-    ar: 'مواقع ومنصات SaaS ومتاجر ولوحات بيانات مصممة للسرعة والوضوح.',
+    en: 'Websites, stores and dashboards fast enough to keep customers — and clear enough that buying or booking takes seconds, not effort.',
+    ar: 'مواقع ومتاجر ولوحات متابعة سريعة بما يكفي عشان العميل ميهربش — وواضحة بما يكفي إن الشراء أو الحجز ياخد ثواني مش مجهود.',
   },
   cap3_t: { en: 'AI & Automation', ar: 'الذكاء الاصطناعي والأتمتة' },
   cap3_p: {
-    en: 'Practical AI integrations and automated pipelines that remove repetitive manual work.',
-    ar: 'دمج عملي للذكاء الاصطناعي وأتمتة للعمليات بيقلّل الشغل اليدوي المتكرر.',
+    en: "Practical AI integrations and automated pipelines that take repetitive manual work off your team's plate.",
+    ar: 'دمج عملي للذكاء الاصطناعي وأتمتة بتاخد الشغل اليدوي المتكرر من على فريقك.',
   },
-  cap4_t: { en: 'Business Systems', ar: 'أنظمة الأعمال' },
+  cap4_t: { en: 'Operations Systems', ar: 'أنظمة التشغيل' },
   cap4_p: {
-    en: 'ERP, CRM, booking engines, dispatch and inventory portals that connect daily operations.',
-    ar: 'أنظمة ERP و CRM وحجز وتوزيع ومخزون بتربط العمليات اليومية في مكان واحد.',
+    en: 'ERP, CRM, booking, dispatch and inventory systems that replace scattered spreadsheets with one connected operation.',
+    ar: 'أنظمة ERP وCRM وحجز وتوزيع ومخزون بتستبدل الإكسيل المشتت بمكان شغل واحد متصل.',
   },
-  cap5_t: { en: 'Cloud & Integrations', ar: 'السحابة والربط البرمجي' },
+  cap5_t: { en: 'Connect Everything You Already Use', ar: 'بنربط كل أدواتك الحالية' },
   cap5_p: {
-    en: 'Cloud deployment, API integrations and infrastructure chosen for reliability and scale.',
-    ar: 'استضافة سحابية وربط واجهات برمجية وبنية تحتية مختارة للاستقرار والتوسع.',
+    en: 'We connect your existing tools and data so information stops living in silos — and your team stops re-entering the same data twice.',
+    ar: 'بنربط أدواتك وبياناتك الحالية عشان المعلومة تبطّل عايشة لوحدها في كل حتة — وفريقك يبطل يدخل نفس البيانات مرتين.',
   },
-  cap6_t: { en: 'Continuous Engineering', ar: 'هندسة مستمرة' },
+  cap6_t: { en: 'Ongoing Support & Improvements', ar: 'دعم وتطوير مستمر' },
   cap6_p: {
-    en: 'Monitoring, security updates and small feature tweaks under a clear written agreement; larger features are quoted separately.',
-    ar: 'متابعة مستمرة، وتحديثات أمان، وتعديلات بسيطة في الميزات تحت اتفاق مكتوب وواضح؛ أما الميزات الكبيرة فبيتم تسعيرها بشكل منفصل.',
+    en: 'Monitoring, security updates and small feature tweaks under a clear written agreement — so the system keeps saving you time as your business grows; larger features are quoted separately.',
+    ar: 'متابعة وتحديثات أمان وتعديلات بسيطة في الميزات تحت اتفاق مكتوب وواضح — عشان النظام يفضل بيوفّرلك وقت مع نمو شغلك؛ والميزات الكبيرة بتتسعّر لوحدها.',
   },
 
-  sol_eyebrow: { en: '03 / SOLUTIONS', ar: '٠٣ / حلولنا' },
-  sol_h: { en: 'From friction to flow.', ar: 'من التعقيد إلى التدفق.' },
+  sol_eyebrow: { en: '04 / SOLUTIONS', ar: '٠٤ / حلولنا' },
+  sol_h: { en: 'Where your time and money leak out.', ar: 'فين وقتك وفلوسك بيضيعوا.' },
   sol_sub: {
-    en: 'We translate real operational problems into systems people can actually use.',
-    ar: 'بنحوّل مشاكل تشغيلية حقيقية لأنظمة الناس تقدر تستخدمها فعلياً.',
+    en: 'Real business problems — lost orders, manual reporting, scattered data — turned into systems your team actually uses.',
+    ar: 'مشاكل بيزنس حقيقية — طلبات ضائعة وتقارير يدوية وبيانات مشتتة — بتتحول لأنظمة فريقك بيستخدمها فعلياً.',
   },
-  sol_p4_from: { en: 'Scattered Data & Manual Reporting', ar: 'بيانات مشتتة وتقارير يدوية' },
+  sol_p4_from: { en: 'Hours Lost to Manual Reporting', ar: 'ساعات بتضيع في تقارير يدوية' },
   sol_p4_to: { en: 'Live Dashboards & One Source of Truth', ar: 'لوحات حية ومصدر بيانات واحد' },
 
-  work_eyebrow: { en: '05 / SELECTED WORK', ar: '٠٥ / أعمال مختارة' },
+  work_eyebrow: { en: '02 / SELECTED WORK', ar: '٠٢ / أعمال مختارة' },
   work_h2: { en: "Work we've shipped.", ar: 'أعمال نفّذناها.' },
   work_sub2: {
     en: 'Real systems we built, shared with the permission of the people who own them.',
     ar: 'أنظمة حقيقية بنيناها، معروضة بإذن أصحابها.',
   },
 
-  proc_eyebrow: { en: '04 / PROCESS', ar: '٠٤ / المنهجية' },
-  proc_h2: { en: 'A clear path from preview to production.', ar: 'طريق واضح من المعاينة للإنتاج.' },
+  proc_eyebrow: { en: '05 / PROCESS', ar: '٠٥ / المنهجية' },
+  proc_h2: {
+    en: 'From problem to working system, in writing.',
+    ar: 'من المشكلة لنظام شغال، وكل حاجة مكتوبة.',
+  },
 
   why_eyebrow: { en: '05 / WHY DATOM', ar: '٠٥ / ليه داتوم' },
-  why_h: { en: 'A technology partner, not a vendor.', ar: 'شريك تقني، مش مجرد مورّد.' },
+  why_h: { en: 'Software that solves business problems.', ar: 'برمجيات بتحل مشاكل البيزنس.' },
 
   eng_eyebrow: { en: '06 / ENGAGEMENT', ar: '٠٦ / التعاقد' },
   team_section_eyebrow: { en: '06 / LEADERSHIP & SYSTEMS', ar: '٠٦ / القيادة والأنظمة' },
   eng_h: { en: 'Two ways to work together.', ar: 'طريقتين للعمل مع بعض.' },
   eng_sub: {
-    en: 'Choose full handover after delivery, or keep us as your continuous engineering team.',
-    ar: 'اختار تسليم كامل بعد التنفيذ، أو خلّينا فريقك الهندسي الدائم.',
+    en: 'Own your system outright, or keep us on call to keep it saving you time.',
+    ar: 'امتلك نظامك بالكامل، أو خلّينا موجودين دايماً عشان يفضل بيوفّرلك وقت.',
   },
   team_h2: { en: 'The people you work with.', ar: 'الناس اللي هتشتغل معاهم.' },
   team_sub2: {
@@ -436,7 +469,10 @@ export const translations = {
   team_lanyard_hint: { en: '', ar: '' },
 
   con_eyebrow: { en: '07 / START', ar: '٠٧ / ابدأ' },
-  con_h2: { en: "Let's design your preview.", ar: 'خلّينا نصمّم معاينتك.' },
+  con_h2: {
+    en: "Tell us what's costing you time and money.",
+    ar: 'احكيلنا إيه اللي بيكلّفك وقت وفلوس.',
+  },
 
   visual_preview: { en: 'PREVIEW ENVIRONMENT', ar: 'بيئة المعاينة' },
   visual_live: { en: 'LIVE SYSTEM', ar: 'نظام حي' },

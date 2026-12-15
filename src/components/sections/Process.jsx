@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
+import { gsap } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { BlurInText } from '../ui/BlurInText';
@@ -27,41 +27,9 @@ export function Process() {
     () => {
       if (reducedMotion || !sectionRef.current) return;
 
-      // ── Head Reveal ──
-      gsap.fromTo(
-        '.process .section-intro',
-        { opacity: 0.5, y: 8 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          ease: ANIMATION_TOKENS.easings.smooth,
-          scrollTrigger: {
-            trigger: '.process .section-head',
-            start: 'top 85%',
-            once: true,
-          },
-        },
-      );
-
-      // ── Process Track Entrance ──
+      // Head/steps entrances use the CSS data-reveal system; the
+      // scroll-scrubbed progress line below stays GSAP-driven.
       const steps = gsap.utils.toArray('.process-step');
-      gsap.fromTo(
-        steps,
-        { opacity: 0.5, y: 8 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          stagger: 0.1,
-          ease: ANIMATION_TOKENS.easings.smooth,
-          scrollTrigger: {
-            trigger: trackRef.current,
-            start: 'top 82%',
-            once: true,
-          },
-        },
-      );
 
       // ── Scroll-Linked Interactive Progress Line & Active Step Synchronizer ──
       const fill = progressFillRef.current;
@@ -106,12 +74,16 @@ export function Process() {
       <div className="site-wrap">
         <div className="section-head">
           <div>
-            <span className="section-eyebrow font-mono">{t('proc_eyebrow')}</span>
+            <span className="section-eyebrow font-mono" data-reveal="fade">
+              {t('proc_eyebrow')}
+            </span>
             <h2 id="process-title" className="section-title">
               <BlurInText text={t('proc_h2')} by="words" duration={0.65} stagger={0.04} />
             </h2>
           </div>
-          <p className="section-intro">{t('proc_sub')}</p>
+          <p className="section-intro" data-reveal style={{ '--reveal-delay': '120ms' }}>
+            {t('proc_sub')}
+          </p>
         </div>
 
         {/* Scroll-driven connecting progress track */}
@@ -123,7 +95,12 @@ export function Process() {
           {PROCESS_STEPS.map((step, idx) => {
             const meta = STEP_METAS[idx] || { phase: `PHASE 0${idx + 1}`, deliverable: '' };
             return (
-              <li key={step.stepNumber} className="process-step">
+              <li
+                key={step.stepNumber}
+                className="process-step"
+                data-reveal
+                style={{ '--reveal-delay': `${idx * 110}ms` }}
+              >
                 <div className="process-step__top">
                   <span className="process-step__node font-mono">{step.stepNumber}</span>
                   <span className="process-step__phase font-mono">{meta.phase}</span>
@@ -140,6 +117,13 @@ export function Process() {
             );
           })}
         </ol>
+
+        <div className="section-cta" data-reveal>
+          <p>{t('proc_cta')}</p>
+          <a className="btn btn--primary" href="#contact">
+            <span>{t('cta_start')}</span>
+          </a>
+        </div>
       </div>
     </section>
   );

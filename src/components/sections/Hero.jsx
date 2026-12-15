@@ -1,13 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
+import { gsap } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { TextType } from '../reactbits/TextType.jsx';
 import { AtomLogo } from '../ui/AtomLogo';
 import { GlowBorder } from '../ui/GlowBorder';
 import GradientASCII from '../reactbits/HeroBG.jsx';
-import { useLiteMode } from '../../hooks/usePerformanceMode';
 import './Hero.css';
 
 export function Hero() {
@@ -15,7 +14,21 @@ export function Hero() {
   const heroRef = useRef(null);
   const visualRef = useRef(null);
   const reducedMotion = useReducedMotion();
-  const liteMode = useLiteMode();
+  // Mount the WebGL ASCII field after first paint so shader compile +
+  // glyph-atlas work never blocks LCP/main-thread contiguity.
+  const [showAscii, setShowAscii] = useState(false);
+  const [asciiDpr] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia?.('(max-width: 767px)').matches ? 0.65 : 1,
+  );
+
+  useEffect(() => {
+    if (reducedMotion) return undefined;
+    // Mount just after first paint: lighter settings below keep the
+    // shader/atlas cost off the critical path, and its intro fade
+    // hides the join.
+    const timeoutId = window.setTimeout(() => setShowAscii(true), 350);
+    return () => window.clearTimeout(timeoutId);
+  }, [reducedMotion]);
 
   // Mouse tilt interaction on desktop
   useEffect(() => {
@@ -71,61 +84,8 @@ export function Hero() {
     () => {
       if (reducedMotion) return;
 
-      const tl = gsap.timeline({ defaults: { ease: ANIMATION_TOKENS.easings.smooth } });
-
-      // ── Initial Coordinated Entrance ──
-      tl.fromTo(
-        '.hero__title .hero__line',
-        { opacity: 0.5, y: 12, skewY: 0 },
-        { opacity: 1, y: 0, skewY: 0, duration: 0.85, stagger: 0.12, ease: 'power2.out' },
-      )
-        .fromTo(
-          '.hero__lede',
-          { opacity: 0.5, y: 8 },
-          { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' },
-          '-=0.45',
-        )
-        .fromTo(
-          '.hero__proof-item',
-          { opacity: 0.5, y: 8 },
-          { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'power2.out' },
-          '-=0.4',
-        )
-        .fromTo(
-          '.hero__actions .btn',
-          { opacity: 0.5, y: 8 },
-          { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out' },
-          '-=0.35',
-        )
-        // 3D Dashboard shell entrance
-        .fromTo(
-          '.preview-shell',
-          { opacity: 0.5, y: 20, scale: 0.98, rotateX: 4, rotateY: -2 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            rotateX: 2,
-            rotateY: -3,
-            duration: 0.8,
-            ease: 'power2.out',
-          },
-          '-=0.85',
-        )
-        // Internal metric cards reveal
-        .fromTo(
-          '.preview-metric',
-          { opacity: 0.5, y: 8 },
-          { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'power2.out' },
-          '-=0.55',
-        )
-        // Activity chart bars upward growth
-        .fromTo(
-          '.preview-activity__chart span',
-          { scaleY: 0 },
-          { scaleY: 1, duration: 0.6, stagger: 0.03, ease: 'power2.out' },
-          '-=0.45',
-        );
+      // Text/shell entrance is handled by the CSS data-reveal system
+      // (pre-hidden before first paint, so no pop/flicker on load).
 
       // ── Premium Atmosphere Intro ──
       gsap.fromTo(
@@ -133,14 +93,6 @@ export function Hero() {
         { opacity: 0, scale: 1.02 },
         { opacity: 1, scale: 1, duration: 1.2, ease: 'power2.out' },
         0,
-      );
-
-      // Subtle background particles fade in
-      gsap.fromTo(
-        '.hero__atmosphere canvas',
-        { opacity: 0, filter: 'blur(2px)' },
-        { opacity: 1, filter: 'blur(0px)', duration: 1.5, ease: 'power2.out' },
-        0.2,
       );
 
       // ── Scroll-Linked Parallax Architecture ──
@@ -185,53 +137,64 @@ export function Hero() {
       aria-labelledby="hero-title"
       tabIndex={-1}
     >
+      {/* ASCII data-horizon background (WebGL) — rendered on phone and
+          desktop alike; the component pauses under reduced motion and
+          the fixed .data-horizon layer shows through if WebGL is absent. */}
       <div className="hero__atmosphere" aria-hidden="true">
-        {liteMode ? (
-          <div className="hero__atmosphere-fallback" />
-        ) : (
+        {showAscii ? (
           <GradientASCII
-            colors={['#132ea3', '#1e4fd8', '#38bdf8', '#cfe1ff']}
+            colors={['#1d4ed8', '#2563eb', '#38bdf8', '#bfdbfe']}
             shape="horizon"
-            characters=" 010101#"
-            cellSize={18}
-            density={0.34}
-            glyphOpacity={0.28}
-            glow={0.08}
+            characters="010101#"
+            cellSize={14}
+            density={0.42}
+            glyphOpacity={0.4}
+            glow={0.1}
             depthOfField={0}
-            flicker={0.06}
+            flicker={0.05}
             softness={0.6}
             scale={1.05}
             flow={0.2}
             speed={0.28}
-            gradientOpacity={0.66}
+            gradientOpacity={0.55}
             grain={0.04}
             variation={0}
             mouseInteraction
             scrambleRadius={0.08}
             clickEffect="none"
             intro
-            dpr={1}
+            dpr={asciiDpr}
             lightMode={false}
           />
-        )}
+        ) : null}
       </div>
 
       <div className="site-wrap hero__inner">
         <div className="hero__copy">
           <h1 id="hero-title" className="hero__title font-display">
-            <span className="hero__line hero__line--first" aria-hidden="true">
+            <span className="hero__line hero__line--first" aria-hidden="true" data-reveal>
               {t('h1_a')}
             </span>
-            <span className="hero__line hero__line--second" aria-hidden="true">
+            <span
+              className="hero__line hero__line--second"
+              aria-hidden="true"
+              data-reveal
+              style={{ '--reveal-delay': '50ms' }}
+            >
               <TextType
                 texts={
                   dir === 'rtl'
-                    ? ['في الصميم.', 'بالتصميم.', 'في الحركة.', 'قابلة للتوسع.']
-                    : ['at its core.', 'by design.', 'in motion.', 'that scales.']
+                    ? ['بتوفّر وقتك.', 'بتقلّل تكاليفك.', 'بتنهي الشغل اليدوي.', 'بتحل المشاكل.']
+                    : [
+                        'that saves time.',
+                        'that cuts costs.',
+                        'that ends busywork.',
+                        'that fixes problems.',
+                      ]
                 }
-                typingSpeed={75}
+                typingSpeed={50}
                 deletingSpeed={40}
-                pauseDuration={2200}
+                pauseDuration={1400}
                 loop
                 cursor
               />
@@ -243,9 +206,19 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="hero__lede font-body">{t('lede')}</p>
+          <p className="hero__lede font-body" data-reveal style={{ '--reveal-delay': '110ms' }}>
+            {t('lede')}
+          </p>
 
-          <div className="hero__proof" aria-label={t('proof_preview_label')}>
+          {/* Reveal lives on the container, not the items: the container
+              carries the border/background box, so animating only the
+              items left an empty box visible before the intro ran. */}
+          <div
+            className="hero__proof"
+            aria-label={t('proof_preview_label')}
+            data-reveal
+            style={{ '--reveal-delay': '160ms' }}
+          >
             <div className="hero__proof-item">
               <span className="hero__proof-value font-display">{t('proof_preview_value')}</span>
               <span className="hero__proof-label font-mono">{t('proof_preview_label')}</span>
@@ -256,7 +229,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="hero__actions">
+          <div className="hero__actions" data-reveal style={{ '--reveal-delay': '250ms' }}>
             <GlowBorder
               radius={999}
               width={1.5}
@@ -285,14 +258,14 @@ export function Hero() {
                 <span>{t('cta_start')}</span>
               </a>
             </GlowBorder>
-            <a href="#capabilities" className="btn btn--ghost-light">
+            <a href="#work" className="btn btn--ghost-light">
               <span>{t('cta_work')}</span>
             </a>
           </div>
         </div>
 
         <div ref={visualRef} className="hero__visual" aria-hidden="true">
-          <div className="preview-shell">
+          <div className="preview-shell" data-reveal="zoom" style={{ '--reveal-delay': '190ms' }}>
             <div className="preview-shell__bar">
               <span className="preview-shell__dots">
                 <i />
@@ -318,7 +291,11 @@ export function Hero() {
 
                 <div className="preview-metrics">
                   {/* Card 1 — Workflows */}
-                  <div className="preview-metric">
+                  <div
+                    className="preview-metric"
+                    data-reveal="fade"
+                    style={{ '--reveal-delay': '300ms' }}
+                  >
                     <div className="preview-metric__info">
                       <span className="preview-metric__label font-mono">{t('visual_metric1')}</span>
                       <div className="preview-metric__data">
@@ -334,7 +311,11 @@ export function Hero() {
                   </div>
 
                   {/* Card 2 — Tasks Routed */}
-                  <div className="preview-metric">
+                  <div
+                    className="preview-metric"
+                    data-reveal="fade"
+                    style={{ '--reveal-delay': '345ms' }}
+                  >
                     <div className="preview-metric__info">
                       <span className="preview-metric__label font-mono">{t('visual_metric2')}</span>
                       <div className="preview-metric__data">
@@ -350,7 +331,11 @@ export function Hero() {
                   </div>
 
                   {/* Card 3 — Uptime */}
-                  <div className="preview-metric">
+                  <div
+                    className="preview-metric"
+                    data-reveal="fade"
+                    style={{ '--reveal-delay': '385ms' }}
+                  >
                     <div className="preview-metric__info">
                       <span className="preview-metric__label font-mono">{t('visual_metric3')}</span>
                       <div className="preview-metric__data">

@@ -11,7 +11,6 @@
 
 .work-section {
   position: relative;
-  background: var(--navy-900);
   overflow: visible;
   padding: 0;
 }
@@ -62,6 +61,26 @@
   font-size: 0.95rem;
   color: var(--white-70);
   max-width: 48ch;
+}
+
+.work-showcase__next-cta {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--blue-300);
+  text-decoration: none;
+}
+
+.work-showcase__next-cta span {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.work-showcase__next-cta:hover span,
+.work-showcase__next-cta:focus-visible span {
+  color: var(--blue-200);
 }
 
 .work-showcase__nav {
@@ -138,8 +157,13 @@
 .work-showcase__deck {
   position: relative;
   width: 100%;
-  min-height: 460px;
-  height: clamp(460px, 58vh, 580px);
+  min-height: 300px;
+  /* Deck height comes from the space left in the viewport after the
+     stage padding, header, and gaps (~340px), so the pinned stage
+     always fits the fold — including scaled laptop displays whose
+     CSS height is 576–691px, where the old fixed 460px floor pushed
+     the card (and the picture's bottom) below the fold. */
+  height: clamp(300px, calc(100dvh - 340px), 580px);
   padding-top: 45px;
   box-sizing: border-box;
 }
@@ -244,8 +268,8 @@
   font-size: 0.76rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #94a3b8;
-  font-weight: 500;
+  color: #5b6b82;
+  font-weight: 600;
 }
 
 /* ── Main Content: Title + Description ── */
@@ -256,7 +280,10 @@
   margin-block: auto;
 }
 
-.work-card__title {
+/* Scoped under .work-card so this beats the global
+   `.section--dark h3 { color: var(--white) }` rule — the card surface
+   is white, so its title must stay dark. */
+.work-card .work-card__title {
   font-size: clamp(1.75rem, 3.2vw, 2.6rem);
   font-weight: 600;
   color: #0f172a;
@@ -464,7 +491,9 @@
 /* Locally hosted screenshots replace live third-party iframes: no external
    requests, no frame-ancestors conflicts, and a fraction of the bytes. */
 .work-card__site-shot {
-  object-fit: cover;
+  /* Fallback for browsers without container units (see the desktop
+     block below): `contain` always shows the full picture. */
+  object-fit: contain;
   object-position: top center;
   background: #070b12;
   user-select: none;
@@ -473,6 +502,126 @@
 
 .work-card:hover .work-card__site-frame {
   transform: scale(1.03);
+}
+
+/* ── Desktop framing: full picture, no crop ──
+   Every screenshot is 1200×675 (16:9). The deck height is fixed in vh,
+   so on shorter laptops the browser column was wider than 16:9 and
+   `cover` cropped the top/bottom of the picture (on phone the ratio
+   happened to match). Pin the viewport to 16:9 and, when the column
+   height is the limiting factor, shrink the browser width to fit via
+   container units — the full picture then fills the frame exactly at
+   any desktop size, with no crop and no letterbox bars. */
+@media (min-width: 768px) {
+  /* Exact-fit framing needs container units to shrink the browser
+     when column height is the limiter; without them the `contain`
+     fallback above keeps the full picture visible instead. */
+  @supports (width: 1cqh) {
+    .work-card__preview {
+      container-type: size;
+    }
+
+    .work-card__browser {
+      width: min(100%, calc((100cqh - 36px) * 16 / 9));
+      height: auto;
+    }
+
+    .work-card__browser-viewport {
+      flex: none;
+      aspect-ratio: 16 / 9;
+    }
+
+    .work-card__site-shot {
+      object-fit: cover;
+    }
+  }
+
+  /* Keep the full picture framed on hover — no zoom crop. */
+  .work-card:hover .work-card__site-shot {
+    transform: none;
+  }
+}
+
+/* ── Short desktop heights (scaled laptop displays, e.g. 125–150%
+   Windows scaling → 576–691px CSS height) ──
+   The stage must fit the fold while pinned, so compact mode trades
+   header/card padding and info type size for deck height. Without
+   this, the card bottom — including the picture's bottom edge —
+   sits below the fold for the whole pinned scroll. */
+@media (min-width: 768px) and (max-height: 820px) {
+  .work-showcase__stage {
+    padding: clamp(1rem, 2.5vh, 1.5rem) 0 clamp(1.25rem, 3vh, 2rem);
+  }
+
+  .work-showcase__container {
+    gap: clamp(0.8rem, 1.6vh, 1.1rem);
+  }
+
+  .work-showcase__header {
+    padding-bottom: 0.75rem;
+  }
+
+  .work-showcase__title {
+    font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  }
+
+  .work-showcase__next-cta {
+    margin-top: 0.5rem;
+  }
+
+  .work-showcase__deck {
+    height: clamp(300px, calc(100dvh - 285px), 520px);
+    padding-top: 30px;
+  }
+
+  .work-panel {
+    top: 30px;
+  }
+
+  .work-card {
+    padding: clamp(1.15rem, 2vw, 1.5rem);
+    gap: clamp(1.1rem, 2vw, 1.6rem);
+  }
+
+  .work-card__info {
+    gap: 0.75rem;
+  }
+
+  .work-card__title {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+
+  .work-card__content {
+    gap: 0.6rem;
+  }
+
+  .work-card__desc {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 600px) {
+  .work-showcase__deck {
+    height: clamp(300px, calc(100dvh - 255px), 380px);
+  }
+
+  .work-card {
+    padding: 1rem;
+  }
+
+  .work-card__info {
+    gap: 0.6rem;
+  }
+
+  .work-card__title {
+    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  }
+
+  .work-card__desc {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
 }
 
 /* ── Mobile Breakpoint (< 768px) ── */

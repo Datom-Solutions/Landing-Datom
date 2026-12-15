@@ -21,6 +21,7 @@
     "dev": "vite",
     "predev": "node scripts/generate-config.mjs",
     "build": "vite build",
+    "postbuild": "node scripts/prerender.mjs && node scripts/compress.mjs",
     "prebuild": "node scripts/generate-config.mjs",
     "config:generate": "node scripts/generate-config.mjs",
     "preview": "vite preview",

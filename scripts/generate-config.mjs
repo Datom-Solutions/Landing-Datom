@@ -24,6 +24,12 @@ if (!jsonLd) throw new Error('JSON-LD block is missing from index template');
 const sha256 = createHash('sha256').update(jsonLd).digest('base64');
 const sha384 = createHash('sha384').update(jsonLd).digest('base64');
 
+// Early hero reveal boot script (runs before the bundle so the hero is
+// not blank while JS loads); its hash goes into the _headers CSP.
+const revealBoot = html.match(/<script data-reveal-boot>([\s\S]*?)<\/script>/)?.[1];
+if (!revealBoot) throw new Error('Reveal boot script is missing from index template');
+const revealSha256 = createHash('sha256').update(revealBoot).digest('base64');
+
 JSON.parse(jsonLd);
 
 write('index.html', html);
@@ -37,6 +43,7 @@ write(
     ['# __PREVIEW_ROBOTS_HEADER__\n', previewRobotsHeader],
     ['__JSONLD_SHA256__', sha256],
     ['__JSONLD_SHA384__', sha384],
+    ['__REVEAL_SHA256__', revealSha256],
   ]),
 );
 

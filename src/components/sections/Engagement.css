@@ -4,7 +4,6 @@
 
 .engagement {
   position: relative;
-  background: var(--navy-900);
   overflow: hidden;
 }
 
@@ -184,6 +183,8 @@
   border: 1px solid transparent;
 
   background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px)
+      padding-box,
     radial-gradient(85% 60% at 92% -10%, rgba(226, 232, 240, 0.18), transparent 60%),
     radial-gradient(70% 60% at 0% 110%, rgba(148, 163, 184, 0.1), transparent 62%),
     linear-gradient(
@@ -282,9 +283,57 @@
 }
 
 /* Quiet silver feature list checkmarks */
-.engagement-card--accent .engagement-card__chk {
+.engagement-card--accent .engagement-card__cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--blue-300);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(125, 170, 255, 0.45);
+  padding-bottom: 0.2rem;
+}
+
+.engagement-card__cta:hover,
+.engagement-card__cta:focus-visible {
+  color: var(--blue-200);
+  border-bottom-color: var(--blue-200);
+}
+
+.engagement-card--accent .engagement-card__cta {
+  color: #e2e8f0;
+  border-bottom-color: rgba(226, 232, 240, 0.6);
+}
+
+.engagement-card--accent .engagement-card__cta:hover,
+.engagement-card--accent .engagement-card__cta:focus-visible {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+.engagement-card__chk {
   color: #dbe4f0;
   filter: drop-shadow(0 0 4px rgba(203, 213, 225, 0.35));
+}
+
+/* Silver gradient headline + tag for the partnership card (static CSS,
+   no WebGL/canvas — keeps the premium read at zero runtime cost). */
+.engagement-card--accent h3 {
+  background: linear-gradient(115deg, #f8fafc 0%, #cbd5e1 42%, #94a3b8 72%, #e2e8f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.engagement-card--accent .engagement-card__tag {
+  color: #cbd5e1;
+  border-color: rgba(226, 232, 240, 0.35);
+}
+
+.engagement-card--accent .engagement-card__number {
+  color: rgba(226, 232, 240, 0.75);
 }
 
 /* ── Card Header ── */

@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useGSAP } from '@gsap/react';
-import { gsap, ANIMATION_TOKENS } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { BlurInText } from '../ui/BlurInText';
@@ -36,7 +34,6 @@ function ModelBody({ model, t }) {
       </span>
       <div className="engagement-card__top">
         <div className="engagement-card__tags">
-          <span className="engagement-card__badge font-mono">{t(model.badgeKey)}</span>
           <span className="engagement-card__tag font-mono">{model.tag}</span>
         </div>
         <span className="engagement-card__number font-mono">{model.number}</span>
@@ -53,6 +50,9 @@ function ModelBody({ model, t }) {
           </li>
         ))}
       </ul>
+      <a className="engagement-card__cta" href="#contact">
+        {t('cta_preview_btn')}
+      </a>
     </>
   );
 }
@@ -65,69 +65,7 @@ export function Engagement() {
   const reducedMotion = useReducedMotion();
   const [activeTeam, setActiveTeam] = useState(0);
 
-  useGSAP(
-    () => {
-      if (reducedMotion || !sectionRef.current) return;
-
-      // ── Head Reveal ──
-      gsap.fromTo(
-        '.engagement .section-intro',
-        { opacity: 0.5, y: 8 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          ease: ANIMATION_TOKENS.easings.smooth,
-          scrollTrigger: {
-            trigger: '.engagement .section-head',
-            start: 'top 85%',
-            once: true,
-          },
-        },
-      );
-
-      // ── Engagement Models Entrance ──
-      const models = gsap.utils.toArray('.engagement-card');
-      gsap.fromTo(
-        models,
-        { opacity: 0.5, y: 8 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: ANIMATION_TOKENS.easings.smooth,
-          scrollTrigger: {
-            trigger: modelsRef.current,
-            start: 'top 82%',
-            once: true,
-          },
-        },
-      );
-
-      // ── Engineering Team Deck Entrance ──
-      const teamCards = gsap.utils.toArray('.team-card');
-      gsap.fromTo(
-        teamCards,
-        { opacity: 0.5, y: 8 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: ANIMATION_TOKENS.easings.smooth,
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: teamRef.current,
-            start: 'top 82%',
-            once: true,
-          },
-        },
-      );
-    },
-    { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true },
-  );
+  // Scroll entrances are handled by the CSS data-reveal system.
 
   useEffect(() => {
     const root = teamRef.current;
@@ -243,31 +181,39 @@ export function Engagement() {
       <div className="site-wrap">
         <div className="section-head">
           <div>
-            <span className="section-eyebrow font-mono">{t('eng_eyebrow')}</span>
+            <span className="section-eyebrow font-mono" data-reveal="fade">
+              {t('eng_eyebrow')}
+            </span>
             <h2 id="engagement-title" className="section-title">
               <BlurInText text={t('eng_h')} by="words" duration={0.65} stagger={0.045} />
             </h2>
           </div>
-          <p className="section-intro">{t('eng_sub')}</p>
+          <p className="section-intro" data-reveal style={{ '--reveal-delay': '120ms' }}>
+            {t('eng_sub')}
+          </p>
         </div>
 
         {/* Distinctive Asymmetric Engagement Models */}
         <div ref={modelsRef} className="engagement__models">
-          {MODELS.map((model) => (
+          {MODELS.map((model, index) => (
             <article
               key={model.number}
               className={`engagement-card ${model.isAccent ? 'engagement-card--accent' : ''}`}
+              data-reveal
+              style={{ '--reveal-delay': `${index * 150}ms` }}
             >
               <ModelBody model={model} t={t} />
             </article>
           ))}
         </div>
 
-        <p className="engagement__note font-mono">{t('after_note')}</p>
+        <p className="engagement__note font-mono" data-reveal="fade">
+          {t('after_note')}
+        </p>
 
         {/* Engineering Team Section */}
         <div className="engagement__team" id="team">
-          <div className="engagement__team-head">
+          <div className="engagement__team-head" data-reveal>
             <div>
               <span className="section-eyebrow font-mono">{t('team_section_eyebrow')}</span>
               <h3 className="font-display">{t('team_h2')}</h3>
@@ -314,7 +260,12 @@ export function Engagement() {
             </div>
           </div>
 
-          <div className="team-deck" aria-label="Team members">
+          <div
+            className="team-deck"
+            aria-label="Team members"
+            data-reveal="zoom"
+            style={{ '--reveal-delay': '120ms' }}
+          >
             <div className="team-deck__bg-index font-display" aria-hidden="true">
               0{activeTeam + 1}
             </div>

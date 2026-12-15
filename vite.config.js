@@ -16,6 +16,14 @@ const jsonLdHashes = jsonLdSource
     )
   : [];
 
+// Same treatment for the hero early-reveal boot script (see
+// src/config/index.template.html; hash also generated into _headers).
+const revealBootSource =
+  generatedHtml.match(/<script data-reveal-boot>([\s\S]*?)<\/script>/)?.[1] ?? '';
+const revealHashes = revealBootSource
+  ? [`'sha256-${createHash('sha256').update(revealBootSource).digest('base64')}'`]
+  : [];
+
 // Content-Security-Policy used by the build-time <meta> tag. Keep this list in
 // sync with the full response-header policy in `public/_headers`, which is the
 // authoritative policy on Cloudflare Pages.
@@ -23,13 +31,13 @@ const contentSecurityPolicy = {
   'default-src': ["'self'"],
   'base-uri': ["'self'"],
   'object-src': ["'none'"],
-  'script-src': ["'self'", ...jsonLdHashes],
+  'script-src': ["'self'", 'https://challenges.cloudflare.com', ...jsonLdHashes, ...revealHashes],
   'style-src': ["'self'", "'unsafe-inline'"],
   'font-src': ["'self'", 'data:'],
   'img-src': ["'self'", 'data:', 'blob:'],
   'media-src': ["'self'", 'blob:'],
-  'connect-src': ["'self'"],
-  'frame-src': ["'none'"],
+  'connect-src': ["'self'", 'https://challenges.cloudflare.com'],
+  'frame-src': ['https://challenges.cloudflare.com'],
   'worker-src': ["'self'", 'blob:'],
   'manifest-src': ["'self'"],
   'form-action': ["'self'", 'https://wa.me', 'https://api.whatsapp.com'],
@@ -60,6 +68,8 @@ export default defineConfig({
     exclude: ['three'],
   },
   build: {
+    // No source maps in production artifacts (security/perf).
+    sourcemap: false,
     rolldownOptions: {
       output: {
         codeSplitting: {

@@ -1232,24 +1232,55 @@
   }
 }
 
-.hero__atmosphere-fallback {
+/* Unified "data horizon" background — the exact same layered CSS on
+   phone and desktop. Aurora glows + blueprint grid + a slow light beam.
+   Transform/opacity-only animation; disabled under reduced motion. */
+.hero__atmosphere-glow {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 70% 55% at 72% 42%, rgba(59, 134, 247, 0.28), transparent 68%),
-    radial-gradient(ellipse 45% 40% at 58% 58%, rgba(56, 189, 248, 0.16), transparent 72%),
-    linear-gradient(180deg, #0a1222 0%, #07101d 45%, #050a14 100%);
+    radial-gradient(ellipse 62% 52% at 76% 38%, rgba(59, 134, 247, 0.3), transparent 68%),
+    radial-gradient(ellipse 44% 40% at 58% 62%, rgba(56, 189, 248, 0.15), transparent 72%),
+    radial-gradient(ellipse 38% 30% at 12% 88%, rgba(37, 99, 235, 0.14), transparent 70%),
+    linear-gradient(180deg, #0a1322 0%, #060e1a 48%, #04080f 100%);
 }
 
-.hero__atmosphere-fallback::after {
-  content: '';
+.hero__atmosphere-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(110, 169, 251, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(110, 169, 251, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(125, 170, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 170, 255, 0.07) 1px, transparent 1px);
   background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 70% 70% at 65% 45%, black 20%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 65% 45%, black 20%, transparent 100%);
-  opacity: 0.7;
+  mask-image: radial-gradient(ellipse 78% 72% at 68% 42%, black 18%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 68% 42%, black 18%, transparent 100%);
+  opacity: 0.75;
+}
+
+.hero__atmosphere-beam {
+  position: absolute;
+  inset: -20% -30%;
+  background: linear-gradient(
+    105deg,
+    transparent 44%,
+    rgba(147, 197, 253, 0.07) 50%,
+    transparent 57%
+  );
+  animation: hero-beam-drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes hero-beam-drift {
+  from {
+    transform: translateX(-4%);
+  }
+  to {
+    transform: translateX(4%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__atmosphere-beam {
+    animation: none;
+  }
 }

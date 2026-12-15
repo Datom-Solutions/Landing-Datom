@@ -14,7 +14,11 @@ test('public/_headers enforces a strict, same-origin content security policy', (
 
   // Nothing may frame the site and the site may not frame anything.
   assert.match(headers, /frame-ancestors 'none'/, 'clickjacking protection is required');
-  assert.match(headers, /frame-src 'none'/, 'third-party frames must stay blocked');
+  assert.match(
+    headers,
+    /frame-src https:\/\/challenges\.cloudflare\.com;/,
+    'only the Turnstile frame may load',
+  );
   assert.match(headers, /object-src 'none'/, 'plugins must be blocked');
 
   // Transport, sniffing and referrer hardening.
@@ -58,13 +62,18 @@ test('the built-in CSP meta policy never allows unsafe script execution', () => 
 
   const scriptSrc = viteConfig.match(/'script-src': \[([^\]]+)\]/)?.[1] ?? '';
   assert.match(scriptSrc, /"'self'"/, 'same-origin scripts must remain allowed');
-  assert.doesNotMatch(scriptSrc, /unsafe-inline|unsafe-eval|https?:/);
+  assert.doesNotMatch(scriptSrc, /unsafe-inline|unsafe-eval/);
+  assert.doesNotMatch(
+    scriptSrc.replace('https://challenges.cloudflare.com', ''),
+    /https?:/,
+    'only the Turnstile host may be allowed in script-src',
+  );
 
   const headers = read('public/_headers');
   const headerScriptSrc = headers.match(/script-src ([^;]+);/)?.[1] ?? '';
   assert.match(headerScriptSrc, /'sha256-[^']+'/, 'JSON-LD sha256 hash must be present');
   assert.match(headerScriptSrc, /'sha384-[^']+'/, 'JSON-LD sha384 hash must be present');
-  assert.match(viteConfig, /'frame-src': \["'none'"\]/);
+  assert.match(viteConfig, /'frame-src': \['https:\/\/challenges\.cloudflare\.com'\]/);
   assert.match(viteConfig, /'object-src': \["'none'"\]/);
   assert.match(viteConfig, /onDev: 'skip'/, 'the CSP plugin must not break dev HMR');
 });
