@@ -51,9 +51,8 @@
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- #root is prerendered at build time (scripts/prerender.mjs) so the full
-         page — including the single H1 — is in the raw HTML for crawlers and
-         no-JS visitors. React replaces it on load for interactivity. -->
+    <!-- Static, crawlable snapshot. JS replaces #root; this fallback stays
+         readable to non-JS crawlers and is the only H1 in the raw HTML. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -92,21 +91,50 @@
       });
     </script>
     <noscript>
-      <p
+      <div
         style="
           max-width: 52rem;
-          margin: 2rem auto;
-          padding: 0 1.5rem;
-          color: #9db4d8;
+          margin: 3rem auto;
+          padding: 0 1.5rem 4rem;
+          color: #f6f8ff;
           font-family: ui-sans-serif, system-ui, sans-serif;
           line-height: 1.65;
         "
       >
-        JavaScript is disabled, so interactive features (animations, language toggle, live previews
-        and the contact configurator) are unavailable — but the full content of this page is
-        rendered above. Based in Alexandria, serving clients worldwide. Email: datom.solutions [at]
-        gmail [dot] com.
-      </p>
+        <h1 style="font-size: 2.25rem; margin-bottom: 0.5rem">Datom Solutions</h1>
+        <p style="color: #9db4d8">
+          Software that saves time and money — in every solution we build.
+        </p>
+        <p>
+          Datom builds custom software that removes manual work, delays and errors — saving your
+          business time and money. Start with a UI design preview before you commit.
+        </p>
+
+        <h2 style="font-size: 1.4rem; margin-top: 2rem">Services</h2>
+        <h3 style="font-size: 1.05rem; margin-top: 1rem">Web platforms and products</h3>
+        <p>
+          Customer-facing products and internal platforms designed for real operating constraints.
+        </p>
+        <h3 style="font-size: 1.05rem; margin-top: 1rem">AI automation and integrations</h3>
+        <p>Workflow automation, AI-assisted systems and integrations that remove manual work.</p>
+        <h3 style="font-size: 1.05rem; margin-top: 1rem">Continuous engineering</h3>
+        <p>Embedded senior engineering support after launch, with measurement and iteration.</p>
+
+        <h2 style="font-size: 1.4rem; margin-top: 2rem">How we work</h2>
+        <h3 style="font-size: 1.05rem; margin-top: 1rem">1. Shape the problem</h3>
+        <p>Define the smallest useful first release and the constraints that matter.</p>
+        <h3 style="font-size: 1.05rem; margin-top: 1rem">2. Design before code</h3>
+        <p>Show a UI design preview before committing to full development.</p>
+        <h3 style="font-size: 1.05rem; margin-top: 1rem">3. Build and refine</h3>
+        <p>Ship, measure and improve with the same senior team.</p>
+
+        <h2 style="font-size: 1.4rem; margin-top: 2rem">Contact</h2>
+        <p>
+          Based in Alexandria, Egypt, working with clients worldwide. Enable JavaScript to use the
+          full interactive site and contact options. Email: datom.solutions [at] gmail [dot] com.
+          WhatsApp is available from the contact button.
+        </p>
+      </div>
     </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
