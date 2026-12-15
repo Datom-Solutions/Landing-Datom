@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
 
+# AI answer engines are welcome to read the public homepage.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://datom-solutions.pages.dev/sitemap.xml

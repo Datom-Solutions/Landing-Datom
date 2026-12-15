@@ -87,10 +87,11 @@
   --cyan-border: rgba(168, 201, 255, 0.28);
 
   /* ── Type ── */
-  --font-display: 'Expose', 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-  --font-ar: 'IBM Plex Sans Arabic', 'General Sans', sans-serif;
+  --font-display:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-ar: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
   --font-body-ar: var(--font-ar);
 
   --text-2xs: 0.6875rem;

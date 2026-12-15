@@ -1,23 +1,11 @@
-/* ── BLUR-IN TEXT ── */
+/* ── CALM TEXT REVEAL ── */
 
-.blur-word {
+.reveal-text {
   display: inline-block;
-  white-space: nowrap;
-}
-
-.blur-space {
-  display: inline-block;
-}
-
-.blur-unit {
-  display: inline-block;
-  will-change: filter, opacity, transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blur-unit {
-    will-change: auto !important;
-    filter: none !important;
+  .reveal-text {
     opacity: 1 !important;
     transform: none !important;
   }

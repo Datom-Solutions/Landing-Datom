@@ -56,9 +56,10 @@ test('public/_headers enforces a strict, same-origin content security policy', (
 test('the built-in CSP meta policy never allows unsafe script execution', () => {
   const viteConfig = read('vite.config.js');
 
-  assert.match(viteConfig, /'script-src': \["'self'"\]/);
-  assert.doesNotMatch(viteConfig, /'script-src': \[[^\]]*unsafe-inline/);
-  assert.doesNotMatch(viteConfig, /'script-src': \[[^\]]*unsafe-eval/);
+  const scriptSrc = viteConfig.match(/'script-src': \[([^\]]+)\]/)?.[1] ?? '';
+  assert.match(scriptSrc, /"'self'"/, 'same-origin scripts must remain allowed');
+  assert.match(scriptSrc, /'sha256-[^']+'/, 'the inline JSON-LD must be hash-allowed');
+  assert.doesNotMatch(scriptSrc, /unsafe-inline|unsafe-eval|https?:/);
   assert.match(viteConfig, /'frame-src': \["'none'"\]/);
   assert.match(viteConfig, /'object-src': \["'none'"\]/);
   assert.match(viteConfig, /onDev: 'skip'/, 'the CSP plugin must not break dev HMR');
