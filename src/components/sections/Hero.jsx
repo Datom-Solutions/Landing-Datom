@@ -184,8 +184,8 @@ export function Hero() {
               <TextType
                 texts={
                   dir === 'rtl'
-                    ? ['بتوفّر وقتك.', 'بتقلّل تكاليفك.', 'بتنهي الشغل اليدوي.', 'بتحل.']
-                    : ['that saves time.', 'that cuts costs.', 'that ends busywork.', 'that fixes.']
+                    ? ['بتوفّر وقتك.', 'بتقلّل تكاليفك.', 'بتنهي العمل.', 'بتحل.']
+                    : ['that saves time.', 'that cuts costs.', 'that ends work.', 'that fixes.']
                 }
                 typingSpeed={50}
                 deletingSpeed={40}
