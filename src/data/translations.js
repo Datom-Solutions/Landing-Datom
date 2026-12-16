@@ -28,8 +28,8 @@ export const translations = {
   cta_work: { en: 'Client builds', ar: 'شغل عملائنا' },
   cta_preview_btn: { en: 'Start Your Project', ar: 'ابدأ مشروعك' },
   cap_cta: {
-    en: "Not sure which one fits your operation? Tell us the bottleneck and we'll point you to the right build.",
-    ar: 'مش عارف أنهي واحدة تناسب شغلك؟ احكيلنا المشكلة وهندلّك على الحل الصح.',
+    en: 'Not sure which fits? Tell us the bottleneck — we’ll point to the right build.',
+    ar: 'مش عارف الأنسب؟ احكي المشكلة — هنرشدك للحل الصح.',
   },
   sol_cta: {
     en: 'Tell us the friction — your preview brief starts from the workflow that hurts most.',
