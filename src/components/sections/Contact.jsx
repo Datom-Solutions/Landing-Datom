@@ -44,8 +44,8 @@ export function Contact({ contactName, onContactNameChange }) {
   };
 
   const compiledMessage = isAr
-    ? `مرحباً داتوم،\nاسم مشروعي: ${contactName.trim() || 'مشروع جديد'}\nالمطلوب: ${getNeedLabel()}${note.trim() ? `\nملاحظات إضافية: ${note.trim()}` : ''}\n\nحابب أطلب معاينة تصميم واجهة للمشروع.`
-    : `Hello Datom,\nCompany / Project: ${contactName.trim() || 'New Project'}\nRequirement: ${getNeedLabel()}${note.trim() ? `\nAdditional Notes: ${note.trim()}` : ''}\n\nI would like to request a UI design preview.`;
+    ? `مرحباً داتوم،\nاسم مشروعي: ${contactName.trim() || 'مشروع جديد'}\nالمطلوب: ${getNeedLabel()}${note.trim() ? `\nملاحظات إضافية: ${note.trim()}` : ''}\n\nأرغب في بدء مشروع.`
+    : `Hello Datom,\nCompany / Project: ${contactName.trim() || 'New Project'}\nRequirement: ${getNeedLabel()}${note.trim() ? `\nAdditional Notes: ${note.trim()}` : ''}\n\nI would like to start a project.`;
 
   const waUrl = `https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent(compiledMessage)}`;
   const directWaUrl = `https://wa.me/${WHATSAPP_RAW}`;
@@ -164,7 +164,7 @@ export function Contact({ contactName, onContactNameChange }) {
             </h3>
             <p className="contact__hero-banner-sub">
               {isAr
-                ? 'تواصل مباشرة مع مهندسينا على واتساب لمناقشة التفاصيل وطلب معاينة الواجهة، أو املأ النموذج المخصص بالأسفل.'
+                ? 'تواصل مباشرة مع مهندسينا على واتساب لمناقشة التفاصيل، أو املأ النموذج المخصص بالأسفل.'
                 : 'Connect directly with our lead architects on WhatsApp for rapid scoping, or build your custom brief below.'}
             </p>
           </div>
@@ -311,7 +311,7 @@ export function Contact({ contactName, onContactNameChange }) {
               </div>
 
               <button type="submit" className="btn btn--primary form-submit">
-                <span>{isAr ? 'طلب معاينة واجهة عبر واتساب' : 'Launch WhatsApp Brief'}</span>
+                <span>{isAr ? 'محادثة عبر واتساب' : 'Launch WhatsApp Brief'}</span>
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path
                     d={arrowPath}
