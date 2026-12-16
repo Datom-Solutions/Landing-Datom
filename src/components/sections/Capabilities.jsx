@@ -42,15 +42,17 @@ function ErpCrmMockup() {
           <span className="cap-erp__metric-label font-mono">
             {isAr ? 'وقت الاستجابة' : 'DISPATCH LATENCY'}
           </span>
-          <span className="cap-erp__metric-val font-display">1.8s</span>
-          <span className="cap-erp__metric-trend font-mono">⚡ 99.9%</span>
+          <span className="cap-erp__metric-val font-display">FAST</span>
+          <span className="cap-erp__metric-trend font-mono">steady</span>
         </div>
         <div className="cap-erp__metric cap-erp__metric--hide-mobile">
           <span className="cap-erp__metric-label font-mono">
             {isAr ? 'حالة الأسطول' : 'FLEET STATUS'}
           </span>
-          <span className="cap-erp__metric-val font-display">98.4%</span>
-          <span className="cap-erp__metric-tag font-mono">{isAr ? 'يعمل بكفاءة' : 'OPTIMAL'}</span>
+          <span className="cap-erp__metric-val font-display">HEALTHY</span>
+          <span className="cap-erp__metric-tag font-mono">
+            {isAr ? 'يعمل بكفاءة' : 'OPERATING'}
+          </span>
         </div>
       </div>
 
@@ -355,7 +357,7 @@ function ContinuousEngineeringMockup() {
       <div className="cap-sla__body">
         <div className="cap-sla__uptime-row">
           <div className="cap-sla__uptime-header font-mono">
-            <span>{isAr ? 'استقرار النظام خلال ٩٠ يوماً' : '90-Day Continuous Health'}</span>
+            <span>{isAr ? 'دعم لمدة ٩٠ يوماً' : '90-Day Support'}</span>
             <span className="cap-sla__uptime-num">MONITORED 24/7</span>
           </div>
           {/* Uptime bars grid */}

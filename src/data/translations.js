@@ -26,7 +26,7 @@ export const translations = {
   },
   cta_start: { en: 'Book a discovery call', ar: 'احجز مكالمة استكشاف' },
   cta_work: { en: 'Client builds', ar: 'شغل عملائنا' },
-  cta_preview_btn: { en: 'Request a UI preview', ar: 'اطلب معاينة الواجهة' },
+  cta_preview_btn: { en: 'Start Your Project', ar: 'ابدأ مشروعك' },
   cap_cta: {
     en: "Not sure which one fits your operation? Tell us the bottleneck and we'll point you to the right build.",
     ar: 'مش عارف أنهي واحدة تناسب شغلك؟ احكيلنا المشكلة وهندلّك على الحل الصح.',
@@ -48,8 +48,8 @@ export const translations = {
     ar: 'بتراجع الرسالة بنفسك قبل ما تتبعت',
   },
   con_next_2: {
-    en: 'We reply with your UI preview direction',
-    ar: 'بنرد عليك بتوجّه معاينة الواجهة بتاعتك',
+    en: 'We reply with your next steps',
+    ar: 'بنرد عليك بالخطوات التالية',
   },
   con_next_3: {
     en: 'Scope, timeline & price agreed in writing — then we build',
