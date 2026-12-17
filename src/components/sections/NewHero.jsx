@@ -298,6 +298,7 @@ export function NewHero() {
       >
         {/* Custom Viewport-Sized Sculpted SVG Frame */}
         <HeroBackdrop pathD={pathD} width={geom.width} height={geom.height} />
+        <div className="new-hero__scrim" aria-hidden="true" />
 
         {/* Note: Persistent <Navbar /> renders fixed at top in App.jsx; top corners clear its Logo and Nav bar */}
 
@@ -318,25 +319,6 @@ export function NewHero() {
             </h1>
 
             <p className="new-hero__lede font-body">{t("lede")}</p>
-
-            <div className="new-hero__proof" aria-label={t("proof_preview_label")}>
-              <div className="new-hero__proof-item">
-                <span className="new-hero__proof-value font-mono">
-                  {t("proof_preview_value")}
-                </span>
-                <span className="new-hero__proof-label font-mono">
-                  {t("proof_preview_label")}
-                </span>
-              </div>
-              <div className="new-hero__proof-item">
-                <span className="new-hero__proof-value font-mono">
-                  {t("proof_scope_value")}
-                </span>
-                <span className="new-hero__proof-label font-mono">
-                  {t("proof_scope_label")}
-                </span>
-              </div>
-            </div>
 
             <div className="new-hero__actions">
               <a href="#capabilities" className="new-hero__explore font-mono">
@@ -360,6 +342,26 @@ export function NewHero() {
               <a href="#contact" className="new-hero__cta-link">
                 <span>{t("cta_start")}</span>
               </a>
+            </div>
+
+            <div className="new-hero__proof" aria-label={t("proof_preview_label")}>
+              <div className="new-hero__proof-item">
+                <span className="new-hero__proof-value font-mono">
+                  {t("proof_preview_value")}
+                </span>
+                <span className="new-hero__proof-label font-mono">
+                  {t("proof_preview_label")}
+                </span>
+              </div>
+              <span className="new-hero__proof-sep" aria-hidden="true" />
+              <div className="new-hero__proof-item">
+                <span className="new-hero__proof-value font-mono">
+                  {t("proof_scope_value")}
+                </span>
+                <span className="new-hero__proof-label font-mono">
+                  {t("proof_scope_label")}
+                </span>
+              </div>
             </div>
           </div>
         </div>

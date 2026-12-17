@@ -70,8 +70,8 @@
 
 .navbar__logo-name {
   font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   color: #FFFFFF;
 }
 
@@ -120,12 +120,11 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.45rem 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: #2D3748;
   border-radius: var(--radius-pill);
   white-space: nowrap;
@@ -147,8 +146,8 @@
 }
 
 .navbar__link--active {
-  color: #0F172A;
-  background: rgba(0, 0, 0, 0.07);
+  color: #ffffff;
+  background: #1f6dff;
 }
 
 /* ── Capsule internal divider ── */
@@ -175,16 +174,15 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: #18222C;
+  background: #1f6dff;
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
   padding: 0.6rem 1.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   line-height: 1;
   text-decoration: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
@@ -206,10 +204,10 @@
 }
 
 .navbar__capsule-cta:hover {
-  background: #253342;
+  background: #0d55d9;
   color: #FFFFFF;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
 
 .navbar__capsule-cta:hover svg {
