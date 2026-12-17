@@ -12,6 +12,7 @@ import {
   WHATSAPP_RAW,
 } from "../../data/translations";
 import { AtomLogo } from "../ui/AtomLogo";
+import { useRouter } from "../../router/Router";
 import "./StaggeredMenu.css";
 
 /**
@@ -34,6 +35,7 @@ export function StaggeredMenu({
   className = "",
 }) {
   const { t, dir, lang } = useLanguage();
+  const { navigate } = useRouter();
   const reducedMotion = useReducedMotion();
   const resolvedPosition = dir === "rtl" ? "left" : position;
   const menuLabel = lang === "ar" ? "القائمة" : "MENU";
@@ -438,6 +440,12 @@ export function StaggeredMenu({
   const handleNavigate = (event, link) => {
     event.preventDefault();
     closeMenu();
+
+    if (link.startsWith("/")) {
+      window.requestAnimationFrame(() => navigate(link));
+      return;
+    }
+
     window.requestAnimationFrame(() => {
       const target = document.getElementById(link.replace("#", ""));
       if (target) {
@@ -480,10 +488,10 @@ export function StaggeredMenu({
 
       <header className="staggered-menu-header">
         <a
-          href="#top"
+          href="/"
           className="sm-logo"
           dir="ltr"
-          onClick={(event) => handleNavigate(event, "#top")}
+          onClick={(event) => handleNavigate(event, "/")}
         >
           <AtomLogo size={26} />
           <span className="sm-logo-mark font-display">DATOM</span>

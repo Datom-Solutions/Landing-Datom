@@ -1,0 +1,17 @@
+/* Work page refinements on top of the shared cinematic shell. */
+
+.work-page .cine-chapter__visual {
+  height: clamp(340px, 64vh, 680px);
+}
+
+.work-page .cine-chapter__visual img {
+  opacity: 0.9;
+}
+
+.work-page .cine-chapter__title {
+  letter-spacing: -0.02em;
+}
+
+.work-page .cine-intro__title {
+  max-width: 14ch;
+}

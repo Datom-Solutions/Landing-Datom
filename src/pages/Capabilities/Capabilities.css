@@ -1,0 +1,15 @@
+/* Capabilities page refinements on top of the shared cinematic shell. */
+
+.capabilities-page .cine-chapter__visual {
+  background:
+    linear-gradient(rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+    radial-gradient(80% 70% at 50% 40%, rgba(59, 130, 246, 0.14), transparent 70%),
+    #05080e;
+  background-size: 48px 48px, 48px 48px, auto, auto;
+}
+
+.capabilities-page .cine-chapter__figure {
+  font-size: clamp(3.5rem, 11vw, 9rem);
+  color: rgba(110, 169, 251, 0.24);
+}

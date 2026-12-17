@@ -1,20 +1,46 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LanguageProvider } from "./context/LanguageContext";
+import { RouterProvider, useRouter } from "./router/Router";
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
-import { Positioning } from "./components/sections/Positioning";
-import { Capabilities } from "./components/sections/Capabilities";
-import { Solutions } from "./components/sections/Solutions";
-import { Process } from "./components/sections/Process";
-import { Work } from "./components/sections/Work";
-import { Engagement } from "./components/sections/Engagement";
-import { Contact } from "./components/sections/Contact";
 import { ScrollIndicator } from "./components/ui/ScrollIndicator";
 import { ScrollSmoother, ScrollTrigger } from "./animations/gsapConfig";
 import { useReducedMotion } from "./hooks/useReducedMotion";
-import { NewHero } from "./components/sections/NewHero";
+import { Home } from "./pages/Home/Home";
+import { Approach } from "./pages/Approach/Approach";
+import { Capabilities } from "./pages/Capabilities/Capabilities";
+import { Work } from "./pages/Work/Work";
+import { Process } from "./pages/Process/Process";
+import { StartProject } from "./pages/StartProject/StartProject";
+import { PrivacyPolicy } from "./pages/PrivacyPolicy/PrivacyPolicy";
+import { NotFound } from "./pages/NotFound/NotFound";
 
 import "./styles/global.css";
+
+const ROUTES = {
+  "/approach": Approach,
+  "/capabilities": Capabilities,
+  "/work": Work,
+  "/process": Process,
+  "/start-project": StartProject,
+  "/privacy-policy": PrivacyPolicy,
+};
+
+function AppRoutes({ contactName, onContactNameChange }) {
+  const { path } = useRouter();
+
+  if (path === "/") {
+    return (
+      <Home
+        contactName={contactName}
+        onContactNameChange={onContactNameChange}
+      />
+    );
+  }
+
+  const Page = ROUTES[path];
+  return Page ? <Page /> : <NotFound />;
+}
 
 function AppContent() {
   const [contactName, setContactName] = useState("");
@@ -22,6 +48,7 @@ function AppContent() {
   const contentRef = useRef(null);
   const smootherRef = useRef(null);
   const reducedMotion = useReducedMotion();
+  const { path } = useRouter();
 
   // Initialize GSAP ScrollSmoother before child effects wire up ScrollTriggers
   useLayoutEffect(() => {
@@ -66,6 +93,14 @@ function AppContent() {
     };
   }, [reducedMotion]);
 
+  // Reset scroll and recalculate triggers whenever the route changes.
+  useEffect(() => {
+    const smoother = ScrollSmoother.get();
+    if (smoother) smoother.scrollTo(0, false);
+    else window.scrollTo(0, 0);
+    ScrollTrigger.refresh();
+  }, [path]);
+
   return (
     <div className="app-container">
       {/* Brand-integrated Scroll Progress Indicator */}
@@ -82,15 +117,7 @@ function AppContent() {
       <div id="smooth-wrapper" ref={wrapperRef}>
         <div id="smooth-content" ref={contentRef}>
           <main id="main-content" tabIndex={-1}>
-            {/* <Hero /> */}
-            <NewHero/>
-            <Positioning />
-            <Capabilities />
-            <Solutions />
-            <Process />
-            <Work />
-            <Engagement />
-            <Contact
+            <AppRoutes
               contactName={contactName}
               onContactNameChange={setContactName}
             />
@@ -105,8 +132,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <AppContent />
-    </LanguageProvider>
+    <RouterProvider>
+      <LanguageProvider>
+        <AppContent />
+      </LanguageProvider>
+    </RouterProvider>
   );
 }

@@ -6,15 +6,16 @@ import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { LanguageToggle } from "../ui/LanguageToggle";
 import { AtomLogo } from "../ui/AtomLogo";
 import { StaggeredMenu } from "./StaggeredMenu";
+import { Link, useRouter } from "../../router/Router";
 import "./Navbar.css";
 
 export function Navbar() {
   const { t, dir } = useLanguage();
   const reducedMotion = useReducedMotion();
+  const { path } = useRouter();
   const [scrolled, setScrolled] = useState(
     () => typeof window !== "undefined" && window.scrollY > 40
   );
-  const [activeLink, setActiveLink] = useState(null);
   const navRef = useRef(null);
 
   useEffect(() => {
@@ -31,37 +32,6 @@ export function Navbar() {
     });
     return () => trigger.kill();
   }, [reducedMotion]);
-
-  useEffect(() => {
-    if (!("IntersectionObserver" in window)) return undefined;
-
-    const ids = [
-      "approach",
-      "capabilities",
-      "solutions",
-      "work",
-      "process",
-      "engagement",
-      "contact",
-    ];
-    const sections = ids
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-    if (!sections.length) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActiveLink(`#${visible.target.id}`);
-      },
-      { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.1, 0.3, 0.6] },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
 
   useGSAP(
     () => {
@@ -84,10 +54,10 @@ export function Navbar() {
   );
 
   const navLinks = [
-    { link: "#approach", label: t("nav_approach") },
-    { link: "#capabilities", label: t("nav_services") },
-    { link: "#process", label:  t("nav_process")},
-    { link: "#work", label:  t("nav_work")},
+    { link: "/approach", label: t("nav_approach") },
+    { link: "/capabilities", label: t("nav_services") },
+    { link: "/process", label: t("nav_process") },
+    { link: "/work", label: t("nav_work") },
   ];
 
   return (
@@ -97,30 +67,30 @@ export function Navbar() {
       className={`navbar ${scrolled ? "navbar--scrolled" : "navbar--hero"}`}
     >
       <div className="navbar__inner site-wrap">
-        <a href="#top" className="navbar__brand" dir="ltr" aria-label={t("brand_home")}>
+        <Link to="/" className="navbar__brand" dir="ltr" aria-label={t("brand_home")}>
           <span className="navbar__logo-glyph">
             <AtomLogo size={32} />
           </span>
           <span className="navbar__brand-text">
             <span className="navbar__logo-name font-display">DATOM</span>
           </span>
-        </a>
+        </Link>
 
         {/* Floating Capsule Bar (matches the reference design) */}
         <div className="navbar__capsule">
           <nav className="navbar__nav" aria-label={t("nav_primary")}>
             <ul className="navbar__links" role="list">
               {navLinks.map(({ link, label }) => {
-                const isActive = activeLink === link;
+                const isActive = path === link;
                 return (
                   <li key={link}>
-                    <a
-                      href={link}
+                    <Link
+                      to={link}
                       className={`navbar__link ${isActive ? "navbar__link--active" : ""}`}
                       aria-current={isActive ? "location" : undefined}
                     >
                       {label}
-                    </a>
+                    </Link>
                   </li>
                 );
               })}
@@ -132,7 +102,7 @@ export function Navbar() {
             <LanguageToggle />
           </div>
 
-          <a href="#contact" className="navbar__capsule-cta">
+          <Link to="/start-project" className="navbar__capsule-cta">
             <span>{t("nav_contact")}</span>
             <svg
               width="11"
@@ -153,15 +123,15 @@ export function Navbar() {
                 strokeLinejoin="round"
               />
             </svg>
-          </a>
+          </Link>
         </div>
 
         {/* Mobile controls */}
         <div className="navbar__mobile">
           <StaggeredMenu
             key={dir}
-            items={[...navLinks, { link: "#contact", label: t("nav_contact") }]}
-            activeLink={activeLink}
+            items={[...navLinks, { link: "/start-project", label: t("nav_contact") }]}
+            activeLink={path}
             extraActions={<LanguageToggle />}
             className={reducedMotion ? "staggered-menu--reduced" : ""}
           />

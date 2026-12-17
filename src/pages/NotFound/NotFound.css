@@ -1,0 +1,50 @@
+.notfound {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  background: #000000;
+  color: #ffffff;
+}
+
+.notfound__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-block: 8rem 4rem;
+}
+
+.notfound__label {
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: #6ea9fb;
+}
+
+.notfound__title {
+  max-width: 16ch;
+  font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.notfound__body {
+  max-width: 50ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #9fb0c6;
+}
+
+.notfound__cta {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  background: #1f6dff;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.notfound__cta:hover {
+  background: #0d55d9;
+}

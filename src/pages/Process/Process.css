@@ -1,0 +1,29 @@
+/* Process page refinements on top of the shared cinematic shell. */
+
+.process-page .cine-chapter__visual {
+  background:
+    radial-gradient(70% 60% at 50% 50%, rgba(31, 109, 255, 0.18), transparent 70%),
+    #05080e;
+}
+
+.process-page .cine-chapter__visual::before {
+  content: "";
+  position: absolute;
+  inset: 12% 50% 12% auto;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(59, 130, 246, 0.45),
+    transparent
+  );
+}
+
+.process-page .cine-chapter__figure {
+  color: rgba(110, 169, 251, 0.28);
+  font-size: clamp(4rem, 13vw, 10rem);
+}
+
+.process-page .cine-rail__item {
+  padding-block: 0.6rem;
+}

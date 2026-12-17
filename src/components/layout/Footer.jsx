@@ -5,6 +5,7 @@ import { useLanguage } from "../../hooks/useLanguage";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import AcidSquares from "../reactbits/AcidSquares";
 import TechText from "../reactbits/TechText_footer";
+import { Link } from "../../router/Router";
 
 import "./Footer.css";
 
@@ -59,7 +60,7 @@ function FooterHorizonGrid() {
 }
 
 export function Footer() {
-  const { t, dir } = useLanguage();
+  const { t, dir, lang } = useLanguage();
   const footerRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
@@ -138,24 +139,27 @@ export function Footer() {
             className="footer-nav-row font-mono"
             aria-label={t("footer_navigation")}
           >
-            <a href="#approach" className="footer-nav-link">
+            <Link to="/approach" className="footer-nav-link">
               {t("nav_approach")}
-            </a>
-            <a href="#capabilities" className="footer-nav-link">
+            </Link>
+            <Link to="/capabilities" className="footer-nav-link">
               {t("nav_services")}
-            </a>
-            <a href="#work" className="footer-nav-link">
+            </Link>
+            <Link to="/work" className="footer-nav-link">
               {t("nav_work")}
-            </a>
-            <a href="#process" className="footer-nav-link">
+            </Link>
+            <Link to="/process" className="footer-nav-link">
               {t("nav_process")}
-            </a>
-            <a
-              href="#contact"
+            </Link>
+            <Link to="/privacy-policy" className="footer-nav-link">
+              {t("nav_privacy")}
+            </Link>
+            <Link
+              to="/start-project"
               className="footer-nav-link footer-nav-link--accent"
             >
               {t("nav_contact")}
-            </a>
+            </Link>
           </nav>
         </div>
 
@@ -193,7 +197,11 @@ export function Footer() {
 
         {/* ── BOTTOM UTILITY BAR: Copyright (left) · Location (center) · Socials & Back-to-top (right) ── */}
         <div className="footer-bottom-bar font-mono">
-          <span className="footer-bottom-copy">{t("foot_copy")}</span>
+          <span className="footer-bottom-copy">
+            {lang === "ar"
+              ? `© ${new Date().getFullYear()} داتوم. جميع الحقوق محفوظة.`
+              : `© ${new Date().getFullYear()} Datom. All rights reserved.`}
+          </span>
 
           <span className="footer-bottom-location">{t("r_where_v")}</span>
 

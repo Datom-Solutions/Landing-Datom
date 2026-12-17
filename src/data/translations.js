@@ -6,6 +6,7 @@ export const translations = {
   nav_team: { en: "Team", ar: "الفريق" },
   nav_contact: { en: "Start a project", ar: "ابدأ مشروعك" },
   nav_approach: { en: "Approach", ar: "منهجنا" },
+  nav_privacy: { en: "Privacy Policy", ar: "سياسة الخصوصية" },
   cta_wa: { en: "Direct WhatsApp", ar: "كلمنا على واتساب" },
   nav_studio: { en: "TECHNOLOGY PARTNER", ar: "شريك تقني" },
   nav_primary: { en: "Primary navigation", ar: "التنقل الرئيسي" },

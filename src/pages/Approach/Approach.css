@@ -1,0 +1,13 @@
+/* Approach page refinements on top of the shared cinematic shell. */
+
+.approach-page .cine-intro__title {
+  max-width: 12ch;
+}
+
+.approach-page .cine-chapter__title {
+  text-wrap: balance;
+}
+
+.approach-page .cine-chapter__figure {
+  color: rgba(59, 130, 246, 0.16);
+}
