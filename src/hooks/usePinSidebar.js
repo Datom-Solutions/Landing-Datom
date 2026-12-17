@@ -7,7 +7,11 @@ import { useReducedMotion } from "./useReducedMotion";
  * CSS position: sticky does not survive ScrollSmoother's transformed
  * scroll container, so this pins the element with ScrollTrigger instead.
  */
-export function usePinSidebar(sidebarRef, containerRef, { start = 100 } = {}) {
+export function usePinSidebar(
+  sidebarRef,
+  containerRef,
+  { start = 100, end = "bottom 120px", endRef } = {}
+) {
   const reducedMotion = useReducedMotion();
 
   useGSAP(
@@ -22,8 +26,8 @@ export function usePinSidebar(sidebarRef, containerRef, { start = 100 } = {}) {
         ScrollTrigger.create({
           trigger: sidebarRef.current,
           start: `top ${start}px`,
-          endTrigger: containerRef.current,
-          end: "bottom 120px",
+          endTrigger: endRef?.current ?? containerRef.current,
+          end,
           pin: sidebarRef.current,
           pinSpacing: false,
           pinType: "transform",
@@ -33,6 +37,6 @@ export function usePinSidebar(sidebarRef, containerRef, { start = 100 } = {}) {
 
       return () => mm.revert();
     },
-    { dependencies: [reducedMotion, start] }
+    { dependencies: [reducedMotion, start, end] }
   );
 }

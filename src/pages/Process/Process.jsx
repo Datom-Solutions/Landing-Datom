@@ -58,9 +58,10 @@ export function Process() {
   const rootRef = useRef(null);
   const stageRef = useRef(null);
   const stepsRef = useRef(null);
+  const lastStepRef = useRef(null);
   const reducedMotion = useReducedMotion();
   const current = copy.stages[active];
-  usePinSidebar(stageRef, stepsRef);
+  usePinSidebar(stageRef, stepsRef, { endRef: lastStepRef, end: "top 120px" });
 
   usePageMeta({ title: `${copy.kicker} — Datom`, description: copy.lead });
 
@@ -131,7 +132,11 @@ export function Process() {
 
         <div className="journey__steps" ref={stepsRef}>
           {copy.stages.map((stage, index) => (
-            <article className="journey-step" key={stage.title}>
+            <article
+              className="journey-step"
+              key={stage.title}
+              ref={index === copy.stages.length - 1 ? lastStepRef : undefined}
+            >
               <div className="journey-step__top font-mono">
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <span>{stage.label}</span>
