@@ -55,6 +55,10 @@
   overflow: hidden;
 }
 
+.work-scene__media {
+  will-change: clip-path;
+}
+
 .work-scene__media img {
   width: 100%;
   height: 100%;

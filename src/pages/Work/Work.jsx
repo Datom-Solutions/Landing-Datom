@@ -47,23 +47,48 @@ export function Work() {
     () => {
       if (reducedMotion) return;
 
-      gsap.utils.toArray(".work-scene").forEach((scene) => {
-        const media = scene.querySelector(".work-scene__media img");
+      gsap.utils.toArray(".work-scene").forEach((scene, index) => {
+        const media = scene.querySelector(".work-scene__media");
+        const image = scene.querySelector(".work-scene__media img");
         const copyEl = scene.querySelector(".work-scene__copy");
+        const fromRight = index % 2 === 0;
 
+        // Masked reveal: the image wipes in from the side its copy sits on.
         if (media) {
           gsap.fromTo(
             media,
-            { scale: 1.12, yPercent: -4 },
+            {
+              clipPath: fromRight
+                ? "inset(14% 0% 14% 10% round 28px)"
+                : "inset(14% 10% 14% 0% round 28px)",
+            },
+            {
+              clipPath: "inset(0% 0% 0% 0% round 0px)",
+              ease: "none",
+              scrollTrigger: {
+                trigger: scene,
+                start: "top 92%",
+                end: "top 30%",
+                scrub: 0.8,
+              },
+            }
+          );
+        }
+
+        // Slow depth drift while the scene passes through the viewport.
+        if (image) {
+          gsap.fromTo(
+            image,
+            { scale: 1.18, yPercent: -6 },
             {
               scale: 1,
-              yPercent: 4,
+              yPercent: 6,
               ease: "none",
               scrollTrigger: {
                 trigger: scene,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: true,
+                scrub: 1,
               },
             }
           );
@@ -71,14 +96,15 @@ export function Work() {
 
         if (copyEl) {
           gsap.fromTo(
-            copyEl,
-            { opacity: 0, y: 50 },
+            copyEl.children,
+            { opacity: 0, y: 42 },
             {
               opacity: 1,
               y: 0,
-              duration: 0.9,
+              duration: 0.85,
+              stagger: 0.09,
               ease: "power3.out",
-              scrollTrigger: { trigger: scene, start: "top 60%", once: true },
+              scrollTrigger: { trigger: scene, start: "top 58%", once: true },
             }
           );
         }
