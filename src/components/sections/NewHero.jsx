@@ -5,15 +5,15 @@ import { ShuffleText } from "../ui/ShuffleText";
 import "./NewHero.css";
 
 const HERO_SHUFFLE_LINES_EN = [
-  "that fits your business.",
   "built to last.",
+  "that fits your business.",
   "you actually own.",
   "that grows with you.",
 ];
 
 const HERO_SHUFFLE_LINES_AR = [
-  "في الصميم.",
   "ببنية متينة.",
+  "في الصميم.",
   "جاهزة للنمو.",
   "في كل نظام.",
 ];
