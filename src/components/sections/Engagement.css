@@ -286,7 +286,7 @@
 
 .team-stack {
   position: relative;
-  height: 520px;
+  height: 480px;
   /* One spread per depth: the next card sits on the viewport edge. */
   --team-spread: 46vw;
 }
@@ -299,8 +299,10 @@
 }
 
 @media (min-width: 1024px) {
+  /* The Lanyard clamps `size` at 0.9 and clips beyond it, so the card is
+     enlarged through the stage height instead. */
   .team-stack {
-    height: clamp(520px, 42vw, 640px);
+    height: clamp(560px, 48vw, 720px);
   }
 }
 

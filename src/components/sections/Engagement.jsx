@@ -244,7 +244,7 @@ export function Engagement() {
                           orientation="portrait"
                           finish="glossy"
                           cornerRadius={0.38}
-                          size={0.92}
+                          size={0.78}
                           anchor="center"
                           strapLength={0.26}
                           strapColor="#132136"
