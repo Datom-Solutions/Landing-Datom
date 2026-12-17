@@ -63,6 +63,11 @@
   transform: rotate(12deg) scale(1.06);
 }
 
+.navbar__brand--active .navbar__logo-glyph {
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px rgba(31, 109, 255, 0.55);
+}
+
 .navbar__brand-text {
   display: flex;
   align-items: center;
@@ -80,14 +85,14 @@
 .navbar__capsule {
   display: none;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.15rem;
   background: #E5E9EE;
   background: rgba(232, 236, 242, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: var(--radius-pill);
-  padding: 4px 4px 4px 18px;
+  padding: 5px 5px 5px 16px;
   box-shadow:
     0 10px 30px rgba(0, 0, 0, 0.28),
     0 2px 8px rgba(0, 0, 0, 0.12);
@@ -111,7 +116,7 @@
 .navbar__links {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.1rem;
   margin: 0;
   padding: 0;
 }
@@ -120,7 +125,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.5rem 0.9rem;
+  padding: 0.5rem 0.85rem;
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 500;
@@ -171,6 +176,7 @@
 /* ── Capsule dark CTA pill ── */
 
 .navbar__capsule-cta {
+  margin-inline-start: 0.25rem;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -210,6 +216,10 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
 
+.navbar__capsule-cta--active {
+  background: #0d55d9;
+}
+
 .navbar__capsule-cta:hover svg {
   transform: translate(2px, -2px);
 }
@@ -232,4 +242,45 @@
   .navbar__mobile {
     display: none;
   }
+}
+
+/* ── Internal pages: no glass / blurred navbar ── */
+
+.navbar--internal {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.navbar--internal.navbar--scrolled {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+/* Legal pages are light: keep contrast without a glass bar. */
+
+.navbar--legal,
+.navbar--legal.navbar--scrolled {
+  background: #f5f8fc;
+  border-bottom: 1px solid #dde5ef;
+  box-shadow: none;
+}
+
+.navbar--legal .navbar__brand,
+.navbar--legal .navbar__logo-name {
+  color: #0b111b;
+}
+
+.navbar--legal .navbar__capsule {
+  background: #ffffff;
+  border-color: #dde5ef;
 }

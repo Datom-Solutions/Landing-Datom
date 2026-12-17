@@ -395,3 +395,38 @@
     align-items: center;
   }
 }
+
+/* -- Full-viewport closing chapter -- */
+
+@media (max-width: 1023px) {
+  .site-footer {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer {
+    min-height: 100svh;
+    padding-block: clamp(2rem, 6vh, 5rem);
+  }
+
+  .footer-inner {
+    min-height: calc(100svh - 2 * clamp(2rem, 6vh, 5rem));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(1.5rem, 4vh, 3rem);
+  }
+
+  .footer-heroic-brand {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .footer-heroic-brand > * {
+    max-height: 100%;
+  }
+}

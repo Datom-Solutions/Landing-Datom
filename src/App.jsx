@@ -13,6 +13,7 @@ import { Work } from "./pages/Work/Work";
 import { Process } from "./pages/Process/Process";
 import { StartProject } from "./pages/StartProject/StartProject";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy/PrivacyPolicy";
+import { TermsAndConditions } from "./pages/TermsAndConditions/TermsAndConditions";
 import { NotFound } from "./pages/NotFound/NotFound";
 
 import "./styles/global.css";
@@ -24,6 +25,7 @@ const ROUTES = {
   "/process": Process,
   "/start-project": StartProject,
   "/privacy-policy": PrivacyPolicy,
+  "/terms-and-conditions": TermsAndConditions,
 };
 
 function AppRoutes({ contactName, onContactNameChange }) {

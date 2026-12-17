@@ -1,29 +1,193 @@
-/* Process page refinements on top of the shared cinematic shell. */
+/* ─────────────────────────────────────────────────────────────
+   PROCESS — a journey with an evolving stage
+   ───────────────────────────────────────────────────────────── */
 
-.process-page .cine-chapter__visual {
+.journey {
+  background: #000000;
+  color: #ffffff;
+}
+
+.journey__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-block: clamp(7rem, 16vh, 11rem) clamp(2.5rem, 6vh, 4rem);
+}
+
+.journey__kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #6ea9fb;
+}
+
+.journey__title {
+  max-width: 14ch;
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.journey__lead {
+  max-width: 52ch;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.7;
+  color: #9fb0c6;
+}
+
+/* ── Body ── */
+
+.journey__body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-block: clamp(2rem, 5vh, 4rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 900px) {
+  .journey__body {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .journey__stage {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+/* ── Evolving stage ── */
+
+.journey__stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid #1b2738;
+  border-radius: 18px;
   background:
-    radial-gradient(70% 60% at 50% 50%, rgba(31, 109, 255, 0.18), transparent 70%),
+    radial-gradient(90% 70% at 20% 10%, rgba(31, 109, 255, 0.18), transparent 70%),
     #05080e;
+  min-height: 260px;
 }
 
-.process-page .cine-chapter__visual::before {
-  content: "";
+.journey__count {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: #6ea9fb;
+}
+
+.journey__stage-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.journey__stage-label {
+  font-size: 0.7rem;
+  color: #5f7593;
+}
+
+.journey__track {
+  position: relative;
+  margin-top: auto;
+  height: 4px;
+  border-radius: 999px;
+  background: #16202f;
+  overflow: hidden;
+}
+
+.journey__fill {
   position: absolute;
-  inset: 12% 50% 12% auto;
-  width: 1px;
-  background: linear-gradient(
-    180deg,
-    transparent,
-    rgba(59, 130, 246, 0.45),
-    transparent
-  );
+  inset: 0;
+  border-radius: inherit;
+  background: #1f6dff;
+  transform: scaleX(0);
+  transform-origin: left center;
 }
 
-.process-page .cine-chapter__figure {
-  color: rgba(110, 169, 251, 0.28);
-  font-size: clamp(4rem, 13vw, 10rem);
+[dir="rtl"] .journey__fill {
+  transform-origin: right center;
 }
 
-.process-page .cine-rail__item {
-  padding-block: 0.6rem;
+/* ── Steps ── */
+
+.journey__steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.journey-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-block: clamp(2rem, 6vh, 4rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  min-height: 44vh;
+}
+
+.journey-step__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: #5f7593;
+}
+
+.journey-step h3 {
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.journey-step p {
+  max-width: 52ch;
+  font-size: clamp(0.95rem, 1.1vw, 1.02rem);
+  line-height: 1.75;
+  color: #a8b6c8;
+}
+
+/* ── Closing ── */
+
+.journey__closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding-block: clamp(4rem, 10vh, 8rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.journey__closing h2 {
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.journey__closing p {
+  max-width: 48ch;
+  color: #9fb0c6;
+  line-height: 1.7;
+}
+
+.journey__cta {
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  background: #1f6dff;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.journey__cta:hover {
+  background: #0d55d9;
 }

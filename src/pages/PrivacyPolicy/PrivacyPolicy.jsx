@@ -2,6 +2,7 @@ import { useLanguage } from "../../hooks/useLanguage";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { EMAIL_ADDRESS, WHATSAPP_NUMBER } from "../../data/translations";
+import { Link } from "../../router/Router";
 import "./PrivacyPolicy.css";
 
 const EFFECTIVE_DATE = "December 2026";
@@ -271,6 +272,12 @@ export function PrivacyPolicy() {
               ))}
             </section>
           ))}
+
+          <p className="privacy-crosslink">
+            <Link to="/terms-and-conditions">
+              {lang === "ar" ? "اقرأ الشروط والأحكام" : "Read our Terms & Conditions"}
+            </Link>
+          </p>
         </article>
       </div>
     </div>

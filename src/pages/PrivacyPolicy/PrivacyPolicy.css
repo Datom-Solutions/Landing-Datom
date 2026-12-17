@@ -150,3 +150,14 @@
     border-radius: 999px;
   }
 }
+
+.privacy-crosslink {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.privacy-crosslink a {
+  color: #1f6dff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

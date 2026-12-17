@@ -1,15 +1,241 @@
-/* Capabilities page refinements on top of the shared cinematic shell. */
+/* ─────────────────────────────────────────────────────────────
+   CAPABILITIES — interactive ecosystem
+   ───────────────────────────────────────────────────────────── */
 
-.capabilities-page .cine-chapter__visual {
-  background:
-    linear-gradient(rgba(59, 130, 246, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.06) 1px, transparent 1px),
-    radial-gradient(80% 70% at 50% 40%, rgba(59, 130, 246, 0.14), transparent 70%),
-    #05080e;
-  background-size: 48px 48px, 48px 48px, auto, auto;
+.cap-page {
+  background: #000000;
+  color: #ffffff;
 }
 
-.capabilities-page .cine-chapter__figure {
-  font-size: clamp(3.5rem, 11vw, 9rem);
-  color: rgba(110, 169, 251, 0.24);
+/* ── Intro ── */
+
+.eco-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-block: clamp(7rem, 16vh, 11rem) clamp(2.5rem, 6vh, 4rem);
+}
+
+.eco-intro__kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #6ea9fb;
+}
+
+.eco-intro__title {
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.eco-intro__lead {
+  max-width: 54ch;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.7;
+  color: #9fb0c6;
+}
+
+/* ── Stage ── */
+
+.eco-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-block: clamp(2rem, 5vh, 4rem);
+  border-block: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 1024px) {
+  .eco-stage {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-areas:
+      "core detail"
+      "nodes detail";
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .eco-core {
+    grid-area: core;
+  }
+
+  .eco-nodes {
+    grid-area: nodes;
+  }
+
+  .eco-detail {
+    grid-area: detail;
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+/* ── Core ── */
+
+.eco-core {
+  position: relative;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(150px, 22vw, 210px);
+  height: clamp(150px, 22vw, 210px);
+  border-radius: 50%;
+  border: 1px solid rgba(110, 169, 251, 0.35);
+  background: radial-gradient(circle, rgba(31, 109, 255, 0.28), rgba(0, 0, 0, 0) 70%);
+}
+
+.eco-core__ring {
+  position: absolute;
+  inset: -22px;
+  border: 1px solid rgba(110, 169, 251, 0.16);
+  border-radius: 50%;
+}
+
+.eco-core__ring--two {
+  inset: -52px;
+  border-color: rgba(110, 169, 251, 0.08);
+}
+
+.eco-core__mark {
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 600;
+  color: #cfe1ff;
+}
+
+/* ── Nodes ── */
+
+.eco-nodes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .eco-nodes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.eco-node {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid #1b2738;
+  border-radius: 10px;
+  background: #0a0f16;
+  color: #c8d3e2;
+  font-size: 0.78rem;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.eco-node:hover,
+.eco-node:focus-visible {
+  border-color: #33445c;
+  color: #ffffff;
+}
+
+.eco-node--active {
+  border-color: #1f6dff;
+  background: #0b1626;
+  color: #ffffff;
+}
+
+.eco-node__num {
+  font-size: 0.6rem;
+  color: #5f7593;
+}
+
+.eco-node--active .eco-node__num {
+  color: #6ea9fb;
+}
+
+.eco-node__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Detail panel ── */
+
+.eco-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid #1b2738;
+  border-radius: 16px;
+  background: #05080e;
+  min-height: 220px;
+}
+
+.eco-detail__label {
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+  color: #6ea9fb;
+}
+
+.eco-detail__title {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.eco-detail__body {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #a8b6c8;
+}
+
+.eco-detail__hint {
+  margin-top: auto;
+  font-size: 0.64rem;
+  color: #5f7593;
+}
+
+/* ── Closing ── */
+
+.eco-closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding-block: clamp(4rem, 10vh, 8rem);
+}
+
+.eco-closing h2 {
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.eco-closing p {
+  max-width: 48ch;
+  color: #9fb0c6;
+  line-height: 1.7;
+}
+
+.eco-closing__cta {
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  background: #1f6dff;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.eco-closing__cta:hover {
+  background: #0d55d9;
 }

@@ -154,6 +154,9 @@ export function Footer() {
             <Link to="/privacy-policy" className="footer-nav-link">
               {t("nav_privacy")}
             </Link>
+            <Link to="/terms-and-conditions" className="footer-nav-link">
+              {t("nav_terms")}
+            </Link>
             <Link
               to="/start-project"
               className="footer-nav-link footer-nav-link--accent"

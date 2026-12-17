@@ -53,6 +53,9 @@ export function Navbar() {
     { scope: navRef, dependencies: [reducedMotion], revertOnUpdate: true }
   );
 
+  const isLegalPage =
+    path === "/privacy-policy" || path === "/terms-and-conditions";
+
   const navLinks = [
     { link: "/approach", label: t("nav_approach") },
     { link: "/capabilities", label: t("nav_services") },
@@ -64,10 +67,18 @@ export function Navbar() {
     <header
       ref={navRef}
       dir={dir}
-      className={`navbar ${scrolled ? "navbar--scrolled" : "navbar--hero"}`}
+      className={`navbar ${scrolled ? "navbar--scrolled" : "navbar--hero"} ${
+        path !== "/" ? "navbar--internal" : ""
+      } ${isLegalPage ? "navbar--legal" : ""}`}
     >
       <div className="navbar__inner site-wrap">
-        <Link to="/" className="navbar__brand" dir="ltr" aria-label={t("brand_home")}>
+        <Link
+          to="/"
+          className={`navbar__brand ${path === "/" ? "navbar__brand--active" : ""}`}
+          dir="ltr"
+          aria-label={t("brand_home")}
+          aria-current={path === "/" ? "page" : undefined}
+        >
           <span className="navbar__logo-glyph">
             <AtomLogo size={32} />
           </span>
@@ -102,7 +113,12 @@ export function Navbar() {
             <LanguageToggle />
           </div>
 
-          <Link to="/start-project" className="navbar__capsule-cta">
+          <Link
+            to="/start-project"
+            className={`navbar__capsule-cta ${
+              path === "/start-project" ? "navbar__capsule-cta--active" : ""
+            }`}
+          >
             <span>{t("nav_contact")}</span>
             <svg
               width="11"
@@ -132,6 +148,8 @@ export function Navbar() {
             key={dir}
             items={[...navLinks, { link: "/start-project", label: t("nav_contact") }]}
             activeLink={path}
+            menuButtonColor={isLegalPage ? "#0b111b" : "#ffffff"}
+            openMenuButtonColor={isLegalPage ? "#0b111b" : "#ffffff"}
             extraActions={<LanguageToggle />}
             className={reducedMotion ? "staggered-menu--reduced" : ""}
           />
