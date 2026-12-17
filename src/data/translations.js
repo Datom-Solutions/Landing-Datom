@@ -5,6 +5,7 @@ export const translations = {
   nav_process: { en: "Process", ar: "إزاي بنشتغل" },
   nav_team: { en: "Team", ar: "الفريق" },
   nav_contact: { en: "Start a project", ar: "ابدأ مشروعك" },
+  nav_home: { en: "Meet Datom", ar: "تعرّف على داتوم" },
   nav_approach: { en: "Approach", ar: "منهجنا" },
   nav_privacy: { en: "Privacy Policy", ar: "سياسة الخصوصية" },
   nav_terms: { en: "Terms & Conditions", ar: "الشروط والأحكام" },

@@ -57,6 +57,7 @@ export function Navbar() {
     path === "/privacy-policy" || path === "/terms-and-conditions";
 
   const navLinks = [
+    { link: "/", label: t("nav_home") },
     { link: "/approach", label: t("nav_approach") },
     { link: "/capabilities", label: t("nav_services") },
     { link: "/process", label: t("nav_process") },
