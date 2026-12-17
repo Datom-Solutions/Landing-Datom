@@ -229,7 +229,7 @@ export function Engagement() {
                       zIndex: 10 - depth,
                       opacity: 1 - depth * 0.18,
                       filter: depth === 0 ? "none" : `blur(${depth * 2.5}px)`,
-                      transform: `translateX(${offset * 96}px) scale(${1 - depth * 0.06})`,
+                      transform: `translateX(calc(${offset} * var(--team-spread))) scale(${1 - depth * 0.06})`,
                     }}
                     aria-hidden={offset !== 0}
                   >

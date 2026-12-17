@@ -287,6 +287,13 @@
 .team-stack {
   position: relative;
   height: 440px;
+  --team-spread: clamp(130px, 18vw, 240px);
+}
+
+@media (max-width: 767px) {
+  .team-stack {
+    --team-spread: clamp(90px, 24vw, 150px);
+  }
 }
 
 @media (min-width: 1024px) {
