@@ -39,6 +39,8 @@ export function Work() {
   const { lang, t } = useLanguage();
   const copy = CONTENT[lang] ?? CONTENT.en;
   const rootRef = useRef(null);
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
   usePageMeta({ title: `${copy.kicker} — Datom`, description: copy.lead });
@@ -47,67 +49,115 @@ export function Work() {
     () => {
       if (reducedMotion) return;
 
-      gsap.utils.toArray(".work-scene").forEach((scene, index) => {
-        const media = scene.querySelector(".work-scene__media");
-        const image = scene.querySelector(".work-scene__media img");
-        const copyEl = scene.querySelector(".work-scene__copy");
-        const fromRight = index % 2 === 0;
+      const mm = gsap.matchMedia();
 
-        // Masked reveal: the image wipes in from the side its copy sits on.
-        if (media) {
-          gsap.fromTo(
-            media,
-            {
-              clipPath: fromRight
-                ? "inset(14% 0% 14% 10% round 28px)"
-                : "inset(14% 10% 14% 0% round 28px)",
-            },
-            {
-              clipPath: "inset(0% 0% 0% 0% round 0px)",
-              ease: "none",
-              scrollTrigger: {
-                trigger: scene,
-                start: "top 92%",
-                end: "top 30%",
-                scrub: 0.8,
-              },
-            }
-          );
-        }
+      // Desktop: pin the viewport and translate the track horizontally.
+      mm.add("(min-width: 900px)", () => {
+        const viewport = viewportRef.current;
+        const track = trackRef.current;
+        if (!viewport || !track) return;
 
-        // Slow depth drift while the scene passes through the viewport.
-        if (image) {
-          gsap.fromTo(
-            image,
-            { scale: 1.18, yPercent: -6 },
-            {
-              scale: 1,
-              yPercent: 6,
-              ease: "none",
-              scrollTrigger: {
-                trigger: scene,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1,
-              },
-            }
-          );
-        }
+        const distance = () => track.scrollWidth - viewport.offsetWidth;
 
-        if (copyEl) {
-          gsap.fromTo(
-            copyEl.children,
-            { opacity: 0, y: 42 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.85,
-              stagger: 0.09,
-              ease: "power3.out",
-              scrollTrigger: { trigger: scene, start: "top 58%", once: true },
-            }
-          );
-        }
+        const tween = gsap.to(track, {
+          x: () => -distance(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: viewport,
+            start: "top top",
+            end: () => `+=${distance()}`,
+            pin: true,
+            scrub: 1,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        gsap.utils.toArray(".work-scene").forEach((scene, index) => {
+          const image = scene.querySelector(".work-scene__media img");
+          const copyEl = scene.querySelector(".work-scene__copy");
+          const fromRight = index % 2 === 0;
+
+          if (image) {
+            gsap.fromTo(
+              image,
+              { xPercent: fromRight ? 5 : -5, scale: 1.14 },
+              {
+                xPercent: fromRight ? -5 : 5,
+                scale: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: scene,
+                  containerAnimation: tween,
+                  start: "left right",
+                  end: "right left",
+                  scrub: true,
+                },
+              }
+            );
+          }
+
+          if (copyEl) {
+            gsap.fromTo(
+              copyEl.children,
+              { opacity: 0, y: 42 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.85,
+                stagger: 0.09,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: scene,
+                  containerAnimation: tween,
+                  start: "left 65%",
+                  once: true,
+                },
+              }
+            );
+          }
+        });
+      });
+
+      // Mobile / tablet: keep the vertical scene flow.
+      mm.add("(max-width: 899px)", () => {
+        gsap.utils.toArray(".work-scene").forEach((scene) => {
+          const image = scene.querySelector(".work-scene__media img");
+          const copyEl = scene.querySelector(".work-scene__copy");
+
+          if (image) {
+            gsap.fromTo(
+              image,
+              { scale: 1.14, yPercent: -5 },
+              {
+                scale: 1,
+                yPercent: 5,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: scene,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 1,
+                },
+              }
+            );
+          }
+
+          if (copyEl) {
+            gsap.fromTo(
+              copyEl.children,
+              { opacity: 0, y: 42 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.85,
+                stagger: 0.09,
+                ease: "power3.out",
+                scrollTrigger: { trigger: scene, start: "top 58%", once: true },
+              }
+            );
+          }
+        });
       });
 
       gsap.fromTo(
@@ -115,6 +165,8 @@ export function Work() {
         { opacity: 0, y: 26 },
         { opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: "power3.out" }
       );
+
+      return () => mm.revert();
     },
     { scope: rootRef, dependencies: [reducedMotion], revertOnUpdate: true }
   );
@@ -127,7 +179,8 @@ export function Work() {
         <p className="work-cine__lead">{copy.lead}</p>
       </header>
 
-      <div className="work-cine__scenes">
+      <div className="work-cine__viewport" ref={viewportRef}>
+        <div className="work-cine__track" ref={trackRef}>
         {PORTFOLIO.map((project, index) => (
           <article
             className={`work-scene ${index % 2 === 1 ? "work-scene--flip" : ""}`}
@@ -164,6 +217,7 @@ export function Work() {
             </div>
           </article>
         ))}
+        </div>
       </div>
 
       <section className="work-cine__closing site-wrap">
