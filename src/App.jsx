@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { LanguageProvider } from "./context/LanguageContext";
 import { RouterProvider, useRouter } from "./router/Router";
 import { Navbar } from "./components/layout/Navbar";
@@ -7,16 +14,20 @@ import { ScrollIndicator } from "./components/ui/ScrollIndicator";
 import { ScrollSmoother, ScrollTrigger } from "./animations/gsapConfig";
 import { useReducedMotion } from "./hooks/useReducedMotion";
 import { Home } from "./pages/Home/Home";
-import { Approach } from "./pages/Approach/Approach";
-import { Capabilities } from "./pages/Capabilities/Capabilities";
-import { Work } from "./pages/Work/Work";
-import { Process } from "./pages/Process/Process";
-import { StartProject } from "./pages/StartProject/StartProject";
-import { PrivacyPolicy } from "./pages/PrivacyPolicy/PrivacyPolicy";
-import { TermsAndConditions } from "./pages/TermsAndConditions/TermsAndConditions";
-import { NotFound } from "./pages/NotFound/NotFound";
-
+import { StructuredData } from "./components/seo/StructuredData";
 import "./styles/global.css";
+
+// Home stays eager for the first paint; every other route is split.
+const Approach = lazy(() => import("./pages/Approach/Approach"));
+const Capabilities = lazy(() => import("./pages/Capabilities/Capabilities"));
+const Work = lazy(() => import("./pages/Work/Work"));
+const Process = lazy(() => import("./pages/Process/Process"));
+const StartProject = lazy(() => import("./pages/StartProject/StartProject"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy/PrivacyPolicy"));
+const TermsAndConditions = lazy(
+  () => import("./pages/TermsAndConditions/TermsAndConditions")
+);
+const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
 
 const ROUTES = {
   "/approach": Approach,
@@ -41,7 +52,9 @@ function AppRoutes({ contactName, onContactNameChange }) {
   }
 
   const Page = ROUTES[path];
-  return Page ? <Page /> : <NotFound />;
+  return (
+    <Suspense fallback={null}>{Page ? <Page /> : <NotFound />}</Suspense>
+  );
 }
 
 function AppContent() {
@@ -105,6 +118,8 @@ function AppContent() {
 
   return (
     <div className="app-container">
+      <StructuredData />
+
       {/* Brand-integrated Scroll Progress Indicator */}
       <ScrollIndicator reducedMotion={reducedMotion} />
 

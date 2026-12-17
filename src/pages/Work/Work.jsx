@@ -163,7 +163,11 @@ export function Work() {
             <div className="work-scene__media">
               <img
                 src={project.image}
+                srcSet={`${project.image.replace(".jpg", "-600.jpg")} 600w, ${project.image} 900w`}
+                sizes="100vw"
                 alt=""
+                width={900}
+                height={1200}
                 loading={index < 2 ? "eager" : "lazy"}
                 decoding="async"
               />

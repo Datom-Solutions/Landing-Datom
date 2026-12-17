@@ -12,10 +12,7 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
-    "@hugeicons/core-free-icons": "^4.4.0",
-    "@hugeicons/react": "^1.1.10",
     "gsap": "^3.15.1",
-    "ogl": "^1.0.11",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0"
@@ -23,8 +20,6 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.70.2",
     "@eslint/js": "^10.0.1",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "eslint": "^10.14.0",
     "eslint-plugin-react-hooks": "^7.1.1",
