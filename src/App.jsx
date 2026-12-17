@@ -78,6 +78,25 @@ function AppContent() {
     };
   }, [reducedMotion, liteMode]);
 
+  useEffect(() => {
+    let cancelled = false;
+    const refresh = () => {
+      if (!cancelled) ScrollTrigger.refresh();
+    };
+    const frame = window.requestAnimationFrame(refresh);
+    const fonts = document.fonts?.ready;
+    fonts?.then(refresh).catch(refresh);
+    window.addEventListener('load', refresh);
+    const timer = window.setTimeout(refresh, 1200);
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('load', refresh);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   return (
     <div className="app-container">
       {/* Single fixed background layer shared by every dark section */}

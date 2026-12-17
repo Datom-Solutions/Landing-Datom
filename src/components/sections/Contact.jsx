@@ -152,9 +152,7 @@ export function Contact({ contactName, onContactNameChange }) {
             <div className="contact__hero-banner-tag font-mono">
               <span className="pulse-dot pulse-dot--green" />
               <span>
-                {isAr
-                  ? 'المهندسون متاحون الآن للتواصل الفوري'
-                  : 'ENGINEERS ONLINE · ALEXANDRIA (UTC+2)'}
+                {isAr ? 'المهندسون متاحون الآن للتواصل الفوري' : 'ENGINEERS ONLINE · WORLDWIDE'}
               </span>
             </div>
             <h3 className="contact__hero-banner-title font-display">
@@ -477,7 +475,7 @@ export function Contact({ contactName, onContactNameChange }) {
                       >
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
-                      <span>{t('copied')}</span>
+                      <span>{t('copied_short')}</span>
                     </>
                   ) : (
                     <>

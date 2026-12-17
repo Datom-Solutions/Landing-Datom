@@ -271,18 +271,19 @@ ol {
    low-friction next step (micro-commitment ladder toward #contact). */
 .section-cta {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem 1.75rem;
+  gap: 1rem;
   margin-top: clamp(2.5rem, 5vw, 4rem);
   text-align: center;
 }
 
 .section-cta p {
-  max-width: 38ch;
+  max-width: 50ch;
   font-size: 1.02rem;
   font-weight: 500;
+  text-align: center;
 }
 
 .section--light h1,
@@ -553,6 +554,15 @@ ol {
     opacity: 1;
     transform: none;
     filter: blur(0);
+  }
+
+  /* The hero is above the fold. Keep it visible from the first client render
+     so replacing the static prerendered HTML with the hydrated app does not
+     flash it hidden and then fade it back in. */
+  .hero [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
   }
 
   /* Legacy hooks (useScrollReveal) share the same hidden-start contract. */
