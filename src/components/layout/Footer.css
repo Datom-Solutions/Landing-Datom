@@ -400,7 +400,16 @@
 
 @media (max-width: 1023px) {
   .site-footer {
-    min-height: 0;
+    min-height: 100svh;
+    padding-block: clamp(1.5rem, 4vh, 2.5rem);
+  }
+
+  .footer-inner {
+    min-height: calc(100svh - 2 * clamp(1.5rem, 4vh, 2.5rem));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(1.25rem, 4vh, 2.5rem);
   }
 }
 
