@@ -208,3 +208,44 @@
 .work-cine__cta:hover {
   background: #0d55d9;
 }
+
+/* -- Horizontal progress HUD -- */
+
+.work-cine__hud {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .work-cine__hud {
+    position: absolute;
+    inset: auto 0 1.5rem 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 0.66rem;
+    color: #c8d3e2;
+    pointer-events: none;
+  }
+
+  .work-cine__hud-track {
+    width: clamp(120px, 18vw, 220px);
+    height: 2px;
+    background: rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+  }
+
+  .work-cine__hud-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    transform-origin: left center;
+    transition: transform 0.35s ease;
+  }
+
+  [dir="rtl"] .work-cine__hud-fill {
+    transform-origin: right center;
+  }
+}

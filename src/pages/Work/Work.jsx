@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "../../animations/gsapConfig";
 import { useLanguage } from "../../hooks/useLanguage";
@@ -41,6 +41,7 @@ export function Work() {
   const rootRef = useRef(null);
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
+  const [active, setActive] = useState(0);
   const reducedMotion = useReducedMotion();
 
   usePageMeta({ title: `${copy.kicker} — Datom`, description: copy.lead });
@@ -58,6 +59,8 @@ export function Work() {
         if (!viewport || !track) return;
 
         const distance = () => track.scrollWidth - viewport.offsetWidth;
+        const lastIndex = PORTFOLIO.length - 1;
+        let current = -1;
 
         const tween = gsap.to(track, {
           x: () => -distance(),
@@ -70,6 +73,18 @@ export function Work() {
             scrub: 1,
             anticipatePin: 1,
             invalidateOnRefresh: true,
+            snap: {
+              snapTo: lastIndex ? 1 / lastIndex : 0,
+              duration: { min: 0.2, max: 0.6 },
+              delay: 0.05,
+              ease: "power2.inOut",
+            },
+            onUpdate: (self) => {
+              const next = Math.min(lastIndex, Math.round(self.progress * lastIndex));
+              if (next === current) return;
+              current = next;
+              setActive(next);
+            },
           },
         });
 
@@ -217,6 +232,17 @@ export function Work() {
             </div>
           </article>
         ))}
+        </div>
+
+        <div className="work-cine__hud font-mono" aria-hidden="true">
+          <span>{String(active + 1).padStart(2, "0")}</span>
+          <span className="work-cine__hud-track">
+            <span
+              className="work-cine__hud-fill"
+              style={{ transform: `scaleX(${(active + 1) / PORTFOLIO.length})` }}
+            />
+          </span>
+          <span>{String(PORTFOLIO.length).padStart(2, "0")}</span>
         </div>
       </div>
 
