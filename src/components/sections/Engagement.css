@@ -286,19 +286,21 @@
 
 .team-stack {
   position: relative;
-  height: 440px;
-  --team-spread: clamp(130px, 18vw, 240px);
+  height: 520px;
+  /* One spread per depth: the next card sits on the viewport edge. */
+  --team-spread: 46vw;
 }
 
 @media (max-width: 767px) {
   .team-stack {
-    --team-spread: clamp(90px, 24vw, 150px);
+    height: 420px;
+    --team-spread: 42vw;
   }
 }
 
 @media (min-width: 1024px) {
   .team-stack {
-    height: clamp(440px, 36vw, 520px);
+    height: clamp(520px, 42vw, 640px);
   }
 }
 
