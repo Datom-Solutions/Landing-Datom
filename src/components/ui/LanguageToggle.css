@@ -29,8 +29,8 @@
 
 /* Capsule variant inside the light desktop capsule bar */
 .navbar__capsule-lang .lang-toggle {
-  min-height: 30px;
-  padding-inline: 0.65rem;
+  min-height: 34px;
+  padding-inline: 0.55rem;
   color: #2D3748;
   background: transparent;
   border: 1px solid transparent;
