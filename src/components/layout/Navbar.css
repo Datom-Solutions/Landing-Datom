@@ -9,10 +9,41 @@
   align-items: center;
   border-bottom: 1px solid transparent;
   transition:
+    top var(--dur-base) var(--ease-out),
     background-color var(--dur-base) var(--ease-out),
     border-color var(--dur-base) var(--ease-out),
     backdrop-filter var(--dur-base) var(--ease-out),
     box-shadow var(--dur-base) var(--ease-out);
+}
+
+/* Retract on scroll down, return on scroll up (internal pages). */
+.navbar--hidden {
+  top: -96px;
+}
+
+.navbar__brand,
+.sm-toggle {
+  transition:
+    transform 320ms var(--ease-out),
+    opacity 320ms var(--ease-out);
+}
+
+.navbar--hidden .navbar__brand {
+  opacity: 0;
+  transform: translateX(-120%);
+}
+
+.navbar--hidden .sm-toggle {
+  opacity: 0;
+  transform: translateX(120%);
+}
+
+[dir="rtl"] .navbar--hidden .navbar__brand {
+  transform: translateX(120%);
+}
+
+[dir="rtl"] .navbar--hidden .sm-toggle {
+  transform: translateX(-120%);
 }
 
 .navbar--hero {

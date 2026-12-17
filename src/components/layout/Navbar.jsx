@@ -16,7 +16,26 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(
     () => typeof window !== "undefined" && window.scrollY > 40
   );
+  const [hiddenPath, setHiddenPath] = useState(null);
+  const hidden = hiddenPath === path;
   const navRef = useRef(null);
+
+  // On internal pages the header retreats on scroll down and returns on scroll up.
+  useEffect(() => {
+    if (path === "/") return undefined;
+
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      if (document.querySelector(".staggered-menu-wrapper[data-open]")) return;
+      const y = window.scrollY;
+      if (y > lastY && y > 80) setHiddenPath(path);
+      else if (y < lastY || y < 80) setHiddenPath(null);
+      lastY = y;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [path]);
 
   useEffect(() => {
     if (reducedMotion) {
@@ -70,7 +89,7 @@ export function Navbar() {
       dir={dir}
       className={`navbar ${scrolled ? "navbar--scrolled" : "navbar--hero"} ${
         path !== "/" ? "navbar--internal" : ""
-      } ${isLegalPage ? "navbar--legal" : ""}`}
+      } ${isLegalPage ? "navbar--legal" : ""} ${hidden ? "navbar--hidden" : ""}`}
     >
       <div className="navbar__inner site-wrap">
         <Link
