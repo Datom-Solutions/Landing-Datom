@@ -65,7 +65,7 @@ function AppContent() {
       content: contentRef.current,
       smooth: 1.2,
       effects: false,
-      smoothTouch: 0,
+      smoothTouch: 0.1,
       normalizeScroll: false,
     });
     smootherRef.current = smoother;
