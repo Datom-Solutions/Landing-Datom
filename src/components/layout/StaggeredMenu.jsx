@@ -547,7 +547,9 @@ export function StaggeredMenu({
               return (
                 <li className="sm-panel-itemWrap" key={item.link}>
                   <a
-                    className={`sm-panel-item ${isActive ? "sm-panel-item--active" : ""}`}
+                    className={`sm-panel-item ${
+                      isActive ? "sm-panel-item--active" : ""
+                    } ${item.variant ? `sm-panel-item--${item.variant}` : ""}`}
                     href={item.link}
                     aria-label={item.label}
                     aria-current={isActive ? "location" : undefined}

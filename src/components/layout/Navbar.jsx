@@ -166,7 +166,12 @@ export function Navbar() {
         <div className="navbar__mobile">
           <StaggeredMenu
             key={dir}
-            items={[...navLinks, { link: "/start-project", label: t("nav_contact") }]}
+            items={[
+              ...navLinks,
+              { link: "/start-project", label: t("nav_contact") },
+              { link: "/privacy-policy", label: t("nav_privacy"), variant: "legal" },
+              { link: "/terms-and-conditions", label: t("nav_terms"), variant: "legal" },
+            ]}
             activeLink={path}
             menuButtonColor={isLegalPage ? "#0b111b" : "#ffffff"}
             openMenuButtonColor={isLegalPage ? "#0b111b" : "#ffffff"}
