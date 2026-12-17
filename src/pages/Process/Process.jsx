@@ -4,6 +4,7 @@ import { gsap, ScrollTrigger } from "../../animations/gsapConfig";
 import { useLanguage } from "../../hooks/useLanguage";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { usePinSidebar } from "../../hooks/usePinSidebar";
 import { Link } from "../../router/Router";
 import "./Process.css";
 
@@ -55,8 +56,11 @@ export function Process() {
   const copy = CONTENT[lang] ?? CONTENT.en;
   const [active, setActive] = useState(0);
   const rootRef = useRef(null);
+  const stageRef = useRef(null);
+  const stepsRef = useRef(null);
   const reducedMotion = useReducedMotion();
   const current = copy.stages[active];
+  usePinSidebar(stageRef, stepsRef);
 
   usePageMeta({ title: `${copy.kicker} — Datom`, description: copy.lead });
 
@@ -113,7 +117,7 @@ export function Process() {
       </header>
 
       <div className="journey__body site-wrap">
-        <aside className="journey__stage" aria-live="polite">
+        <aside className="journey__stage" aria-live="polite" ref={stageRef}>
           <span className="journey__count font-mono">
             {String(active + 1).padStart(2, "0")} /{" "}
             {String(copy.stages.length).padStart(2, "0")}
@@ -125,7 +129,7 @@ export function Process() {
           </div>
         </aside>
 
-        <div className="journey__steps">
+        <div className="journey__steps" ref={stepsRef}>
           {copy.stages.map((stage, index) => (
             <article className="journey-step" key={stage.title}>
               <div className="journey-step__top font-mono">

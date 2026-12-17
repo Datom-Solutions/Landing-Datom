@@ -171,7 +171,7 @@ export function Footer() {
             <TechText
               text="Datom"
               fontWeight={600}
-              fontSize={750}
+              fontSize={560}
               reveal="letter"
               dashLength={4}
               dashGap={2}

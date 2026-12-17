@@ -18,13 +18,12 @@ export function usePinSidebar(sidebarRef, containerRef, { start = 100 } = {}) {
 
       const mm = gsap.matchMedia();
       mm.add("(min-width: 960px)", () => {
-        // Release the list as soon as the footer reaches the viewport.
-        const footer = document.querySelector(".site-footer");
+        // Release the list at the end of the last section, before the footer.
         ScrollTrigger.create({
           trigger: sidebarRef.current,
           start: `top ${start}px`,
-          endTrigger: footer ?? containerRef.current,
-          end: footer ? "top 120px" : "bottom 120px",
+          endTrigger: containerRef.current,
+          end: "bottom 120px",
           pin: sidebarRef.current,
           pinSpacing: false,
           pinType: "transform",

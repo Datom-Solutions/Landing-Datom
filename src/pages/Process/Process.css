@@ -52,10 +52,7 @@
     align-items: start;
   }
 
-  .journey__stage {
-    position: sticky;
-    top: 7rem;
-  }
+
 }
 
 /* ── Evolving stage ── */
