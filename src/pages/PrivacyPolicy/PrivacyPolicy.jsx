@@ -1,6 +1,8 @@
+import { useRef } from "react";
 import { useLanguage } from "../../hooks/useLanguage";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { usePinSidebar } from "../../hooks/usePinSidebar";
 import { EMAIL_ADDRESS, WHATSAPP_NUMBER } from "../../data/translations";
 import { Link } from "../../router/Router";
 import "./PrivacyPolicy.css";
@@ -224,6 +226,9 @@ export function PrivacyPolicy() {
   const { lang } = useLanguage();
   const copy = CONTENT[lang] ?? CONTENT.en;
   const reducedMotion = useReducedMotion();
+  const layoutRef = useRef(null);
+  const tocRef = useRef(null);
+  usePinSidebar(tocRef, layoutRef);
 
   const jumpTo = (event, id) => {
     event.preventDefault();
@@ -246,8 +251,8 @@ export function PrivacyPolicy() {
         <span className="privacy-header__date font-mono">{copy.effective}</span>
       </header>
 
-      <div className="privacy-layout site-wrap">
-        <nav className="privacy-toc" aria-label={copy.toc}>
+      <div className="privacy-layout site-wrap" ref={layoutRef}>
+        <nav className="privacy-toc" aria-label={copy.toc} ref={tocRef}>
           <span className="privacy-toc__label font-mono">{copy.toc}</span>
           <ol>
             {copy.sections.map((section) => (

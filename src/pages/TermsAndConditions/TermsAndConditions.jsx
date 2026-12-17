@@ -1,6 +1,8 @@
+import { useRef } from "react";
 import { useLanguage } from "../../hooks/useLanguage";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { usePinSidebar } from "../../hooks/usePinSidebar";
 import { Link } from "../../router/Router";
 import { EMAIL_ADDRESS, WHATSAPP_NUMBER } from "../../data/translations";
 import "./TermsAndConditions.css";
@@ -272,6 +274,9 @@ export function TermsAndConditions() {
   const { lang } = useLanguage();
   const copy = CONTENT[lang] ?? CONTENT.en;
   const reducedMotion = useReducedMotion();
+  const layoutRef = useRef(null);
+  const tocRef = useRef(null);
+  usePinSidebar(tocRef, layoutRef);
 
   usePageMeta({ title: `${copy.kicker} — Datom`, description: copy.lead });
 
@@ -293,8 +298,8 @@ export function TermsAndConditions() {
 
       <p className="terms-notice site-wrap">{copy.notice}</p>
 
-      <div className="terms-layout site-wrap">
-        <nav className="terms-toc" aria-label={copy.toc}>
+      <div className="terms-layout site-wrap" ref={layoutRef}>
+        <nav className="terms-toc" aria-label={copy.toc} ref={tocRef}>
           <span className="terms-toc__label font-mono">{copy.toc}</span>
           <ol>
             {copy.sections.map((section) => (

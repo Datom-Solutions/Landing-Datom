@@ -61,8 +61,7 @@
 /* ── Table of contents ── */
 
 .privacy-toc {
-  position: sticky;
-  top: 4.75rem;
+  position: relative;
   z-index: 5;
   padding-block: 0.5rem;
   background: #f5f8fc;
@@ -71,7 +70,6 @@
 
 @media (min-width: 960px) {
   .privacy-toc {
-    top: 6.5rem;
     padding-block: 0;
   }
 }

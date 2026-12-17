@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger } from "../../animations/gsapConfig";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { usePinSidebar } from "../../hooks/usePinSidebar";
 import { Link } from "../../router/Router";
 import "./CinematicStory.css";
 
@@ -19,8 +20,11 @@ export function CinematicStory({
   scrollHint,
 }) {
   const rootRef = useRef(null);
+  const railRef = useRef(null);
+  const chaptersRef = useRef(null);
   const [active, setActive] = useState(0);
   const reducedMotion = useReducedMotion();
+  usePinSidebar(railRef, chaptersRef);
 
   useGSAP(
     () => {
@@ -124,7 +128,7 @@ export function CinematicStory({
       </section>
 
       <div className="cine-body">
-        <nav className="cine-rail" aria-label={kicker}>
+        <nav className="cine-rail" aria-label={kicker} ref={railRef}>
           {chapters.map((chapter, index) => (
             <button
               key={chapter.title}
@@ -140,7 +144,7 @@ export function CinematicStory({
           ))}
         </nav>
 
-        <div className="cine-chapters">
+        <div className="cine-chapters" ref={chaptersRef}>
           {chapters.map((chapter, index) => (
             <article
               className="cine-chapter"
