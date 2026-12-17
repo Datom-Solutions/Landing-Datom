@@ -10,7 +10,7 @@ import { useReducedMotion } from "./useReducedMotion";
 export function usePinSidebar(
   sidebarRef,
   containerRef,
-  { start = 100, end = "bottom 120px", endRef } = {}
+  { start = 100, end = "bottom 120px", endRef, minWidth = 0 } = {}
 ) {
   const reducedMotion = useReducedMotion();
 
@@ -21,7 +21,7 @@ export function usePinSidebar(
       }
 
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 960px)", () => {
+      mm.add(`(min-width: ${minWidth}px)`, () => {
         // Release the list at the end of the last section, before the footer.
         ScrollTrigger.create({
           trigger: sidebarRef.current,
@@ -37,6 +37,6 @@ export function usePinSidebar(
 
       return () => mm.revert();
     },
-    { dependencies: [reducedMotion, start, end] }
+    { dependencies: [reducedMotion, start, end, minWidth] }
   );
 }

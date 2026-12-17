@@ -52,8 +52,8 @@ export function Work() {
 
       const mm = gsap.matchMedia();
 
-      // Desktop: pin the viewport and translate the track horizontally.
-      mm.add("(min-width: 900px)", () => {
+      // Pin the viewport and translate the track horizontally on every screen.
+      mm.add("all", () => {
         const viewport = viewportRef.current;
         const track = trackRef.current;
         if (!viewport || !track) return;
@@ -128,47 +128,6 @@ export function Work() {
                   start: "left 65%",
                   once: true,
                 },
-              }
-            );
-          }
-        });
-      });
-
-      // Mobile / tablet: keep the vertical scene flow.
-      mm.add("(max-width: 899px)", () => {
-        gsap.utils.toArray(".work-scene").forEach((scene) => {
-          const image = scene.querySelector(".work-scene__media img");
-          const copyEl = scene.querySelector(".work-scene__copy");
-
-          if (image) {
-            gsap.fromTo(
-              image,
-              { scale: 1.14, yPercent: -5 },
-              {
-                scale: 1,
-                yPercent: 5,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: scene,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: 1,
-                },
-              }
-            );
-          }
-
-          if (copyEl) {
-            gsap.fromTo(
-              copyEl.children,
-              { opacity: 0, y: 42 },
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.85,
-                stagger: 0.09,
-                ease: "power3.out",
-                scrollTrigger: { trigger: scene, start: "top 58%", once: true },
               }
             );
           }

@@ -61,7 +61,12 @@ export function Process() {
   const lastStepRef = useRef(null);
   const reducedMotion = useReducedMotion();
   const current = copy.stages[active];
-  usePinSidebar(stageRef, stepsRef, { endRef: lastStepRef, end: "top 120px" });
+  usePinSidebar(stageRef, stepsRef, {
+    endRef: lastStepRef,
+    end: "top 120px",
+    // On phones the tall stage would cover the steps it is pinning over.
+    minWidth: 900,
+  });
 
   usePageMeta({ title: `${copy.kicker} — Datom`, description: copy.lead });
 
