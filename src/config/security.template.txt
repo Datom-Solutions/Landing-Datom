@@ -1,0 +1,4 @@
+Contact: mailto:__CONTACT_EMAIL__
+Expires: __SECURITY_EXPIRES__
+Preferred-Languages: en, ar
+Canonical: __SITE_URL__/.well-known/security.txt
