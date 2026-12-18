@@ -11,7 +11,7 @@ accessibility, and motion specification for the Datom marketing website.
 
 ### Brand positioning
 
-Datom is a web and software studio based in Alexandria, Egypt. It builds
+Datom is a web and software studio. It builds
 business websites, online stores, and custom business systems, with
 optional post-launch maintenance.
 
@@ -33,7 +33,7 @@ transparency, practical capability, and low-friction collaboration.
 - **Transparent:** show process, scope, pricing principles, and what
   happens after launch.
 - **Approachable:** make the first contact feel easy and low-risk.
-- **Locally grounded, remotely capable:** Alexandria identity should
+- **Locally grounded, remotely capable:** Local identity should
   be present without limiting the business to local clients.
 
 ### Design concept
@@ -80,7 +80,7 @@ Preserve the existing content model and section intent:
    - Language toggle
    - WhatsApp primary action
 2. **Hero**
-   - Alexandria / studio eyebrow
+   - Local / studio eyebrow
    - Preview-first headline
    - Short explanatory paragraph
    - Primary contact CTA and secondary work CTA

@@ -40,7 +40,7 @@ export const getTeamBadgeBack = (index) => {
   <text x="512" y="896" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="16" text-anchor="middle">DATOM</text>
   <text x="512" y="958" fill="#a8c9ff" fill-opacity="0.85" font-family="ui-monospace, SFMono-Regular, monospace" font-size="24" letter-spacing="7" text-anchor="middle">TECHNOLOGY PARTNER</text>
   <line x1="230" y1="1122" x2="794" y2="1122" stroke="#3b86f7" stroke-opacity="0.32" stroke-width="2" />
-  <text x="230" y="1174" fill="#a8c9ff" fill-opacity="0.7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20" letter-spacing="4">ALEXANDRIA · GLOBAL</text>
+  <text x="230" y="1174" fill="#a8c9ff" fill-opacity="0.7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20" letter-spacing="4">WORLDWIDE · REMOTE</text>
   <text x="794" y="1174" fill="#6ea9fb" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20" letter-spacing="3" text-anchor="end">DATOM.SOLUTIONS</text>
 </svg>
 `);

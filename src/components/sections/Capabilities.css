@@ -24,6 +24,10 @@
   .cap-feature--wide {
     grid-column: span 2;
   }
+
+  .section-cta {
+    grid-column: span 2;
+  }
 }
 
 /* ── Feature Card Container ── */

@@ -207,16 +207,10 @@
   color: inherit;
   cursor: pointer;
   overflow: hidden;
-  transition:
-    transform 0.35s var(--ease-out),
-    box-shadow 0.35s var(--ease-out);
 }
 
-.work-card:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 16px 42px -6px rgba(0, 0, 0, 0.28),
-    0 34px 85px -12px rgba(0, 0, 0, 0.55);
+.work-card:hover .work-card__cta {
+  color: #0f172a;
 }
 
 /* ── Left Column: Editorial Information ── */
@@ -335,10 +329,7 @@
   background: var(--blue-500, #3b86f7);
   color: #ffffff;
   box-shadow: 0 4px 14px rgba(59, 134, 247, 0.38);
-  transition:
-    transform 0.28s var(--ease-out),
-    background-color 0.28s var(--ease-out),
-    box-shadow 0.28s var(--ease-out);
+  transition: background-color 0.28s var(--ease-out);
   flex-shrink: 0;
 }
 
@@ -350,16 +341,6 @@
 
 .work-card:hover .work-card__arrow-btn {
   background: var(--blue-600, #2265d6);
-  box-shadow: 0 6px 20px rgba(59, 134, 247, 0.55);
-  transform: scale(1.06);
-}
-
-.work-card:hover .work-card__arrow-btn svg {
-  transform: translate(2px, -2px);
-}
-
-[dir='rtl'] .work-card:hover .work-card__arrow-btn svg {
-  transform: translate(-2px, -2px);
 }
 
 /* RTL: flip column order so info is on the right, browser on the left */
@@ -389,15 +370,6 @@
   box-shadow:
     0 10px 30px -4px rgba(0, 0, 0, 0.25),
     0 20px 48px -8px rgba(0, 0, 0, 0.35);
-  transition:
-    transform 0.35s var(--ease-out),
-    box-shadow 0.35s var(--ease-out);
-}
-
-.work-card:hover .work-card__browser {
-  box-shadow:
-    0 14px 36px -4px rgba(0, 0, 0, 0.3),
-    0 26px 56px -8px rgba(0, 0, 0, 0.42);
 }
 
 /* Browser Chrome Bar */
@@ -484,8 +456,6 @@
   height: 100%;
   border: 0;
   display: block;
-  transition: transform 0.45s var(--ease-out);
-  will-change: transform;
 }
 
 /* Locally hosted screenshots replace live third-party iframes: no external
@@ -498,10 +468,6 @@
   background: #070b12;
   user-select: none;
   -webkit-user-drag: none;
-}
-
-.work-card:hover .work-card__site-frame {
-  transform: scale(1.03);
 }
 
 /* ── Desktop framing: full picture, no crop ──
@@ -534,11 +500,6 @@
     .work-card__site-shot {
       object-fit: cover;
     }
-  }
-
-  /* Keep the full picture framed on hover — no zoom crop. */
-  .work-card:hover .work-card__site-shot {
-    transform: none;
   }
 }
 
