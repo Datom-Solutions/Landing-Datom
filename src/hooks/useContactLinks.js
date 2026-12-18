@@ -2,12 +2,14 @@ import { useMemo } from 'react';
 import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_RAW } from '../config/contact.client';
 
 /**
- * Assembles contact URLs and visible values at runtime so the static HTML
- * does not contain a harvestable mailto:/wa.me link. The optional email path
- * still posts to the Pages Function; WhatsApp links open the official app.
+ * Assembles contact URLs/values at runtime so static prerendered HTML does not
+ * contain harvestable mailto:/wa.me links. Client renders real links; static
+ * HTML keeps non-scrapable fallback text.
  */
 export function useContactLinks(message) {
+  const isClient = typeof window !== 'undefined';
   return useMemo(() => {
+    if (!isClient) return null;
     const query = message ? `?text=${encodeURIComponent(message)}` : '';
     return {
       email: CONTACT_EMAIL,
@@ -16,5 +18,5 @@ export function useContactLinks(message) {
       mailHref: `mailto:${CONTACT_EMAIL}`,
       whatsappHref: `https://wa.me/${WHATSAPP_RAW}${query}`,
     };
-  }, [message]);
+  }, [isClient, message]);
 }

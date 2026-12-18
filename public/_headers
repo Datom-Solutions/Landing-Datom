@@ -3,10 +3,7 @@
 # response; path-specific cache rules below are merged on top.
 #
 # bundles plus the JSON-LD hash and the hero early-reveal boot script hash.
-# Cloudflare Turnstile origins are intentionally absent: the optional email
-# path is disabled unless VITE_TURNSTILE_SITE_KEY is configured. If you enable
-# it, add challenges.cloudflare.com to script-src/connect-src/frame-src/
-# child-src and add the Turnstile site key to the frontend build.
+# No third-party form service / API keys; contact uses runtime mailto/wa.me only.
 #
 # Cloudflare Pages compresses text responses with Brotli/gzip automatically,
 # and the build also emits .gz/.br siblings (scripts/compress.mjs).

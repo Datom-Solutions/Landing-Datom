@@ -25,10 +25,8 @@ if (/noindex/i.test(ROBOTS_META)) {
   console.error('\n============================================================');
   console.error(' NOINDEX WARNING');
   console.error(' This build is marked noindex, nofollow on purpose.');
-  console.error(' Keep it that way until the custom domain is attached.');
-  (console.error(' Launch: set ROBOTS_META to "index, follow, max-image-preview:large,'),
-    console.error(' max-snippet:-1" in src/config/site.config.mjs, flip robots.txt'));
-  console.error(' to Allow: /, and follow docs/DOMAIN-SWITCH.md.');
+  console.error(' Change ROBOTS_META in src/config/site.config.mjs only when ready to index.');
+  console.error(' Then rebuild so robots.txt/sitemap metadata stay consistent.');
   console.error('============================================================\n');
 }
 

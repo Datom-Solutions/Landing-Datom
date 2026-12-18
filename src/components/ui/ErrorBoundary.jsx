@@ -20,6 +20,8 @@ export class ErrorBoundary extends Component {
 
   render() {
     if (!this.state.hasError) return this.props.children;
+    const email = CONTACT_EMAIL;
+    const wa = `https://wa.me/${WHATSAPP_RAW}?text=Hello%20Datom`;
 
     return (
       <main
@@ -48,17 +50,41 @@ export class ErrorBoundary extends Component {
             <a href="/" style={{ color: '#a8c9ff' }}>
               Reload homepage
             </a>
-            <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: '#a8c9ff' }}>
+            <button
+              type="button"
+              onClick={() => {
+                window.location.href = `mailto:${email}`;
+              }}
+              style={{
+                color: '#a8c9ff',
+                background: 'none',
+                border: 0,
+                padding: 0,
+                font: 'inherit',
+                cursor: 'pointer',
+                textDecoration: 'underline',
+              }}
+            >
               Email Datom
-            </a>
-            <a
-              href={`https://wa.me/${WHATSAPP_RAW}?text=Hello%20Datom`}
-              style={{ color: '#a8c9ff' }}
-              rel="noopener noreferrer"
-              target="_blank"
+            </button>
+            <button
+              type="button"
+              onClick={() => window.open(wa, '_blank', 'noopener,noreferrer')}
+              style={{
+                color: '#a8c9ff',
+                background: 'none',
+                border: 0,
+                padding: 0,
+                font: 'inherit',
+                cursor: 'pointer',
+                textDecoration: 'underline',
+              }}
             >
               WhatsApp
-            </a>
+            </button>
+          </p>
+          <p style={{ marginTop: '1rem', color: '#9db4d8' }}>
+            datom.solutions [at] gmail [dot] com
           </p>
         </div>
       </main>

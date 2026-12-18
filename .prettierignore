@@ -11,3 +11,9 @@ out
 package-lock.json
 sbom.spdx.json
 *.sarif
+
+# Search console verification files (must remain provider-exact)
+public/googleab36e16a6b5b332e.html
+public/yandex_21c28600c00bf400.html
+public/BingSiteAuth.xml
+public/seznam-wmt-vc0rqoAHQnlJleGSlbLIhkcTL0U0IzmS.txt

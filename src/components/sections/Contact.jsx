@@ -1,15 +1,13 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { BlurInText } from '../ui/BlurInText';
 import { WHATSAPP_RAW } from '../../config/contact.client';
 import { useContactLinks } from '../../hooks/useContactLinks';
 import './Contact.css';
 
-// Contact protection: the email path posts to the Pages Function in
-// `functions/api/contact.js` (Turnstile-verified server-side). It only
-// activates when VITE_TURNSTILE_SITE_KEY is set at build time and the
-// matching server secrets exist in Cloudflare Pages; until then the
-// form keeps its WhatsApp brief flow unchanged.
+// Contact: no backend/API keys. mailto/WhatsApp links are assembled at runtime
+// from config values (not literal strings in static HTML). Honeypot + validation
+// + sanitization reduce junk before composing the message.
 
 export function Contact({ contactName, onContactNameChange }) {
   const { lang, t, dir } = useLanguage();
@@ -17,10 +15,6 @@ export function Contact({ contactName, onContactNameChange }) {
   const [note, setNote] = useState('');
   const [email, setEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
-  const [emailStatus, setEmailStatus] = useState(null);
-  const [sendingEmail, setSendingEmail] = useState(false);
-  const turnstileTokenRef = useRef('');
-  const turnstileBoxRef = useRef(null);
   const [copied, setCopied] = useState(false);
   const [briefError, setBriefError] = useState('');
   const contact = useContactLinks();
@@ -72,32 +66,6 @@ export function Contact({ contactName, onContactNameChange }) {
   const arrowPath =
     dir === 'rtl' ? 'M12 7H2M2 7L6.5 2.5M2 7L6.5 11.5' : 'M2 7H12M12 7L7.5 2.5M12 7L7.5 11.5';
 
-  const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
-
-  useEffect(() => {
-    if (!turnstileSiteKey || !turnstileBoxRef.current) return undefined;
-    const renderWidget = () => {
-      if (globalThis.turnstile) {
-        globalThis.turnstile.render(turnstileBoxRef.current, {
-          sitekey: turnstileSiteKey,
-          callback: (token) => {
-            turnstileTokenRef.current = token;
-          },
-        });
-      }
-    };
-    if (globalThis.turnstile) {
-      renderWidget();
-      return undefined;
-    }
-    const script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-    script.async = true;
-    script.onload = renderWidget;
-    document.head.appendChild(script);
-    return () => script.remove();
-  }, [turnstileSiteKey]);
-
   const handleWhatsAppSubmit = (event) => {
     event.preventDefault();
     if (!brief.valid) {
@@ -108,53 +76,27 @@ export function Contact({ contactName, onContactNameChange }) {
       );
       return;
     }
+    if (honeypot) return;
     setBriefError('');
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
-  const handleEmailSubmit = async () => {
+  const handleEmailSubmit = () => {
     if (!brief.valid) {
       setBriefError(
         isAr
           ? 'أكمل اسم المشروع والبريد الإلكتروني ليتمكن فريقنا من المتابعة.'
           : 'Add a project name and a valid email so our team can follow up.',
       );
-      setEmailStatus('invalid-brief');
       return;
     }
-    if (!turnstileSiteKey) {
-      // Runtime mailto fallback (no literal mailto in static HTML). Turnstile/API path is optional.
-      if (contact?.mailHref) {
-        const subject = encodeURIComponent(
-          isAr ? `طلب مشروع — ${brief.name}` : `Project brief — ${brief.name}`,
-        );
-        window.location.href = `${contact.mailHref}?subject=${subject}&body=${encodeURIComponent(compiledMessage)}`;
-        return;
-      }
-      setEmailStatus('not-configured');
-      return;
-    }
-    setSendingEmail(true);
-    setEmailStatus(null);
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          name: brief.name,
-          email: brief.email,
-          need: brief.need,
-          note: brief.note,
-          website: honeypot,
-          turnstileToken: turnstileTokenRef.current,
-        }),
-      });
-      setEmailStatus(res.ok ? 'sent' : 'failed');
-    } catch {
-      setEmailStatus('failed');
-    } finally {
-      setSendingEmail(false);
-    }
+    if (honeypot) return;
+    if (!contact?.mailHref) return;
+    setBriefError('');
+    const subject = encodeURIComponent(
+      isAr ? `طلب مشروع — ${brief.name}` : `Project brief — ${brief.name}`,
+    );
+    window.location.href = `${contact.mailHref}?subject=${subject}&body=${encodeURIComponent(compiledMessage)}`;
   };
 
   const handleCopy = async () => {
@@ -361,50 +303,18 @@ export function Contact({ contactName, onContactNameChange }) {
                 </svg>
               </button>
 
-              {turnstileSiteKey ? (
-                <div ref={turnstileBoxRef} className="contact__turnstile" />
-              ) : null}
-
               <button
                 type="button"
                 className="btn btn--secondary form-submit"
                 onClick={handleEmailSubmit}
-                disabled={sendingEmail}
               >
-                <span>
-                  {sendingEmail
-                    ? isAr
-                      ? 'جارٍ الإرسال…'
-                      : 'Sending…'
-                    : isAr
-                      ? 'أرسل عبر البريد الإلكتروني'
-                      : 'Send via Email'}
-                </span>
+                <span>{isAr ? 'أرسل عبر البريد الإلكتروني' : 'Send via Email'}</span>
               </button>
 
-              {emailStatus ? (
-                <p className="contact__email-status font-mono" role="status">
-                  {emailStatus === 'sent'
-                    ? isAr
-                      ? '✓ تم استلام رسالتك، سنرد قريباً.'
-                      : '✓ Message received — we will reply soon.'
-                    : emailStatus === 'invalid-email'
-                      ? isAr
-                        ? 'من فضلك أدخل بريداً إلكترونياً صحيحاً.'
-                        : 'Please enter a valid email address.'
-                      : emailStatus === 'invalid-brief'
-                        ? isAr
-                          ? 'يرجى إكمال الحقول المطلوبة.'
-                          : 'Please complete the required fields.'
-                        : emailStatus === 'not-configured'
-                          ? isAr
-                            ? 'البريد غير مهيأ بعد — واتساب أسرع حالياً.'
-                            : 'Email is not configured yet — WhatsApp above is fastest.'
-                          : isAr
-                            ? 'تعذر الإرسال الآن، جرّب واتساب بالأعلى.'
-                            : 'Could not send right now — please use WhatsApp above.'}
-                </p>
-              ) : null}
+              <p className="contact__email-status font-mono" aria-label="Email address">
+                {isAr ? 'البريد: ' : 'Email: '}
+                <span>datom.solutions [at] gmail [dot] com</span>
+              </p>
 
               {briefError ? (
                 <p
