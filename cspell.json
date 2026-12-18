@@ -111,7 +111,9 @@
     "Wrangler",
     "WSTG",
     "yamllint",
-    "zizmor"
+    "zizmor",
+    "hostnames",
+    "lastmod"
   ],
   "ignorePaths": [
     "node_modules/**",

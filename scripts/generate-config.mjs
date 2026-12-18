@@ -1,6 +1,12 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { SITE_NAME, SITE_SHORT_NAME, SITE_URL } from '../src/config/site.config.mjs';
+import {
+  SITE_NAME,
+  SITE_SHORT_NAME,
+  SITE_URL,
+  ROBOTS_META,
+  CONTACT_EMAIL,
+} from '../src/config/site.config.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -9,13 +15,21 @@ const replaceAll = (value, pairs) =>
   pairs.reduce((result, [from, to]) => result.split(from).join(to), value);
 
 let html = read('src/config/index.template.html');
-html = replaceAll(html, [['__SITE_URL__', SITE_URL]]);
+html = replaceAll(html, [
+  ['__SITE_URL__', SITE_URL],
+  ['__ROBOTS_META__', ROBOTS_META],
+  ['__CONTACT_EMAIL__', CONTACT_EMAIL],
+]);
 
-if (globalThis.process?.env?.SITE_ENV === 'preview') {
-  html = html.replace(
-    '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />',
-    '<meta name="robots" content="noindex, nofollow" />',
-  );
+if (/noindex/i.test(ROBOTS_META)) {
+  console.error('\n============================================================');
+  console.error(' NOINDEX WARNING');
+  console.error(' This build is marked noindex, nofollow on purpose.');
+  console.error(' Keep it that way until the custom domain is attached.');
+  (console.error(' Launch: set ROBOTS_META to "index, follow, max-image-preview:large,'),
+    console.error(' max-snippet:-1" in src/config/site.config.mjs, flip robots.txt'));
+  console.error(' to Allow: /, and follow docs/DOMAIN-SWITCH.md.');
+  console.error('============================================================\n');
 }
 
 const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
