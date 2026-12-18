@@ -25,8 +25,8 @@ if (/noindex/i.test(ROBOTS_META)) {
   console.error('\n============================================================');
   console.error(' NOINDEX WARNING');
   console.error(' This build is marked noindex, nofollow on purpose.');
-  console.error(' Change ROBOTS_META in src/config/site.config.mjs only when ready to index.');
-  console.error(' Then rebuild so robots.txt/sitemap metadata stay consistent.');
+  console.error(' robots.txt allows crawling so bots can read the noindex meta.');
+  console.error(' At launch change ONLY ROBOTS_META in src/config/site.config.mjs and rebuild.');
   console.error('============================================================\n');
 }
 
@@ -46,8 +46,16 @@ JSON.parse(jsonLd);
 
 write('index.html', html);
 
-const previewRobotsHeader =
-  globalThis.process?.env?.SITE_ENV === 'preview' ? '  X-Robots-Tag: noindex, nofollow\n' : '';
+// Preview deployments must not be indexed. Auto-detect Cloudflare Pages previews
+// (CF_PAGES=1 and branch != production branch) so no dashboard var is needed.
+// Production (main) never gets X-Robots-Tag from this rule.
+const env = globalThis.process?.env ?? {};
+const cfPages = env.CF_PAGES === '1' || env.CF_PAGES === '1';
+const cfBranch = env.CF_PAGES_BRANCH || '';
+const productionBranch = env.CF_PRODUCTION_BRANCH || env.CF_PAGES_PRODUCTION_BRANCH || 'main';
+const isPreviewBuild =
+  env.SITE_ENV === 'preview' || (env.CF_PAGES && cfBranch && cfBranch !== productionBranch);
+const previewRobotsHeader = isPreviewBuild ? '  X-Robots-Tag: noindex, nofollow\n' : '';
 
 write(
   'public/_headers',
@@ -70,6 +78,16 @@ write(
   replaceAll(read('src/config/sitemap.template.xml'), [
     ['__SITE_URL__', SITE_URL],
     ['__LAST_MOD__', lastMod],
+  ]),
+);
+
+const securityExpires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
+write(
+  'public/.well-known/security.txt',
+  replaceAll(read('src/config/security.template.txt'), [
+    ['__CONTACT_EMAIL__', CONTACT_EMAIL],
+    ['__SECURITY_EXPIRES__', securityExpires],
+    ['__SITE_URL__', SITE_URL],
   ]),
 );
 
