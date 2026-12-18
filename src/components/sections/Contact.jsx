@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { BlurInText } from '../ui/BlurInText';
-import { WHATSAPP_NUMBER, WHATSAPP_RAW, EMAIL_ADDRESS } from '../../data/translations';
+import { WHATSAPP_RAW } from '../../config/contact.client';
+import { useContactLinks } from '../../hooks/useContactLinks';
 import './Contact.css';
 
 // Contact protection: the email path posts to the Pages Function in
@@ -21,6 +22,8 @@ export function Contact({ contactName, onContactNameChange }) {
   const turnstileTokenRef = useRef('');
   const turnstileBoxRef = useRef(null);
   const [copied, setCopied] = useState(false);
+  const [briefError, setBriefError] = useState('');
+  const contact = useContactLinks();
   const isAr = lang === 'ar';
 
   const nameId = useId();
@@ -43,12 +46,29 @@ export function Contact({ contactName, onContactNameChange }) {
     }
   };
 
+  const sanitize = (value, maxLength) =>
+    String(value ?? '')
+      .replace(/[^\P{C}\n\t]/gu, '')
+      .trim()
+      .slice(0, maxLength);
+
+  const brief = useMemo(() => {
+    const name = sanitize(contactName, 80);
+    const emailValue = sanitize(email, 254).toLowerCase();
+    const noteValue = sanitize(note, 600);
+    const valid =
+      name.length >= 2 &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue) &&
+      ['site', 'store', 'system', 'unsure'].includes(need);
+
+    return { name, email: emailValue, note: noteValue, need, valid };
+  }, [contactName, email, need, note]);
+
   const compiledMessage = isAr
-    ? `مرحباً داتوم،\nاسم مشروعي: ${contactName.trim() || 'مشروع جديد'}\nالمطلوب: ${getNeedLabel()}${note.trim() ? `\nملاحظات إضافية: ${note.trim()}` : ''}\n\nأرغب في بدء مشروع.`
-    : `Hello Datom,\nCompany / Project: ${contactName.trim() || 'New Project'}\nRequirement: ${getNeedLabel()}${note.trim() ? `\nAdditional Notes: ${note.trim()}` : ''}\n\nI would like to start a project.`;
+    ? `مرحباً داتوم،\nاسم مشروعي: ${brief.name || 'مشروع جديد'}\nالبريد الإلكتروني: ${brief.email || 'غير مقدَّم'}\nالمطلوب: ${getNeedLabel()}${brief.note ? `\nملاحظات إضافية: ${brief.note}` : ''}\n\nأرغب في بدء مشروع.`
+    : `Hello Datom,\nCompany / Project: ${brief.name || 'New Project'}\nEmail: ${brief.email || 'not provided'}\nRequirement: ${getNeedLabel()}${brief.note ? `\nAdditional Notes: ${brief.note}` : ''}\n\nI would like to start a project.`;
 
   const waUrl = `https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent(compiledMessage)}`;
-  const directWaUrl = `https://wa.me/${WHATSAPP_RAW}`;
   const arrowPath =
     dir === 'rtl' ? 'M12 7H2M2 7L6.5 2.5M2 7L6.5 11.5' : 'M2 7H12M12 7L7.5 2.5M12 7L7.5 11.5';
 
@@ -78,12 +98,39 @@ export function Contact({ contactName, onContactNameChange }) {
     return () => script.remove();
   }, [turnstileSiteKey]);
 
+  const handleWhatsAppSubmit = (event) => {
+    event.preventDefault();
+    if (!brief.valid) {
+      setBriefError(
+        isAr
+          ? 'أكمل اسم المشروع والبريد الإلكتروني ليتمكن فريقنا من المتابعة.'
+          : 'Add a project name and a valid email so our team can follow up.',
+      );
+      return;
+    }
+    setBriefError('');
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  };
+
   const handleEmailSubmit = async () => {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setEmailStatus('invalid-email');
+    if (!brief.valid) {
+      setBriefError(
+        isAr
+          ? 'أكمل اسم المشروع والبريد الإلكتروني ليتمكن فريقنا من المتابعة.'
+          : 'Add a project name and a valid email so our team can follow up.',
+      );
+      setEmailStatus('invalid-brief');
       return;
     }
     if (!turnstileSiteKey) {
+      // Runtime mailto fallback (no literal mailto in static HTML). Turnstile/API path is optional.
+      if (contact?.mailHref) {
+        const subject = encodeURIComponent(
+          isAr ? `طلب مشروع — ${brief.name}` : `Project brief — ${brief.name}`,
+        );
+        window.location.href = `${contact.mailHref}?subject=${subject}&body=${encodeURIComponent(compiledMessage)}`;
+        return;
+      }
       setEmailStatus('not-configured');
       return;
     }
@@ -94,10 +141,10 @@ export function Contact({ contactName, onContactNameChange }) {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          name: contactName,
-          email,
-          need,
-          note,
+          name: brief.name,
+          email: brief.email,
+          need: brief.need,
+          note: brief.note,
           website: honeypot,
           turnstileToken: turnstileTokenRef.current,
         }),
@@ -167,7 +214,7 @@ export function Contact({ contactName, onContactNameChange }) {
             </p>
           </div>
           <a
-            href={directWaUrl}
+            href={contact?.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className="contact__hero-banner-btn"
@@ -209,14 +256,7 @@ export function Contact({ contactName, onContactNameChange }) {
               </h4>
             </div>
 
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                // `noopener,noreferrer` prevents the new WhatsApp tab from
-                // accessing `window.opener` or leaking the referrer.
-                window.open(waUrl, '_blank', 'noopener,noreferrer');
-              }}
-            >
+            <form onSubmit={handleWhatsAppSubmit}>
               <div className="form-group">
                 <label htmlFor={nameId} className="form-label font-mono">
                   {t('f_name')}
@@ -352,13 +392,26 @@ export function Contact({ contactName, onContactNameChange }) {
                       ? isAr
                         ? 'من فضلك أدخل بريداً إلكترونياً صحيحاً.'
                         : 'Please enter a valid email address.'
-                      : emailStatus === 'not-configured'
+                      : emailStatus === 'invalid-brief'
                         ? isAr
-                          ? 'البريد غير مهيأ بعد — واتساب أسرع حالياً.'
-                          : 'Email is not configured yet — WhatsApp above is fastest.'
-                        : isAr
-                          ? 'تعذر الإرسال الآن، جرّب واتساب بالأعلى.'
-                          : 'Could not send right now — please use WhatsApp above.'}
+                          ? 'يرجى إكمال الحقول المطلوبة.'
+                          : 'Please complete the required fields.'
+                        : emailStatus === 'not-configured'
+                          ? isAr
+                            ? 'البريد غير مهيأ بعد — واتساب أسرع حالياً.'
+                            : 'Email is not configured yet — WhatsApp above is fastest.'
+                          : isAr
+                            ? 'تعذر الإرسال الآن، جرّب واتساب بالأعلى.'
+                            : 'Could not send right now — please use WhatsApp above.'}
+                </p>
+              ) : null}
+
+              {briefError ? (
+                <p
+                  className="contact__email-status contact__email-status--error font-mono"
+                  role="alert"
+                >
+                  {briefError}
                 </p>
               ) : null}
 
@@ -387,7 +440,7 @@ export function Contact({ contactName, onContactNameChange }) {
 
               <div className="contact__direct-channels">
                 <a
-                  href={`https://wa.me/${WHATSAPP_RAW}`}
+                  href={contact?.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="contact__channel-item contact__channel-item--wa"
@@ -407,7 +460,7 @@ export function Contact({ contactName, onContactNameChange }) {
                     </svg>
                   </div>
                   <div className="contact__channel-text">
-                    <span className="contact__channel-value font-mono">{WHATSAPP_NUMBER}</span>
+                    <span className="contact__channel-value font-mono">{contact?.whatsapp}</span>
                     <span className="contact__channel-sub font-mono">{t('wa_instant')}</span>
                   </div>
                   <span className="contact__channel-arrow" aria-hidden="true">
@@ -416,7 +469,7 @@ export function Contact({ contactName, onContactNameChange }) {
                 </a>
 
                 <a
-                  href={`mailto:${EMAIL_ADDRESS}`}
+                  href={contact?.mailHref}
                   className="contact__channel-item contact__channel-item--email"
                 >
                   <div className="contact__channel-icon" aria-hidden="true">
@@ -435,7 +488,7 @@ export function Contact({ contactName, onContactNameChange }) {
                     </svg>
                   </div>
                   <div className="contact__channel-text">
-                    <span className="contact__channel-value font-mono">{EMAIL_ADDRESS}</span>
+                    <span className="contact__channel-value font-mono">{contact?.email}</span>
                     <span className="contact__channel-sub font-mono">{t('r_mail')}</span>
                   </div>
                   <span className="contact__channel-arrow" aria-hidden="true">

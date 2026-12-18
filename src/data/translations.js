@@ -479,7 +479,3 @@ export const translations = {
     ar: 'واجهة نموذجية — الأرقام المعروضة للتوضيح فقط.',
   },
 };
-
-export const WHATSAPP_NUMBER = '+20 10 1656 7186';
-export const WHATSAPP_RAW = '201016567186';
-export const EMAIL_ADDRESS = 'datom.solutions@gmail.com';

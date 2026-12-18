@@ -1,5 +1,5 @@
 import { Component } from 'react';
-import { WHATSAPP_RAW } from '../../data/translations';
+import { CONTACT_EMAIL, WHATSAPP_RAW } from '../../config/contact.client';
 
 /**
  * Keeps a runtime error from leaving an empty root element. The fallback is
@@ -48,7 +48,7 @@ export class ErrorBoundary extends Component {
             <a href="/" style={{ color: '#a8c9ff' }}>
               Reload homepage
             </a>
-            <a href="mailto:datom.solutions@gmail.com" style={{ color: '#a8c9ff' }}>
+            <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: '#a8c9ff' }}>
               Email Datom
             </a>
             <a
