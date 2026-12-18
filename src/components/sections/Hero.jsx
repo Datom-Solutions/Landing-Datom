@@ -172,32 +172,31 @@ export function Hero() {
       <div className="site-wrap hero__inner">
         <div className="hero__copy">
           <h1 id="hero-title" className="hero__title font-display">
-            <span className="hero__line hero__line--first" aria-hidden="true" data-reveal>
-              {t('h1_a')}
-            </span>
-            <span
-              className="hero__line hero__line--second"
-              aria-hidden="true"
-              data-reveal
-              style={{ '--reveal-delay': '50ms' }}
-            >
-              <TextType
-                texts={
-                  dir === 'rtl'
-                    ? ['بتوفّر وقتك.', 'بتقلّل تكاليفك.', 'بتنهي العمل.', 'بتحل.']
-                    : ['that saves time.', 'that cuts costs.', 'that ends work.', 'that fixes.']
-                }
-                typingSpeed={50}
-                deletingSpeed={40}
-                pauseDuration={1400}
-                loop
-                cursor
-              />
-            </span>
-            {/* Stable, screen-reader-friendly heading while the typewriter
-                animation cycles through its phrases. */}
             <span className="sr-only">
-              Datom Solutions — {t('h1_a')} {t('h1_b')}
+              Custom software that saves time and money — Datom Solutions
+            </span>
+            <span aria-hidden="true">
+              <span className="hero__line hero__line--first" data-reveal>
+                {t('h1_a')}
+              </span>
+              <span
+                className="hero__line hero__line--second"
+                data-reveal
+                style={{ '--reveal-delay': '50ms' }}
+              >
+                <TextType
+                  texts={
+                    dir === 'rtl'
+                      ? ['بتوفّر وقتك.', 'بتقلّل تكاليفك.', 'بتنهي العمل.', 'بتحل.']
+                      : ['that saves time.', 'that cuts costs.', 'that ends work.', 'that fixes.']
+                  }
+                  typingSpeed={50}
+                  deletingSpeed={40}
+                  pauseDuration={1400}
+                  loop
+                  cursor
+                />
+              </span>
             </span>
           </h1>
 
