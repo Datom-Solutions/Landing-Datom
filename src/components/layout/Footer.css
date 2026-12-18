@@ -444,3 +444,13 @@
     max-height: 100%;
   }
 }
+
+.footer-wordmark-fallback {
+  display: block;
+  font-size: clamp(4rem, 18vw, 16rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--white);
+  text-align: center;
+}

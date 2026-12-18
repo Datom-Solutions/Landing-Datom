@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "perf:budget": "node scripts/perf-budget.mjs",
+    "test:e2e": "playwright test",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy"
   },
@@ -20,6 +22,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.70.2",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@vitejs/plugin-react": "^6.1.2",
     "eslint": "^10.14.0",
     "eslint-plugin-react-hooks": "^7.1.1",

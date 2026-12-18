@@ -530,7 +530,11 @@
     min-height: 540px;
     padding: 0;
     background-color: #000;
-    background-image: url("../../assets/BG.jpg");
+    background-image: url("/brand/hero-bg.jpg");
+    background-image: image-set(
+      url("/brand/hero-bg.webp") type("image/webp"),
+      url("/brand/hero-bg.jpg") type("image/jpeg")
+    );
     background-size: cover;
     background-position: center bottom;
     background-repeat: no-repeat;

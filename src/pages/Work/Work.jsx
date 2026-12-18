@@ -161,17 +161,24 @@ export function Work() {
             key={project.id}
           >
             <div className="work-scene__media">
-              <img
-                src={project.image}
-                srcSet={`${project.image.replace(".jpg", "-600.jpg")} 600w, ${project.image} 900w`}
-                sizes="100vw"
-                alt={t(project.altKey)}
-                width={900}
-                height={1200}
-                loading={index < 2 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : "auto"}
-                decoding="async"
-              />
+              <picture>
+                <source
+                  srcSet={`${project.image.replace(".jpg", ".webp")} 900w, ${project.image.replace(".jpg", "-600.webp")} 600w`}
+                  sizes="100vw"
+                  type="image/webp"
+                />
+                <img
+                  src={project.image}
+                  srcSet={`${project.image.replace(".jpg", "-600.jpg")} 600w, ${project.image} 900w`}
+                  sizes="100vw"
+                  alt={t(project.altKey)}
+                  width={900}
+                  height={1200}
+                  loading={index < 2 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  decoding="async"
+                />
+              </picture>
             </div>
             <div className="work-scene__veil" aria-hidden="true" />
 

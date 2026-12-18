@@ -74,17 +74,24 @@ export function Work() {
                 className="work-card"
                 aria-label={`${project.title} — ${t(project.tagKey)}`}
               >
-                <img
-                  src={project.image}
-                  srcSet={`${project.image.replace(".jpg", "-600.jpg")} 600w, ${project.image} 900w`}
-                  sizes="(min-width: 900px) 50vw, 100vw"
-                  alt={t(project.altKey)}
-                  width={900}
-                  height={1200}
-                  className="work-card__shot"
-                  loading={index === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                />
+                <picture>
+                  <source
+                    srcSet={`${project.image.replace(".jpg", ".webp")} 900w, ${project.image.replace(".jpg", "-600.webp")} 600w`}
+                    sizes="(min-width: 900px) 50vw, 100vw"
+                    type="image/webp"
+                  />
+                  <img
+                    src={project.image}
+                    srcSet={`${project.image.replace(".jpg", "-600.jpg")} 600w, ${project.image} 900w`}
+                    sizes="(min-width: 900px) 50vw, 100vw"
+                    alt={t(project.altKey)}
+                    width={900}
+                    height={1200}
+                    className="work-card__shot"
+                    loading={index === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                </picture>
 
                 <div className="work-card__info">
                   <div className="work-card__top">

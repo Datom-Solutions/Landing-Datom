@@ -83,6 +83,12 @@
   will-change: clip-path;
 }
 
+.work-scene__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .work-scene__media img {
   width: 100%;
   height: 100%;

@@ -1,14 +1,16 @@
-import { useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ANIMATION_TOKENS } from "../../animations/gsapConfig";
 import { useLanguage } from "../../hooks/useLanguage";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { useLowPowerDevice } from "../../hooks/useLowPowerDevice";
-import AcidSquares from "../reactbits/AcidSquares";
-import TechText from "../reactbits/TechText_footer";
 import { Link } from "../../router/Router";
 
 import "./Footer.css";
+
+// Decorative WebGL is deferred until the footer approaches the viewport.
+const AcidSquares = lazy(() => import("../reactbits/AcidSquares"));
+const TechText = lazy(() => import("../reactbits/TechText_footer"));
 
 const SOCIAL_CHANNELS = [
   { name: "LinkedIn", href: "https://www.linkedin.com/company/datom01" },
@@ -16,9 +18,11 @@ const SOCIAL_CHANNELS = [
   { name: "Facebook", href: "https://www.facebook.com/datom01/" },
 ];
 
-function FooterHorizonGrid({ lowPower }) {
+function FooterHorizonGrid({ lowPower, active }) {
   return (
     <div className="footer-horizon" aria-hidden="true">
+      {active && (
+      <Suspense fallback={null}>
       <AcidSquares
         detail={lowPower ? "low" : "medium"}
         color="#120f17"
@@ -54,9 +58,10 @@ function FooterHorizonGrid({ lowPower }) {
         mouseStrength={1}
         mouseRadius={0.35}
         pulseOnClick
-        detail="medium"
         lightMode={false}
       />
+      </Suspense>
+      )}
     </div>
   );
 }
@@ -66,6 +71,26 @@ export function Footer() {
   const footerRef = useRef(null);
   const reducedMotion = useReducedMotion();
   const lowPower = useLowPowerDevice();
+  const [webglActive, setWebglActive] = useState(false);
+
+  useEffect(() => {
+    const node = footerRef.current;
+    if (!node || !("IntersectionObserver" in window)) {
+      setWebglActive(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setWebglActive(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -129,7 +154,7 @@ export function Footer() {
       aria-label={t("brand_footer")}
     >
       {/* Background Glowing Grid Horizon inspired by Digital Metal */}
-      <FooterHorizonGrid lowPower={lowPower} />
+      <FooterHorizonGrid lowPower={lowPower} active={webglActive} />
 
       <div className="site-wrap footer-inner">
         {/* ── TOP SECTION: Mission paragraph (left) + Clean horizontal navigation (right) ── */}
@@ -171,6 +196,8 @@ export function Footer() {
 
         {/* ── CENTER SECTION: Giant heroic brand lockup (Atom Logo + DATOM) ── */}
         <div className="footer-heroic-brand">
+            {webglActive && (
+            <Suspense fallback={<span className="footer-wordmark-fallback font-display">Datom</span>}>
             <TechText
               text="Datom"
               fontWeight={600}
@@ -199,6 +226,8 @@ export function Footer() {
               draggable
               sweep
             />
+            </Suspense>
+            )}
         </div>
 
         {/* ── BOTTOM UTILITY BAR: Copyright (left) · Location (center) · Socials & Back-to-top (right) ── */}

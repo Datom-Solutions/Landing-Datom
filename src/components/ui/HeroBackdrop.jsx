@@ -1,15 +1,14 @@
-import HeroBG from "../../assets/BG.jpg";
-
 /**
  * The hero's sculpted SVG surface. Owns the SVG element and places the
  * backdrop image inside it as a pattern fill, clipped to the frame path.
+ * The stable public URL lets index.html preload the LCP image.
  * Pass a different `image` to swap the artwork.
  */
 export function HeroBackdrop({
   pathD,
   width,
   height,
-  image = HeroBG,
+  image = "/brand/hero-bg.webp",
 }) {
   return (
     <svg

@@ -4,7 +4,7 @@ import { gsap, ANIMATION_TOKENS } from "../../animations/gsapConfig";
 import { useLanguage } from "../../hooks/useLanguage";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { BlurInText } from "../ui/BlurInText";
-import datom from "../../assets/datom-logo.png";
+import datom from "../../assets/datom-logo.webp";
 
 const Lanyard = lazy(() => import("../ui/Lanyard"));
 import { TEAM_MEMBERS } from "../../data/team";

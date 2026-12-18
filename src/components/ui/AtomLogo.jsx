@@ -11,7 +11,7 @@ export function AtomLogo({ size = 36, animated = false, className = "" }) {
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
-      <img src="/brand/datom-logo.jpeg" width={size} height={size} alt="" />
+      <img src="/brand/datom-logo.webp" width={size} height={size} alt="" />
     </span>
   );
 }
