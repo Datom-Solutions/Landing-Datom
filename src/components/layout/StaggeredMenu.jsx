@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gsap, ScrollSmoother } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { WHATSAPP_RAW } from '../../data/translations';
+import { useContactLinks } from '../../hooks/useContactLinks';
 import { AtomLogo } from '../ui/AtomLogo';
 import './StaggeredMenu.css';
 
@@ -416,11 +416,14 @@ export function StaggeredMenu({
   };
 
   const preLayers = colors.slice(0, 3);
-  const whatsappHref = `https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent(
-    lang === 'ar'
-      ? 'مرحباً داتوم، أود الاستفسار عن بناء نظام تقني لشركتنا.'
-      : 'Hello Datom, I would like to schedule an initial technical briefing.',
-  )}`;
+  const whatsappMessage = useMemo(
+    () =>
+      lang === 'ar'
+        ? 'مرحباً داتوم، أود الاستفسار عن بناء نظام تقني لشركتنا.'
+        : 'Hello Datom, I would like to schedule an initial technical briefing.',
+    [lang],
+  );
+  const contact = useContactLinks(whatsappMessage);
 
   return (
     <div
@@ -518,7 +521,7 @@ export function StaggeredMenu({
             <span className="sm-contact-title font-mono">{t('direct_inquiries')}</span>
             <a
               className="sm-contact-link sm-contact-link--cta"
-              href={whatsappHref}
+              href={contact?.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               tabIndex={open ? 0 : -1}

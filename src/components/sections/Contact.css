@@ -477,6 +477,7 @@
   justify-content: center;
   gap: 0.45rem;
   min-height: 36px;
+  min-width: 120px;
   padding: 0.45rem 0.95rem;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(56, 189, 248, 0.35);
@@ -485,6 +486,7 @@
   font-family: inherit;
   font-size: 0.72rem;
   letter-spacing: 0.06em;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.2s ease;
 }

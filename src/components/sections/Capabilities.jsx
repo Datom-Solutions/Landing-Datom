@@ -68,7 +68,7 @@ function ErpCrmMockup() {
           <div className="cap-erp__table-row font-mono">
             <span className="cap-erp__ref">#DX-802</span>
             <span className="cap-erp__dest">
-              {isAr ? 'الإسكندرية — شاحنة 04' : 'Alex Fleet · Unit 04'}
+              {isAr ? 'الشمال — شاحنة 04' : 'North Fleet · Unit 04'}
             </span>
             <span className="cap-erp__status cap-erp__status--success">
               {isAr ? 'مكتمل' : 'DISPATCHED'}
@@ -78,7 +78,7 @@ function ErpCrmMockup() {
           <div className="cap-erp__table-row font-mono">
             <span className="cap-erp__ref">#DX-803</span>
             <span className="cap-erp__dest">
-              {isAr ? 'القاهرة — مركز لوجستي' : 'Cairo Hub · Routing'}
+              {isAr ? 'الوسط — مركز لوجستي' : 'Central Hub · Routing'}
             </span>
             <span className="cap-erp__status cap-erp__status--active">
               {isAr ? 'جاري التجهيز' : 'PROCESSING'}
@@ -306,7 +306,7 @@ function CloudApiMockup() {
       <div className="cap-cloud__body font-mono">
         <div className="cap-cloud__json">
           <span className="cap-cloud__key">"region_edge"</span>:{' '}
-          <span className="cap-cloud__val">"EG-ALEX-01"</span>,<br />
+          <span className="cap-cloud__val">"GLOBAL-01"</span>,<br />
           <span className="cap-cloud__key">"cdn_delivery"</span>:{' '}
           <span className="cap-cloud__val">"Cloudflare Workers"</span>,<br />
           <span className="cap-cloud__key">"ssl_transport"</span>:{' '}
@@ -320,12 +320,12 @@ function CloudApiMockup() {
         <div className="cap-cloud__nodes">
           <div className="cap-cloud__node">
             <span className="pulse-dot pulse-dot--green" />
-            <span>ALEXANDRIA</span>
+            <span>EDGE</span>
             <span className="cap-cloud__ms">FAST</span>
           </div>
           <div className="cap-cloud__node">
             <span className="pulse-dot pulse-dot--green" />
-            <span>CAIRO</span>
+            <span>HUB</span>
             <span className="cap-cloud__ms">FAST</span>
           </div>
           <div className="cap-cloud__node">

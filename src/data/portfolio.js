@@ -1,3 +1,4 @@
+// TODO(content): several portfolio links point to workers.dev demo URLs (crm-demo, 7grweb, w3y, varna). Confirm final domains or mark as demos before launch.
 export const PORTFOLIO = [
   {
     id: 'standard-catering',
@@ -16,6 +17,7 @@ export const PORTFOLIO = [
     imageHeight: 689,
   },
   {
+    // TODO(content): workers.dev demo URL is temporary/unfinished. Replace with the final client domain before public launch.
     id: 'hagar-crm',
     tagKey: 'w2_tag',
     dateKey: 'w2_date',

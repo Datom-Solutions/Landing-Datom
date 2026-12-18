@@ -1,14 +1,13 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { BlurInText } from '../ui/BlurInText';
-import { WHATSAPP_NUMBER, WHATSAPP_RAW, EMAIL_ADDRESS } from '../../data/translations';
+import { WHATSAPP_RAW } from '../../config/contact.client';
+import { useContactLinks } from '../../hooks/useContactLinks';
 import './Contact.css';
 
-// Contact protection: the email path posts to the Pages Function in
-// `functions/api/contact.js` (Turnstile-verified server-side). It only
-// activates when VITE_TURNSTILE_SITE_KEY is set at build time and the
-// matching server secrets exist in Cloudflare Pages; until then the
-// form keeps its WhatsApp brief flow unchanged.
+// Contact: no backend/API keys. mailto/WhatsApp links are assembled at runtime
+// from config values (not literal strings in static HTML). Honeypot + validation
+// + sanitization reduce junk before composing the message.
 
 export function Contact({ contactName, onContactNameChange }) {
   const { lang, t, dir } = useLanguage();
@@ -16,11 +15,9 @@ export function Contact({ contactName, onContactNameChange }) {
   const [note, setNote] = useState('');
   const [email, setEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
-  const [emailStatus, setEmailStatus] = useState(null);
-  const [sendingEmail, setSendingEmail] = useState(false);
-  const turnstileTokenRef = useRef('');
-  const turnstileBoxRef = useRef(null);
   const [copied, setCopied] = useState(false);
+  const [briefError, setBriefError] = useState('');
+  const contact = useContactLinks();
   const isAr = lang === 'ar';
 
   const nameId = useId();
@@ -43,71 +40,63 @@ export function Contact({ contactName, onContactNameChange }) {
     }
   };
 
+  const sanitize = (value, maxLength) =>
+    String(value ?? '')
+      .replace(/[^\P{C}\n\t]/gu, '')
+      .trim()
+      .slice(0, maxLength);
+
+  const brief = useMemo(() => {
+    const name = sanitize(contactName, 80);
+    const emailValue = sanitize(email, 254).toLowerCase();
+    const noteValue = sanitize(note, 600);
+    const valid =
+      name.length >= 2 &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue) &&
+      ['site', 'store', 'system', 'unsure'].includes(need);
+
+    return { name, email: emailValue, note: noteValue, need, valid };
+  }, [contactName, email, need, note]);
+
   const compiledMessage = isAr
-    ? `مرحباً داتوم،\nاسم مشروعي: ${contactName.trim() || 'مشروع جديد'}\nالمطلوب: ${getNeedLabel()}${note.trim() ? `\nملاحظات إضافية: ${note.trim()}` : ''}\n\nأرغب في بدء مشروع.`
-    : `Hello Datom,\nCompany / Project: ${contactName.trim() || 'New Project'}\nRequirement: ${getNeedLabel()}${note.trim() ? `\nAdditional Notes: ${note.trim()}` : ''}\n\nI would like to start a project.`;
+    ? `مرحباً داتوم،\nاسم مشروعي: ${brief.name || 'مشروع جديد'}\nالبريد الإلكتروني: ${brief.email || 'غير مقدَّم'}\nالمطلوب: ${getNeedLabel()}${brief.note ? `\nملاحظات إضافية: ${brief.note}` : ''}\n\nأرغب في بدء مشروع.`
+    : `Hello Datom,\nCompany / Project: ${brief.name || 'New Project'}\nEmail: ${brief.email || 'not provided'}\nRequirement: ${getNeedLabel()}${brief.note ? `\nAdditional Notes: ${brief.note}` : ''}\n\nI would like to start a project.`;
 
   const waUrl = `https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent(compiledMessage)}`;
-  const directWaUrl = `https://wa.me/${WHATSAPP_RAW}`;
   const arrowPath =
     dir === 'rtl' ? 'M12 7H2M2 7L6.5 2.5M2 7L6.5 11.5' : 'M2 7H12M12 7L7.5 2.5M12 7L7.5 11.5';
 
-  const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
-
-  useEffect(() => {
-    if (!turnstileSiteKey || !turnstileBoxRef.current) return undefined;
-    const renderWidget = () => {
-      if (globalThis.turnstile) {
-        globalThis.turnstile.render(turnstileBoxRef.current, {
-          sitekey: turnstileSiteKey,
-          callback: (token) => {
-            turnstileTokenRef.current = token;
-          },
-        });
-      }
-    };
-    if (globalThis.turnstile) {
-      renderWidget();
-      return undefined;
-    }
-    const script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-    script.async = true;
-    script.onload = renderWidget;
-    document.head.appendChild(script);
-    return () => script.remove();
-  }, [turnstileSiteKey]);
-
-  const handleEmailSubmit = async () => {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setEmailStatus('invalid-email');
+  const handleWhatsAppSubmit = (event) => {
+    event.preventDefault();
+    if (!brief.valid) {
+      setBriefError(
+        isAr
+          ? 'أكمل اسم المشروع والبريد الإلكتروني ليتمكن فريقنا من المتابعة.'
+          : 'Add a project name and a valid email so our team can follow up.',
+      );
       return;
     }
-    if (!turnstileSiteKey) {
-      setEmailStatus('not-configured');
+    if (honeypot) return;
+    setBriefError('');
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleEmailSubmit = () => {
+    if (!brief.valid) {
+      setBriefError(
+        isAr
+          ? 'أكمل اسم المشروع والبريد الإلكتروني ليتمكن فريقنا من المتابعة.'
+          : 'Add a project name and a valid email so our team can follow up.',
+      );
       return;
     }
-    setSendingEmail(true);
-    setEmailStatus(null);
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          name: contactName,
-          email,
-          need,
-          note,
-          website: honeypot,
-          turnstileToken: turnstileTokenRef.current,
-        }),
-      });
-      setEmailStatus(res.ok ? 'sent' : 'failed');
-    } catch {
-      setEmailStatus('failed');
-    } finally {
-      setSendingEmail(false);
-    }
+    if (honeypot) return;
+    if (!contact?.mailHref) return;
+    setBriefError('');
+    const subject = encodeURIComponent(
+      isAr ? `طلب مشروع — ${brief.name}` : `Project brief — ${brief.name}`,
+    );
+    window.location.href = `${contact.mailHref}?subject=${subject}&body=${encodeURIComponent(compiledMessage)}`;
   };
 
   const handleCopy = async () => {
@@ -152,9 +141,7 @@ export function Contact({ contactName, onContactNameChange }) {
             <div className="contact__hero-banner-tag font-mono">
               <span className="pulse-dot pulse-dot--green" />
               <span>
-                {isAr
-                  ? 'المهندسون متاحون الآن للتواصل الفوري'
-                  : 'ENGINEERS ONLINE · ALEXANDRIA (UTC+2)'}
+                {isAr ? 'المهندسون متاحون الآن للتواصل الفوري' : 'ENGINEERS ONLINE · WORLDWIDE'}
               </span>
             </div>
             <h3 className="contact__hero-banner-title font-display">
@@ -169,7 +156,7 @@ export function Contact({ contactName, onContactNameChange }) {
             </p>
           </div>
           <a
-            href={directWaUrl}
+            href={contact?.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className="contact__hero-banner-btn"
@@ -211,14 +198,7 @@ export function Contact({ contactName, onContactNameChange }) {
               </h4>
             </div>
 
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                // `noopener,noreferrer` prevents the new WhatsApp tab from
-                // accessing `window.opener` or leaking the referrer.
-                window.open(waUrl, '_blank', 'noopener,noreferrer');
-              }}
-            >
+            <form onSubmit={handleWhatsAppSubmit}>
               <div className="form-group">
                 <label htmlFor={nameId} className="form-label font-mono">
                   {t('f_name')}
@@ -323,44 +303,25 @@ export function Contact({ contactName, onContactNameChange }) {
                 </svg>
               </button>
 
-              {turnstileSiteKey ? (
-                <div ref={turnstileBoxRef} className="contact__turnstile" />
-              ) : null}
-
               <button
                 type="button"
                 className="btn btn--secondary form-submit"
                 onClick={handleEmailSubmit}
-                disabled={sendingEmail}
               >
-                <span>
-                  {sendingEmail
-                    ? isAr
-                      ? 'جارٍ الإرسال…'
-                      : 'Sending…'
-                    : isAr
-                      ? 'أرسل عبر البريد الإلكتروني'
-                      : 'Send via Email'}
-                </span>
+                <span>{isAr ? 'أرسل عبر البريد الإلكتروني' : 'Send via Email'}</span>
               </button>
 
-              {emailStatus ? (
-                <p className="contact__email-status font-mono" role="status">
-                  {emailStatus === 'sent'
-                    ? isAr
-                      ? '✓ تم استلام رسالتك، سنرد قريباً.'
-                      : '✓ Message received — we will reply soon.'
-                    : emailStatus === 'invalid-email'
-                      ? isAr
-                        ? 'من فضلك أدخل بريداً إلكترونياً صحيحاً.'
-                        : 'Please enter a valid email address.'
-                      : emailStatus === 'not-configured'
-                        ? isAr
-                          ? 'البريد غير مهيأ بعد — واتساب أسرع حالياً.'
-                          : 'Email is not configured yet — WhatsApp above is fastest.'
-                        : isAr
-                          ? 'تعذر الإرسال الآن، جرّب واتساب بالأعلى.'
-                          : 'Could not send right now — please use WhatsApp above.'}
+              <p className="contact__email-status font-mono" aria-label="Email address">
+                {isAr ? 'البريد: ' : 'Email: '}
+                <span>datom.solutions [at] gmail [dot] com</span>
+              </p>
+
+              {briefError ? (
+                <p
+                  className="contact__email-status contact__email-status--error font-mono"
+                  role="alert"
+                >
+                  {briefError}
                 </p>
               ) : null}
 
@@ -389,7 +350,7 @@ export function Contact({ contactName, onContactNameChange }) {
 
               <div className="contact__direct-channels">
                 <a
-                  href={`https://wa.me/${WHATSAPP_RAW}`}
+                  href={contact?.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="contact__channel-item contact__channel-item--wa"
@@ -409,7 +370,7 @@ export function Contact({ contactName, onContactNameChange }) {
                     </svg>
                   </div>
                   <div className="contact__channel-text">
-                    <span className="contact__channel-value font-mono">{WHATSAPP_NUMBER}</span>
+                    <span className="contact__channel-value font-mono">{contact?.whatsapp}</span>
                     <span className="contact__channel-sub font-mono">{t('wa_instant')}</span>
                   </div>
                   <span className="contact__channel-arrow" aria-hidden="true">
@@ -418,7 +379,7 @@ export function Contact({ contactName, onContactNameChange }) {
                 </a>
 
                 <a
-                  href={`mailto:${EMAIL_ADDRESS}`}
+                  href={contact?.mailHref}
                   className="contact__channel-item contact__channel-item--email"
                 >
                   <div className="contact__channel-icon" aria-hidden="true">
@@ -437,7 +398,7 @@ export function Contact({ contactName, onContactNameChange }) {
                     </svg>
                   </div>
                   <div className="contact__channel-text">
-                    <span className="contact__channel-value font-mono">{EMAIL_ADDRESS}</span>
+                    <span className="contact__channel-value font-mono">{contact?.email}</span>
                     <span className="contact__channel-sub font-mono">{t('r_mail')}</span>
                   </div>
                   <span className="contact__channel-arrow" aria-hidden="true">
@@ -477,7 +438,7 @@ export function Contact({ contactName, onContactNameChange }) {
                       >
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
-                      <span>{t('copied')}</span>
+                      <span>{t('copied_short')}</span>
                     </>
                   ) : (
                     <>

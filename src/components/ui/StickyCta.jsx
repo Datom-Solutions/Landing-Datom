@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../../hooks/useLanguage';
-import { WHATSAPP_RAW } from '../../data/translations';
+import { useContactLinks } from '../../hooks/useContactLinks';
 import './StickyCta.css';
 
 /**
@@ -11,6 +11,7 @@ import './StickyCta.css';
  */
 export function StickyCta() {
   const { t } = useLanguage();
+  const contact = useContactLinks();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -64,7 +65,7 @@ export function StickyCta() {
         <span>{t('cta_start')}</span>
       </a>
       <a
-        href={`https://wa.me/${WHATSAPP_RAW}`}
+        href={contact?.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         className="sticky-cta__wa"

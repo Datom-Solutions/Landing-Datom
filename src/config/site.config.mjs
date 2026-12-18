@@ -8,7 +8,14 @@ export const SITE_HOST = new URL(SITE_URL).host;
 
 export const SITE_NAME = 'Datom Solutions';
 export const SITE_SHORT_NAME = 'Datom';
-export const CONTACT_EMAIL = 'datom.solutions@gmail.com';
+export const ROBOTS_META = 'noindex, nofollow';
+
+const runtimeEnv = globalThis.process?.env ?? {};
+export const CONTACT_EMAIL =
+  runtimeEnv.VITE_CONTACT_EMAIL || runtimeEnv.CONTACT_EMAIL || 'datom.solutions@gmail.com';
+export const WHATSAPP_NUMBER =
+  runtimeEnv.VITE_WHATSAPP_NUMBER || runtimeEnv.WHATSAPP_NUMBER || '+20 10 1656 7186';
+export const WHATSAPP_RAW = WHATSAPP_NUMBER.replace(/\D/g, '');
 
 export const SOCIAL_PROFILES = [
   'https://www.linkedin.com/company/datom01',

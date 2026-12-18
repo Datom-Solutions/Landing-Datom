@@ -144,12 +144,6 @@ export function Positioning() {
           </p>
         </div>
 
-        {/* Editorial Big Statement */}
-        <div className="positioning__statement" data-reveal>
-          <span className="positioning__quote font-display">“</span>
-          <p className="font-display">{t('pos_h')}</p>
-        </div>
-
         {/* Asymmetric 2x2 Architectural Grid with Visuals */}
         <div className="positioning__grid">
           {/* Pillar 01 */}
