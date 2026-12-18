@@ -20,7 +20,7 @@
 .terms-header__kicker {
   font-size: 0.7rem;
   letter-spacing: 0.02em;
-  color: #1f6dff;
+  color: #1d66eb;
 }
 
 .terms-header__title {
@@ -39,7 +39,7 @@
 
 .terms-header__date {
   font-size: 0.72rem;
-  color: #6b7a8d;
+  color: #5c6b7f;
 }
 
 .terms-notice {
@@ -47,7 +47,7 @@
   margin-bottom: clamp(2rem, 5vh, 3.5rem);
   padding: 0.9rem 1rem;
   border: 1px solid #d6dfeb;
-  border-inline-start: 3px solid #1f6dff;
+  border-inline-start: 3px solid #1d66eb;
   border-radius: 8px;
   background: #eef4fc;
   font-size: 0.86rem;
@@ -90,7 +90,7 @@
   margin-bottom: 0.75rem;
   font-size: 0.66rem;
   letter-spacing: 0.02em;
-  color: #6b7a8d;
+  color: #5c6b7f;
 }
 
 .terms-toc ol {
@@ -116,14 +116,14 @@
 
 .terms-toc a:hover {
   color: #0b111b;
-  border-inline-start-color: #1f6dff;
+  border-inline-start-color: #1d66eb;
 }
 
 .terms-toc__cross {
   display: inline-block;
   margin-top: 1rem;
   font-size: 0.78rem;
-  color: #1f6dff;
+  color: #1d66eb;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -139,6 +139,9 @@
 
 .terms-section {
   scroll-margin-top: 6rem;
+  /* Skip layout/paint for off-screen text sections on long legal pages. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
 }
 
 .terms-section h2 {

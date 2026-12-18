@@ -3,6 +3,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap, ANIMATION_TOKENS } from "../../animations/gsapConfig";
 import { useLanguage } from "../../hooks/useLanguage";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { useLowPowerDevice } from "../../hooks/useLowPowerDevice";
 import AcidSquares from "../reactbits/AcidSquares";
 import TechText from "../reactbits/TechText_footer";
 import { Link } from "../../router/Router";
@@ -15,10 +16,11 @@ const SOCIAL_CHANNELS = [
   { name: "Facebook", href: "https://www.facebook.com/datom01/" },
 ];
 
-function FooterHorizonGrid() {
+function FooterHorizonGrid({ lowPower }) {
   return (
     <div className="footer-horizon" aria-hidden="true">
       <AcidSquares
+        detail={lowPower ? "low" : "medium"}
         color="#120f17"
         accentColor="#ffffff"
         secondaryColor="#3b6bff"
@@ -63,6 +65,7 @@ export function Footer() {
   const { t, dir, lang } = useLanguage();
   const footerRef = useRef(null);
   const reducedMotion = useReducedMotion();
+  const lowPower = useLowPowerDevice();
 
   useGSAP(
     () => {
@@ -126,7 +129,7 @@ export function Footer() {
       aria-label={t("brand_footer")}
     >
       {/* Background Glowing Grid Horizon inspired by Digital Metal */}
-      <FooterHorizonGrid />
+      <FooterHorizonGrid lowPower={lowPower} />
 
       <div className="site-wrap footer-inner">
         {/* ── TOP SECTION: Mission paragraph (left) + Clean horizontal navigation (right) ── */}

@@ -139,7 +139,7 @@
 .form-select:focus,
 .form-textarea:focus {
   outline: none;
-  border-color: #1f6dff;
+  border-color: #1d66eb;
   background: #ffffff;
   box-shadow: 0 0 0 3px rgba(31, 109, 255, 0.14);
 }
@@ -156,7 +156,7 @@
   padding: 0.8rem 1.5rem;
   border: 0;
   border-radius: 10px;
-  background: #1f6dff;
+  background: #1d66eb;
   color: #ffffff;
   font-size: 0.95rem;
   font-weight: 600;
@@ -219,7 +219,7 @@
   height: 38px;
   border-radius: 10px;
   background: #e8effb;
-  color: #1f6dff;
+  color: #1d66eb;
 }
 
 .contact__channel-text {
@@ -290,7 +290,7 @@
 }
 
 .contact__copy-btn--copied {
-  border-color: #1f6dff;
+  border-color: #1d66eb;
   color: #7fb0ff;
 }
 

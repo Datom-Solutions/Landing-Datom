@@ -184,7 +184,7 @@
 
 .navbar__link--active {
   color: #ffffff;
-  background: #1f6dff;
+  background: #1d66eb;
 }
 
 /* ── Capsule internal divider ── */
@@ -212,7 +212,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: #1f6dff;
+  background: #1d66eb;
   color: #FFFFFF;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);

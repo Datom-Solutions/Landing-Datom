@@ -165,10 +165,11 @@ export function Work() {
                 src={project.image}
                 srcSet={`${project.image.replace(".jpg", "-600.jpg")} 600w, ${project.image} 900w`}
                 sizes="100vw"
-                alt=""
+                alt={t(project.altKey)}
                 width={900}
                 height={1200}
                 loading={index < 2 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "auto"}
                 decoding="async"
               />
             </div>

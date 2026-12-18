@@ -137,13 +137,13 @@
 
 .sp-optional {
   font-weight: 400;
-  color: #5f7593;
+  color: #6b82a0;
 }
 
 .sp-hint {
   font-size: 0.7rem;
   line-height: 1.45;
-  color: #5f7593;
+  color: #6b82a0;
 }
 
 .sp-error {
@@ -182,7 +182,7 @@
 .start-form .form-select:focus,
 .start-form .form-textarea:focus {
   outline: none;
-  border-color: #1f6dff;
+  border-color: #1d66eb;
   box-shadow: 0 0 0 3px rgba(31, 109, 255, 0.16);
 }
 
@@ -219,7 +219,7 @@
 .sp-radio input {
   width: 16px;
   height: 16px;
-  accent-color: #1f6dff;
+  accent-color: #1d66eb;
 }
 
 /* ── Submit ── */
@@ -241,7 +241,7 @@
   padding: 0.8rem 1.5rem;
   border: 0;
   border-radius: 10px;
-  background: #1f6dff;
+  background: #1d66eb;
   color: #ffffff;
   font-size: 0.95rem;
   font-weight: 600;
@@ -402,7 +402,7 @@
   display: block;
   margin-top: 0.75rem;
   font-size: 0.72rem;
-  color: #5f7593;
+  color: #6b82a0;
 }
 
 .start-aside__steps {

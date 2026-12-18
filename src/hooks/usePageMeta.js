@@ -25,7 +25,9 @@ export function usePageMeta({ title, description }) {
       setMeta("name", "description", description);
     }
 
-    const url = `${window.location.origin}${window.location.pathname}`;
+    // Strip trailing slashes so /approach and /approach/ share one canonical.
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
+    const url = `${window.location.origin}${path}`;
     const image = `${window.location.origin}${OG_IMAGE}`;
     const pageTitle = title || document.title;
 

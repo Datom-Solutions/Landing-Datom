@@ -128,7 +128,7 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 3px;
-  background: #1f6dff;
+  background: #1d66eb;
 }
 
 .engagement-card--accent:hover {
@@ -166,12 +166,12 @@
 .engagement-card__tag {
   font-size: 0.62rem;
   letter-spacing: 0.02em;
-  color: #5f7593;
+  color: #6b82a0;
 }
 
 .engagement-card__number {
   font-size: 0.8rem;
-  color: #5f7593;
+  color: #6b82a0;
 }
 
 /* ── Card Typography ── */
@@ -222,7 +222,7 @@
 }
 
 .engagement-card--accent .engagement-card__mark {
-  background: #1f6dff;
+  background: #1d66eb;
 }
 
 /* ── Engagement Note ── */

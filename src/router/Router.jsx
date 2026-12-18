@@ -1,13 +1,5 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
-
-const RouterContext = createContext(null);
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { RouterContext, useRouter } from "./useRouter";
 
 const normalize = (path) => {
   const clean = path.replace(/\/+$/, "");
@@ -42,12 +34,6 @@ export function RouterProvider({ children }) {
   return (
     <RouterContext.Provider value={value}>{children}</RouterContext.Provider>
   );
-}
-
-export function useRouter() {
-  const context = useContext(RouterContext);
-  if (!context) throw new Error("useRouter must be used inside RouterProvider");
-  return context;
 }
 
 export function Link({ to, onClick, children, ...props }) {

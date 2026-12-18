@@ -871,6 +871,8 @@ const AcidSquares = ({
     };
 
     const onPointerMove = event => {
+      // Skip layout reads while the footer canvas is off-screen.
+      if (!visible) return;
       const rect = container.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
@@ -882,7 +884,7 @@ const AcidSquares = ({
 
     const onPointerDown = event => {
       const s = settingsRef.current;
-      if (!s.mouseInteraction || !s.pulseOnClick || event.button !== 0 || reduce) return;
+      if (!visible || !s.mouseInteraction || !s.pulseOnClick || event.button !== 0 || reduce) return;
       if (
         event.target instanceof Element &&
         event.target.closest('a, button, input, textarea, select, label, [role="button"]')

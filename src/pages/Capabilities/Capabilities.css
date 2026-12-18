@@ -143,14 +143,14 @@
 }
 
 .eco-node--active {
-  border-color: #1f6dff;
+  border-color: #1d66eb;
   background: #0b1626;
   color: #ffffff;
 }
 
 .eco-node__num {
   font-size: 0.6rem;
-  color: #5f7593;
+  color: #6b82a0;
 }
 
 .eco-node--active .eco-node__num {
@@ -198,7 +198,7 @@
 .eco-detail__hint {
   margin-top: auto;
   font-size: 0.64rem;
-  color: #5f7593;
+  color: #6b82a0;
 }
 
 /* ── Closing ── */
@@ -229,7 +229,7 @@
   margin-top: 0.5rem;
   padding: 0.85rem 1.6rem;
   border-radius: 999px;
-  background: #1f6dff;
+  background: #1d66eb;
   color: #ffffff;
   font-weight: 600;
   text-decoration: none;

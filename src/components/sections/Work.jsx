@@ -78,7 +78,7 @@ export function Work() {
                   src={project.image}
                   srcSet={`${project.image.replace(".jpg", "-600.jpg")} 600w, ${project.image} 900w`}
                   sizes="(min-width: 900px) 50vw, 100vw"
-                  alt=""
+                  alt={t(project.altKey)}
                   width={900}
                   height={1200}
                   className="work-card__shot"

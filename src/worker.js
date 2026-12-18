@@ -24,7 +24,7 @@ const sitemap = (origin) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${ROUTES.map(
   (route) =>
-    `  <url>\n    <loc>${origin}${route}</loc>\n    <changefreq>${route === "/" ? "weekly" : "monthly"}</changefreq>\n  </url>`
+    `  <url>\n    <loc>${origin}${route}</loc>\n    <changefreq>${route === "/" ? "weekly" : "monthly"}</changefreq>\n    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>\n  </url>`
 ).join("\n")}
 </urlset>
 `;

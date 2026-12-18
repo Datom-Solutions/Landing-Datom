@@ -20,7 +20,7 @@
 .privacy-header__kicker {
   font-size: 0.7rem;
   letter-spacing: 0.02em;
-  color: #1f6dff;
+  color: #1d66eb;
 }
 
 .privacy-header__title {
@@ -39,7 +39,7 @@
 
 .privacy-header__date {
   font-size: 0.72rem;
-  color: #6b7a8d;
+  color: #5c6b7f;
 }
 
 /* ── Layout ── */
@@ -79,7 +79,7 @@
   margin-bottom: 0.75rem;
   font-size: 0.66rem;
   letter-spacing: 0.02em;
-  color: #6b7a8d;
+  color: #5c6b7f;
 }
 
 .privacy-toc ol {
@@ -105,7 +105,7 @@
 
 .privacy-toc a:hover {
   color: #0b111b;
-  border-inline-start-color: #1f6dff;
+  border-inline-start-color: #1d66eb;
 }
 
 /* ── Content ── */
@@ -119,6 +119,9 @@
 
 .privacy-section {
   scroll-margin-top: 6rem;
+  /* Skip layout/paint for off-screen text sections on long legal pages. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
 }
 
 .privacy-section h2 {
@@ -160,7 +163,7 @@
 }
 
 .privacy-crosslink a {
-  color: #1f6dff;
+  color: #1d66eb;
   text-decoration: underline;
   text-underline-offset: 2px;
 }

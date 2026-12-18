@@ -6,7 +6,8 @@ import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { LanguageToggle } from "../ui/LanguageToggle";
 import { AtomLogo } from "../ui/AtomLogo";
 import { StaggeredMenu } from "./StaggeredMenu";
-import { Link, useRouter } from "../../router/Router";
+import { Link } from "../../router/Router";
+import { useRouter } from "../../router/useRouter";
 import "./Navbar.css";
 
 export function Navbar() {

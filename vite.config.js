@@ -23,10 +23,6 @@ export default defineConfig({
               test: /node_modules[\\/](gsap|@gsap)[\\/]/,
             },
             {
-              name: 'ogl-vendor',
-              test: /node_modules[\\/]ogl[\\/]/,
-            },
-            {
               name: 'three-vendor',
               test: /node_modules[\\/]three[\\/]/,
             },

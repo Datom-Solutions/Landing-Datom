@@ -7,7 +7,8 @@ import {
   useState,
 } from "react";
 import { LanguageProvider } from "./context/LanguageContext";
-import { RouterProvider, useRouter } from "./router/Router";
+import { RouterProvider } from "./router/Router";
+import { useRouter } from "./router/useRouter";
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
 import { ScrollIndicator } from "./components/ui/ScrollIndicator";

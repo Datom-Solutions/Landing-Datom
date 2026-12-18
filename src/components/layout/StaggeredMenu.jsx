@@ -12,7 +12,7 @@ import {
   WHATSAPP_RAW,
 } from "../../data/translations";
 import { AtomLogo } from "../ui/AtomLogo";
-import { useRouter } from "../../router/Router";
+import { useRouter } from "../../router/useRouter";
 import "./StaggeredMenu.css";
 
 /**
