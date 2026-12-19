@@ -119,9 +119,6 @@
 
 .privacy-section {
   scroll-margin-top: 6rem;
-  /* Skip layout/paint for off-screen text sections on long legal pages. */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 320px;
 }
 
 .privacy-section h2 {

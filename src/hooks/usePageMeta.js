@@ -14,16 +14,13 @@ function setMeta(attribute, key, content) {
 
 /**
  * Keeps document title, description, canonical, robots, Open Graph and
- * Twitter metadata in sync with the active route. URLs use the current
- * origin, never a guessed domain.
+ * Twitter metadata in sync with the active route.
  */
 export function usePageMeta({ title, description }) {
   useEffect(() => {
     if (title) document.title = title;
 
-    if (description) {
-      setMeta("name", "description", description);
-    }
+    if (description) setMeta("name", "description", description);
 
     // Strip trailing slashes so /approach and /approach/ share one canonical.
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -32,7 +29,6 @@ export function usePageMeta({ title, description }) {
     const pageTitle = title || document.title;
 
     setMeta("name", "robots", "index, follow");
-
     setMeta("property", "og:title", pageTitle);
     setMeta("property", "og:type", "website");
     setMeta("property", "og:url", url);

@@ -1,13 +1,13 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
 } from "react";
 import { gsap, ScrollSmoother } from "../../animations/gsapConfig";
 import { useLanguage } from "../../hooks/useLanguage";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { useIsomorphicLayoutEffect } from "../../hooks/useIsomorphicLayoutEffect";
 import {
   WHATSAPP_RAW,
 } from "../../data/translations";
@@ -61,7 +61,7 @@ export function StaggeredMenu({
   const colorTweenRef = useRef(null);
   const busyRef = useRef(false);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const ctx = gsap.context(() => {
       const panel = panelRef.current;
       const preContainer = preLayersRef.current;

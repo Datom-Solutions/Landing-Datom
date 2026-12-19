@@ -11,8 +11,8 @@ function readPath() {
   return normalize(window.location.pathname);
 }
 
-export function RouterProvider({ children }) {
-  const [path, setPath] = useState(readPath);
+export function RouterProvider({ children, initialPath }) {
+  const [path, setPath] = useState(() => initialPath ?? readPath());
 
   useEffect(() => {
     const onPop = () => setPath(readPath());

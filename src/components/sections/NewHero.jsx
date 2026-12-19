@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useIsomorphicLayoutEffect } from "../../hooks/useIsomorphicLayoutEffect";
 import { useLanguage } from "../../hooks/useLanguage";
 import { HeroBackdrop } from "../ui/HeroBackdrop";
 import { ShuffleText } from "../ui/ShuffleText";
@@ -152,7 +153,7 @@ export function NewHero() {
   const frameRef = useRef(null);
   const [geom, setGeom] = useState(DEFAULT_SHAPE);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const section = sectionRef.current;
     const frame = frameRef.current;
     if (!section || !frame || typeof window === "undefined") return undefined;

@@ -2,7 +2,6 @@ import {
   lazy,
   Suspense,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -14,6 +13,7 @@ import { Footer } from "./components/layout/Footer";
 import { ScrollIndicator } from "./components/ui/ScrollIndicator";
 import { ScrollSmoother, ScrollTrigger } from "./animations/gsapConfig";
 import { useReducedMotion } from "./hooks/useReducedMotion";
+import { useIsomorphicLayoutEffect } from "./hooks/useIsomorphicLayoutEffect";
 import { Home } from "./pages/Home/Home";
 import { StructuredData } from "./components/seo/StructuredData";
 import "./styles/global.css";
@@ -40,25 +40,26 @@ const ROUTES = {
   "/terms-and-conditions": TermsAndConditions,
 };
 
-function AppRoutes({ contactName, onContactNameChange }) {
+function AppRoutes({ contactName, onContactNameChange, ssrPages }) {
   const { path } = useRouter();
 
   if (path === "/") {
+    const HomePage = ssrPages?.["/"] ?? Home;
     return (
-      <Home
+      <HomePage
         contactName={contactName}
         onContactNameChange={onContactNameChange}
       />
     );
   }
 
-  const Page = ROUTES[path];
+  const Page = ssrPages?.[path] ?? ROUTES[path];
   return (
     <Suspense fallback={null}>{Page ? <Page /> : <NotFound />}</Suspense>
   );
 }
 
-function AppContent() {
+function AppContent({ ssrPages }) {
   const [contactName, setContactName] = useState("");
   const wrapperRef = useRef(null);
   const contentRef = useRef(null);
@@ -67,7 +68,7 @@ function AppContent() {
   const { path } = useRouter();
 
   // Initialize GSAP ScrollSmoother before child effects wire up ScrollTriggers
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (reducedMotion || typeof window === "undefined") return undefined;
     if (!wrapperRef.current || !contentRef.current) return undefined;
 
@@ -138,6 +139,7 @@ function AppContent() {
             <AppRoutes
               contactName={contactName}
               onContactNameChange={setContactName}
+              ssrPages={ssrPages}
             />
           </main>
 
@@ -148,11 +150,11 @@ function AppContent() {
   );
 }
 
-export default function App() {
+export default function App({ initialPath, ssrPages }) {
   return (
-    <RouterProvider>
+    <RouterProvider initialPath={initialPath}>
       <LanguageProvider>
-        <AppContent />
+        <AppContent ssrPages={ssrPages} />
       </LanguageProvider>
     </RouterProvider>
   );
