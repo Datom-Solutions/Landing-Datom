@@ -14,7 +14,7 @@
 # robots meta tag and injects X-Robots-Tag). Production stays noindex until
 # launch; see docs/DOMAIN-SWITCH.md.
 /*
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-/FjYkSkK0HYVL++/DcpgR43jutt6vfIWN2euttH1ZL0=' 'sha384-SCPP0oFsl76dACk44IWPs4LETdv758/ptv2DyOQK46uOKhEyRJMQNLocGot0ahTg' 'sha256-KsGjI+C6r8S6qLomsFVv2TNxYw086Q3394HyDq06MGY='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-/FjYkSkK0HYVL++/DcpgR43jutt6vfIWN2euttH1ZL0=' 'sha384-SCPP0oFsl76dACk44IWPs4LETdv758/ptv2DyOQK46uOKhEyRJMQNLocGot0ahTg' 'sha256-KsGjI+C6r8S6qLomsFVv2TNxYw086Q3394HyDq06MGY=' 'sha256-COGb1KX4XBmock5SfN9iI/Kasi6t96Sa2KgFepfxKMM='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
   Permissions-Policy: accelerometer=(), ambient-light-sensor=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()
@@ -50,4 +50,4 @@
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /site.webmanifest
-  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

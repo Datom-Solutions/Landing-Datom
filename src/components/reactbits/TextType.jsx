@@ -9,7 +9,7 @@
  * in both LTR and Arabic layouts.
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import './TextType.css';
 
@@ -28,6 +28,7 @@ export function TextType({
   const prefersReducedMotion = useReducedMotion();
   const textRef = useRef(null);
   const rootRef = useRef(null);
+  const [settled, setSettled] = useState(false);
 
   // Key the animation on the text *content*, not array identity: callers
   // pass inline arrays (new identity on every render), and restarting on
@@ -47,6 +48,8 @@ export function TextType({
     const root = rootRef.current;
     const list = textsRef.current;
     if (!node || !root || !list.length || prefersReducedMotion) return undefined;
+
+    setSettled(false);
 
     // Start from the complete first phrase (already rendered) then animate.
     node.textContent = initialText;
@@ -76,6 +79,7 @@ export function TextType({
     const settle = () => {
       clear();
       node.textContent = list[list.length - 1] ?? initialText;
+      setSettled(true);
     };
 
     const tick = () => {
@@ -193,7 +197,8 @@ export function TextType({
     startDelay,
   ]);
 
-  const showCursor = cursor && !prefersReducedMotion;
+  // Hide the cursor while typing: its moving glyph causes layout shifts.
+  const showCursor = cursor && !prefersReducedMotion && settled;
 
   return (
     <span ref={rootRef} className={`text-type${className ? ` ${className}` : ''}`}>

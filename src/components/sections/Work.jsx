@@ -351,9 +351,8 @@ export function Work() {
                             className="work-card__site-frame work-card__site-shot"
                             width={project.imageWidth ?? 1200}
                             height={project.imageHeight ?? 675}
-                            loading={index === 0 ? 'eager' : 'lazy'}
+                            loading="lazy"
                             decoding="async"
-                            fetchPriority={index === 0 ? 'high' : 'auto'}
                             referrerPolicy="no-referrer"
                           />
                         </div>

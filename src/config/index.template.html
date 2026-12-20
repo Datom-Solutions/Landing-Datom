@@ -51,6 +51,10 @@
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
+    <style data-critical>
+      __CRITICAL_CSS__
+    </style>
+
     <!-- Static, crawlable snapshot. JS replaces #root; this fallback stays
          readable to non-JS crawlers and is the only H1 in the raw HTML. -->
     <script type="application/ld+json">
@@ -89,6 +93,10 @@
           el.classList.add('is-revealed');
         });
       });
+    </script>
+    <script data-css-boot>
+      var link = document.querySelector('link[data-defer-css]');
+      if (link) link.media = 'all';
     </script>
     <noscript>
       <div
