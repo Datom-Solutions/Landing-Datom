@@ -24,6 +24,26 @@ export function Hero() {
 
   useEffect(() => {
     if (reducedMotion) return undefined;
+    if (typeof window === 'undefined') return undefined;
+
+    // Capability fallback for low-end / no-GPU / software-rendered devices.
+    const prefersReducedData = window.matchMedia?.('(prefers-reduced-data: reduce)')?.matches;
+    const lowEnd =
+      (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+      (navigator.deviceMemory && navigator.deviceMemory <= 2);
+    if (prefersReducedData || lowEnd) return undefined;
+
+    try {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl2') || c.getContext('webgl');
+      if (!gl) return undefined;
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
+      if (/swiftshader|llvmpipe|softpipe|software|mesa offscreen/i.test(renderer)) return undefined;
+    } catch {
+      return undefined;
+    }
+
     // Mount just after first paint: lighter settings below keep the
     // shader/atlas cost off the critical path, and its intro fade
     // hides the join.

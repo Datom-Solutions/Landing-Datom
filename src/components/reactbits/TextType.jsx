@@ -22,7 +22,7 @@ export function TextType({
   className = '',
   cursor = true,
   cursorChar = '|',
-  maxCycles = 2,
+  maxCycles = 1,
   startDelay = 900,
 }) {
   const prefersReducedMotion = useReducedMotion();

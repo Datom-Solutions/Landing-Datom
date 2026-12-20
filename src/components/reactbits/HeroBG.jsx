@@ -9,7 +9,7 @@ const MAX_TRAIL = 24;
 const CLICK_LIFE = 1.2;
 const TRAIL_LIFE = 0.7;
 const TRAIL_STEP = 0.015;
-const INTRO_SECONDS = 2.4;
+const INTRO_SECONDS = 1.2;
 const ATLAS_CELL_W = 60;
 const ATLAS_CELL_H = 100;
 const ATLAS_COLUMNS = 16;
@@ -711,9 +711,9 @@ const GradientASCII = ({
       view.height = Math.max(1, container.clientHeight);
       const isCompact = view.width < 768;
       // Cap DPR/canvas for real perf (desktop PageSpeed 4x CPU slowdown).
-      const dprCap = isCompact ? 0.75 : 1;
+      const dprCap = isCompact ? 0.6 : 0.75;
       view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, dprCap);
-      const maxDim = isCompact ? 900 : 1600;
+      const maxDim = isCompact ? 720 : 1200;
       const scale = Math.min(
         1,
         maxDim / Math.max(view.width * view.ratio, view.height * view.ratio, 1),
@@ -782,7 +782,7 @@ const GradientASCII = ({
       const s = settingsRef.current;
       const isCompact = view.width < 768;
       const interactiveActive = clicks.length > 0 || trail.length > 0 || introClock < 1;
-      const minStepMs = isCompact ? 32 : interactiveActive ? 15 : 20;
+      const minStepMs = isCompact ? 40 : interactiveActive ? 24 : 33;
       if (last && now - last < minStepMs) {
         raf = requestAnimationFrame(frame);
         return;
