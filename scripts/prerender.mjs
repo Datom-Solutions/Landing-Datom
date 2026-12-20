@@ -38,7 +38,27 @@ try {
   if (!html.includes(placeholder)) {
     throw new Error('dist/index.html does not contain the empty #root placeholder');
   }
-  const prerendered = html.replace(placeholder, `<div id="root">\n${markup}\n</div>`);
+
+  // Critical CSS is inlined; load the full stylesheet after first paint.
+  // The tiny hashed CSS boot script (CSP-allowed) flips media to "all".
+  const deferred = html.replace(
+    /<link rel="stylesheet" crossorigin href="([^"]+)">/,
+    (_, href) =>
+      `<link rel="preload" as="style" crossorigin href="${href}">\n` +
+      `    <link rel="stylesheet" crossorigin href="${href}" media="print" data-defer-css>\n` +
+      `    <noscript><link rel="stylesheet" crossorigin href="${href}"></noscript>`,
+  );
+
+  // Defer GSAP vendor modulepreload — GSAP animations run in useEffect
+  // after first paint, so downloading it early competes for slow-4G
+  // bandwidth with CSS and the main bundle. It will still be fetched
+  // when the main bundle imports it, just slightly later.
+  const deferGsap = deferred.replace(
+    /<link rel="modulepreload"[^>]*gsap-vendor[^>]*>\n?/,
+    '',
+  );
+
+  const prerendered = deferGsap.replace(placeholder, `<div id="root">\n${markup}\n</div>`);
   writeFileSync(distIndex, prerendered);
   console.log(
     `Prerendered homepage into dist/index.html (${markup.length} bytes, ~${words} words)`,
