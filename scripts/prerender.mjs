@@ -53,10 +53,7 @@ try {
   // after first paint, so downloading it early competes for slow-4G
   // bandwidth with CSS and the main bundle. It will still be fetched
   // when the main bundle imports it, just slightly later.
-  const deferGsap = deferred.replace(
-    /<link rel="modulepreload"[^>]*gsap-vendor[^>]*>\n?/,
-    '',
-  );
+  const deferGsap = deferred.replace(/<link rel="modulepreload"[^>]*gsap-vendor[^>]*>\n?/, '');
 
   const prerendered = deferGsap.replace(placeholder, `<div id="root">\n${markup}\n</div>`);
   writeFileSync(distIndex, prerendered);
