@@ -53,6 +53,8 @@ export const TEAM_MEMBERS = [
     roleKey: 't1_r',
     initials: 'BH',
     photo: '/team/baraa-hesham.webp',
+    imageWidth: 1080,
+    imageHeight: 915,
   },
   {
     id: 'mahmoud-awaad',
@@ -60,6 +62,8 @@ export const TEAM_MEMBERS = [
     roleKey: 't2_r',
     initials: 'MA',
     photo: '/team/mahmoud-awaad.webp',
+    imageWidth: 1078,
+    imageHeight: 859,
   },
   {
     id: 'mohab-raafat',
@@ -67,6 +71,8 @@ export const TEAM_MEMBERS = [
     roleKey: 't3_r',
     initials: 'MR',
     photo: '/team/mohab-raafat.webp',
+    imageWidth: 1080,
+    imageHeight: 859,
   },
   {
     id: 'mohamed-ayman',
@@ -74,5 +80,7 @@ export const TEAM_MEMBERS = [
     roleKey: 't4_r',
     initials: 'MA',
     photo: '/team/mohamed-ayman.webp',
+    imageWidth: 1078,
+    imageHeight: 844,
   },
 ];

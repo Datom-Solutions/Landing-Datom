@@ -291,8 +291,8 @@ export function Engagement() {
                       srcSet={`${member.photo.replace(/\.webp$/, '-540.webp')} 540w, ${member.photo} 1080w`}
                       sizes="(max-width: 767px) 78vw, 280px"
                       alt={t(member.nameKey)}
-                      width="540"
-                      height="676"
+                      width={member.imageWidth ?? 540}
+                      height={member.imageHeight ?? 676}
                       loading="lazy"
                       decoding="async"
                       draggable="false"
