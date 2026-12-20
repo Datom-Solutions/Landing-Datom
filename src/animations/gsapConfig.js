@@ -9,6 +9,10 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, ScrollSmoother, MotionPathPlugin, useGSAP);
   // Prevent mobile browser toolbar show/hide from forcing mid-scroll refreshes
   ScrollTrigger.config({ ignoreMobileResize: true });
+  // Recalculate pin/trigger offsets once custom fonts settle
+  document.fonts?.ready?.then(() => {
+    ScrollTrigger.refresh();
+  });
 }
 
 export const ANIMATION_TOKENS = {
@@ -32,6 +36,36 @@ export const ANIMATION_TOKENS = {
     relaxed: 0.14,
   },
 };
+
+/**
+ * Scroll to an element or numeric Y offset while cooperating with ScrollSmoother.
+ */
+export function scrollToTarget(target, { smooth = true, offset = 84 } = {}) {
+  if (typeof window === "undefined") return;
+  const smoother = ScrollSmoother.get();
+  if (typeof target === "number") {
+    if (smoother) smoother.scrollTo(target, smooth);
+    else window.scrollTo({ top: target, left: 0, behavior: smooth ? "smooth" : "auto" });
+    return;
+  }
+  const el = typeof target === "string" ? document.querySelector(target) : target;
+  if (!el) return;
+  if (smoother) {
+    smoother.paused(false);
+    smoother.scrollTo(el, smooth, `top ${offset}px`);
+  } else {
+    el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  }
+}
+
+/**
+ * Current vertical scroll offset across ScrollSmoother or native scrolling.
+ */
+export function getScrollY() {
+  if (typeof window === "undefined") return 0;
+  const smoother = ScrollSmoother.get();
+  return smoother ? smoother.scrollTop() : window.scrollY;
+}
 
 /**
  * Reusable motion helper for scroll-driven entrances

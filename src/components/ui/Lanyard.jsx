@@ -14,16 +14,19 @@ const THICKNESS = 0.018;
 const BEVEL = 0.007;
 const JOINTS = 4;
 const NODE_WEIGHT = 1 / 0.05;
-const MAX_STEP = 1 / 960;
+// 1/240s substeps stay stable with ITERATIONS=2 and velocity clamps while
+// cutting per-frame physics CPU cost by 4x compared to 1/960s.
+const MAX_STEP = 1 / 240;
 const ITERATIONS = 2;
-const SAMPLES = 72;
+const SAMPLES = 48;
 const FOV = 24;
 const STRAP_WIDTH = 0.36;
 const RING_RADIUS = 0.095;
 const RING_TUBE = 0.0135;
 const EYELET_RADIUS = 0.036;
 const CLAMP_BODY = 0.15;
-const FACE_WIDTH = 1024;
+const DESKTOP_FACE_WIDTH = 640;
+const MOBILE_FACE_WIDTH = 448;
 
 const FINISHES = {
   glossy: { roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, foil: 0, anisotropy: 0 },
@@ -150,13 +153,14 @@ const METALS = {
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const mix = (a, b, t) => a + (b - a) * t;
 
+let colorCtx = null;
 const parseColor = (value, fallback) => {
   try {
-    const ctx = document.createElement('canvas').getContext('2d');
-    if (!ctx) return fallback;
-    ctx.fillStyle = '#000000';
-    ctx.fillStyle = value;
-    const resolved = ctx.fillStyle;
+    if (!colorCtx) colorCtx = document.createElement('canvas').getContext('2d');
+    if (!colorCtx) return fallback;
+    colorCtx.fillStyle = '#000000';
+    colorCtx.fillStyle = value;
+    const resolved = colorCtx.fillStyle;
     if (resolved.startsWith('#')) {
       const n = parseInt(resolved.slice(1), 16);
       return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
@@ -198,9 +202,10 @@ const traceRoundedRect = (path, x, y, width, height, radius) => {
   path.bezierCurveTo(x, y + k, x + k, y, x + r, y);
 };
 
-const loadImage = (cache, url) => {
+const sharedImageCache = new Map();
+const loadImage = url => {
   if (!url) return Promise.resolve(null);
-  const cached = cache.get(url);
+  const cached = sharedImageCache.get(url);
   if (cached) return cached;
   const promise = new Promise(resolve => {
     const image = new Image();
@@ -210,7 +215,7 @@ const loadImage = (cache, url) => {
     image.onerror = () => resolve(null);
     image.src = url;
   });
-  cache.set(url, promise);
+  sharedImageCache.set(url, promise);
   return promise;
 };
 
@@ -248,11 +253,11 @@ const buildCardGeometry = layout => {
     bevelEnabled: true,
     bevelThickness: BEVEL,
     bevelSize: BEVEL,
-    bevelSegments: 5,
-    curveSegments: 24
+    bevelSegments: 3,
+    curveSegments: 16
   });
   body.translate(0, 0, -THICKNESS / 2);
-  const face = new THREE.ShapeGeometry(outline, 24);
+  const face = new THREE.ShapeGeometry(outline, 16);
   const position = face.getAttribute('position');
   const uv = face.getAttribute('uv');
   for (let i = 0; i < position.count; i++) {
@@ -271,8 +276,8 @@ const buildClampGeometry = width => {
     bevelEnabled: true,
     bevelThickness: 0.014,
     bevelSize: 0.014,
-    bevelSegments: 6,
-    curveSegments: 10
+    bevelSegments: 4,
+    curveSegments: 8
   });
   geometry.translate(0, 0, -0.01);
   return geometry;
@@ -337,7 +342,7 @@ const makeCanvasTexture = (canvas, anisotropy) => {
 };
 
 const buildGrainTexture = () => {
-  const size = 128;
+  const size = 96;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -374,7 +379,7 @@ const buildGrainTexture = () => {
 };
 
 const buildWeaveTexture = () => {
-  const size = 128;
+  const size = 96;
   const threads = 8;
   const random = seeded(19);
   const fiber = Float32Array.from({ length: size * size }, () => random());
@@ -432,7 +437,7 @@ const paintFace = (canvas, image, color, fit) => {
 };
 
 const paintStrap = (canvas, image, color) => {
-  const across = 192;
+  const across = 128;
   const along = image ? Math.max(64, Math.round((image.width / image.height) * across)) : across * 2;
   canvas.width = across;
   canvas.height = along;
@@ -573,11 +578,11 @@ const placeHanging = (sim, layout, intro) => {
   nodes[0].copy(anchor);
   for (let i = 1; i <= JOINTS; i++) {
     nodes[i].copy(nodes[i - 1]);
-    if (intro) nodes[i].x += sim.rest;
+    if (intro) nodes[i].x += sim.rest * 0.45;
     else nodes[i].y -= sim.rest;
   }
   body.quaternion.identity();
-  if (intro) body.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI / 2);
+  if (intro) body.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI * 0.22);
   body.hang.set(0, layout.hangY, 0);
   const offset = scratch.a.copy(body.hang).applyQuaternion(body.quaternion);
   body.position.copy(nodes[JOINTS]).sub(offset);
@@ -611,7 +616,7 @@ const configureSimulation = (sim, layout, length) => {
 };
 
 const stepSimulation = (sim, dt, physics, time) => {
-  const steps = Math.max(1, Math.ceil(dt / MAX_STEP - 1e-6));
+  const steps = Math.max(1, Math.min(10, Math.ceil(dt / MAX_STEP - 1e-6)));
   const h = dt / steps;
   const { nodes, previous, velocities, body } = sim;
   const windX = physics.breeze * (Math.sin(time * 0.53) * 0.7 + Math.sin(time * 1.31 + 1.7) * 0.3) * 3;
@@ -698,8 +703,15 @@ const stepSimulation = (sim, dt, physics, time) => {
 
   let energy = body.velocity.lengthSq() + body.angular.lengthSq() * 0.3;
   for (let i = 1; i < JOINTS; i++) energy += velocities[i].lengthSq() * 0.05;
-  sim.calm = energy < 2e-4 ? sim.calm + dt : 0;
+  sim.calm = energy < 4e-4 ? sim.calm + dt : 0;
 };
+
+/* ─────────────────────────────────────────────────────────────
+   Shared WebGL engine + single rAF scheduler + resource caches
+   All 4 Lanyard instances share one WebGL context, one rAF loop,
+   one environment map, one grain/weave normal map pair, and cached
+   card/ring/eyelet/clamp geometries and face/strap textures.
+   ───────────────────────────────────────────────────────────── */
 
 let sharedEngine = null;
 let sharedRefCount = 0;
@@ -707,10 +719,46 @@ let sharedReleaseTimer = 0;
 
 const disposeSharedEngine = () => {
   if (!sharedEngine) return;
+  if (sharedEngine.raf) cancelAnimationFrame(sharedEngine.raf);
+  document.removeEventListener('visibilitychange', sharedEngine.onVisibility);
+  sharedEngine.cardGeometries.forEach(entry => {
+    entry.body.dispose();
+    entry.face.dispose();
+  });
+  sharedEngine.clampGeometries.forEach(geo => geo.dispose());
+  sharedEngine.strapTextures.forEach(entry => entry.texture.dispose());
+  sharedEngine.backTextures.forEach(entry => entry.texture.dispose());
+  sharedEngine.ringGeometry.dispose();
+  sharedEngine.eyeletGeometry.dispose();
   sharedEngine.grain.dispose();
+  sharedEngine.weave.dispose();
   sharedEngine.environment.dispose();
   sharedEngine.renderer.dispose();
   sharedEngine = null;
+};
+
+const scheduleSharedFrame = () => {
+  if (!sharedEngine || sharedEngine.raf || document.hidden) return;
+  if (!sharedEngine.instances.size) return;
+  let anyActive = false;
+  sharedEngine.instances.forEach(inst => {
+    if (inst.needsTick()) anyActive = true;
+  });
+  if (!anyActive) return;
+  sharedEngine.raf = requestAnimationFrame(runSharedFrame);
+};
+
+const runSharedFrame = now => {
+  if (!sharedEngine) return;
+  sharedEngine.raf = 0;
+  if (document.hidden) return;
+  const gl = sharedEngine.renderer.getContext();
+  if (!gl || gl.isContextLost()) return;
+  let anyActive = false;
+  sharedEngine.instances.forEach(inst => {
+    if (inst.tick(now)) anyActive = true;
+  });
+  if (anyActive) scheduleSharedFrame();
 };
 
 const acquireSharedEngine = () => {
@@ -728,7 +776,7 @@ const acquireSharedEngine = () => {
       renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: true,
-        powerPreference: 'high-performance'
+        powerPreference: 'default'
       });
     } catch {
       return null;
@@ -741,20 +789,59 @@ const acquireSharedEngine = () => {
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.toneMappingExposure = 1;
     renderer.setPixelRatio(1);
-    const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
     const environment = buildEnvironment(renderer);
     const grain = buildGrainTexture();
+    const weave = buildWeaveTexture();
+    const ringGeometry = new THREE.TorusGeometry(RING_RADIUS, RING_TUBE, 12, 40);
+    const eyeletGeometry = new THREE.TorusGeometry(EYELET_RADIUS, 0.0105, 10, 28);
+    const onVisibility = () => {
+      if (!document.hidden) {
+        sharedEngine?.instances.forEach(inst => inst.wake());
+        scheduleSharedFrame();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     sharedEngine = {
       renderer,
       anisotropy,
       environment,
       grain,
+      weave,
+      ringGeometry,
+      eyeletGeometry,
+      cardGeometries: new Map(),
+      clampGeometries: new Map(),
+      strapTextures: new Map(),
+      backTextures: new Map(),
+      instances: new Set(),
+      raf: 0,
       width: 0,
-      height: 0
+      height: 0,
+      onVisibility
     };
   }
   sharedRefCount += 1;
   return sharedEngine;
+};
+
+const getSharedCardGeometry = (engine, layoutKey, layout) => {
+  let cached = engine.cardGeometries.get(layoutKey);
+  if (!cached) {
+    cached = buildCardGeometry(layout);
+    engine.cardGeometries.set(layoutKey, cached);
+  }
+  return cached;
+};
+
+const getSharedClampGeometry = (engine, strapScale) => {
+  const key = strapScale.toFixed(3);
+  let cached = engine.clampGeometries.get(key);
+  if (!cached) {
+    cached = buildClampGeometry(strapScale);
+    engine.clampGeometries.set(key, cached);
+  }
+  return cached;
 };
 
 const releaseSharedEngine = () => {
@@ -791,7 +878,8 @@ const Lanyard = ({
   className = '',
   style
 }) => {
-  const nextSettings = {
+  const containerRef = useRef(null);
+  const settingsRef = useRef({
     frontImage,
     backImage,
     imageFit: imageFit === 'contain' ? 'contain' : 'cover',
@@ -812,15 +900,55 @@ const Lanyard = ({
     breeze,
     interactive,
     intro
-  };
-  const containerRef = useRef(null);
-  const settingsRef = useRef(nextSettings);
+  });
   const applyRef = useRef(null);
 
   useEffect(() => {
-    settingsRef.current = nextSettings;
+    settingsRef.current = {
+      frontImage,
+      backImage,
+      imageFit: imageFit === 'contain' ? 'contain' : 'cover',
+      cardColor,
+      orientation: orientation === 'landscape' ? 'landscape' : 'portrait',
+      finish,
+      cornerRadius,
+      size,
+      anchor,
+      strapLength,
+      strapImage,
+      strapColor,
+      strapWidth,
+      metal,
+      gravity,
+      damping,
+      elasticity,
+      breeze,
+      interactive,
+      intro
+    };
     applyRef.current?.();
-  });
+  }, [
+    frontImage,
+    backImage,
+    imageFit,
+    cardColor,
+    orientation,
+    finish,
+    cornerRadius,
+    size,
+    anchor,
+    strapLength,
+    strapImage,
+    strapColor,
+    strapWidth,
+    metal,
+    gravity,
+    damping,
+    elasticity,
+    breeze,
+    interactive,
+    intro
+  ]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -846,7 +974,7 @@ const Lanyard = ({
     container.appendChild(canvas);
     const ctx2d = canvas.getContext('2d');
 
-    const { renderer, anisotropy, environment, grain } = engine;
+    const { renderer, anisotropy, environment, grain, weave } = engine;
     const scene = new THREE.Scene();
     scene.environment = environment.texture;
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
@@ -856,17 +984,16 @@ const Lanyard = ({
     fillLight.position.set(3, -1, 4);
     scene.add(keyLight, fillLight);
 
-    const imageCache = new Map();
     const images = { front: null, back: null, strap: null };
     const frontCanvas = document.createElement('canvas');
-    const backCanvas = document.createElement('canvas');
-    const strapCanvas = document.createElement('canvas');
     const frontTexture = makeCanvasTexture(frontCanvas, anisotropy);
-    const backTexture = makeCanvasTexture(backCanvas, anisotropy);
-    const strapTexture = makeCanvasTexture(strapCanvas, anisotropy);
-    strapTexture.wrapS = THREE.ClampToEdgeWrapping;
-    strapTexture.wrapT = THREE.RepeatWrapping;
-    const weave = buildWeaveTexture();
+    const localBackCanvas = document.createElement('canvas');
+    const localBackTexture = makeCanvasTexture(localBackCanvas, anisotropy);
+    const localStrapCanvas = document.createElement('canvas');
+    const localStrapTexture = makeCanvasTexture(localStrapCanvas, anisotropy);
+    localStrapTexture.wrapS = THREE.ClampToEdgeWrapping;
+    localStrapTexture.wrapT = THREE.RepeatWrapping;
+
     const foilUniforms = {
       foilStrength: { value: 0 },
       foilAspect: { value: 1.4 },
@@ -884,24 +1011,28 @@ const Lanyard = ({
         .replace('#include <opaque_fragment>', `${FOIL_FRAGMENT_BODY}\n#include <opaque_fragment>`);
     };
 
+    const isHolo = settingsRef.current.finish === 'holographic';
     const frontMaterial = new THREE.MeshPhysicalMaterial({
       map: frontTexture,
       normalMap: grain,
-      normalScale: new THREE.Vector2(0.06, 0.06)
+      normalScale: new THREE.Vector2(0.05, 0.05)
     });
     const backMaterial = new THREE.MeshPhysicalMaterial({
-      map: backTexture,
+      map: localBackTexture,
       normalMap: grain,
-      normalScale: new THREE.Vector2(0.06, 0.06)
+      normalScale: new THREE.Vector2(0.05, 0.05)
     });
-    frontMaterial.onBeforeCompile = injectFoil;
-    backMaterial.onBeforeCompile = injectFoil;
+    // Only compile the expensive Voronoi holographic shader when actually used.
+    if (isHolo) {
+      frontMaterial.onBeforeCompile = injectFoil;
+      backMaterial.onBeforeCompile = injectFoil;
+    }
     const edgeMaterial = new THREE.MeshPhysicalMaterial();
     const metalMaterial = new THREE.MeshStandardMaterial({ metalness: 1 });
     const bandMaterial = new THREE.MeshPhysicalMaterial({
-      map: strapTexture,
+      map: localStrapTexture,
       normalMap: weave,
-      normalScale: new THREE.Vector2(0.7, 0.7),
+      normalScale: new THREE.Vector2(0.65, 0.65),
       roughness: 0.68,
       sheen: 1,
       sheenRoughness: 0.42,
@@ -913,7 +1044,7 @@ const Lanyard = ({
     const bodyMesh = new THREE.Mesh(undefined, edgeMaterial);
     const frontMesh = new THREE.Mesh(undefined, frontMaterial);
     const backMesh = new THREE.Mesh(undefined, backMaterial);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_RADIUS, RING_TUBE, 18, 72), metalMaterial);
+    const ring = new THREE.Mesh(engine.ringGeometry, metalMaterial);
     ring.rotation.y = Math.PI / 2 - 0.7;
     cardGroup.add(bodyMesh, frontMesh, backMesh, ring);
     scene.add(cardGroup);
@@ -924,9 +1055,9 @@ const Lanyard = ({
     scene.add(band);
 
     const clampGroup = new THREE.Group();
-    const clampMesh = new THREE.Mesh(buildClampGeometry(STRAP_WIDTH), metalMaterial);
+    const clampMesh = new THREE.Mesh(undefined, metalMaterial);
     clampMesh.position.y = EYELET_RADIUS + CLAMP_BODY / 2 - 0.004;
-    const eyelet = new THREE.Mesh(new THREE.TorusGeometry(EYELET_RADIUS, 0.0105, 14, 40), metalMaterial);
+    const eyelet = new THREE.Mesh(engine.eyeletGeometry, metalMaterial);
     clampGroup.add(clampMesh, eyelet);
     scene.add(clampGroup);
 
@@ -940,44 +1071,96 @@ const Lanyard = ({
     let applied = {};
     let strapScale = STRAP_WIDTH;
     let tileRatio = 2;
-    let raf = 0;
     let last = performance.now();
     let time = 0;
-    let visible = true;
+    let visible = false;
     let alive = true;
     let placed = false;
+    let dirty = true;
     let hovering = false;
     let press = null;
     let imageToken = 0;
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const lowPower =
+      window.innerWidth < 768 ||
+      (typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+
+    const getFaceWidth = () => (lowPower ? MOBILE_FACE_WIDTH : DESKTOP_FACE_WIDTH);
 
     const paintFaces = () => {
       const s = settingsRef.current;
       const color = parseColor(s.cardColor, [1, 1, 1]);
-      const width = FACE_WIDTH;
-      const height = Math.round((FACE_WIDTH * layout.height) / layout.width);
+      const width = getFaceWidth();
+      const height = Math.round((width * layout.height) / layout.width);
       if (frontCanvas.width !== width || frontCanvas.height !== height) {
         frontCanvas.width = width;
         frontCanvas.height = height;
-        backCanvas.width = width;
-        backCanvas.height = height;
-        frontTexture.dispose();
-        backTexture.dispose();
       }
       paintFace(frontCanvas, images.front, color, s.imageFit);
-      paintFace(backCanvas, images.back || images.front, color, s.imageFit);
       frontTexture.needsUpdate = true;
-      backTexture.needsUpdate = true;
-      start();
+
+      // Share identical back-face textures across all 4 cards (e.g. Datom logo).
+      const backUrl = s.backImage || s.frontImage;
+      const backKey = `${backUrl}|${s.cardColor}|${s.imageFit}|${width}x${height}`;
+      if (s.backImage && s.backImage !== s.frontImage) {
+        let sharedBack = engine.backTextures.get(backKey);
+        if (!sharedBack && images.back) {
+          const c = document.createElement('canvas');
+          c.width = width;
+          c.height = height;
+          paintFace(c, images.back, color, s.imageFit);
+          const tex = makeCanvasTexture(c, anisotropy);
+          tex.needsUpdate = true;
+          sharedBack = { texture: tex };
+          engine.backTextures.set(backKey, sharedBack);
+        }
+        if (sharedBack) {
+          backMaterial.map = sharedBack.texture;
+          backMaterial.needsUpdate = true;
+        }
+      } else {
+        if (localBackCanvas.width !== width || localBackCanvas.height !== height) {
+          localBackCanvas.width = width;
+          localBackCanvas.height = height;
+        }
+        paintFace(localBackCanvas, images.back || images.front, color, s.imageFit);
+        localBackTexture.needsUpdate = true;
+        backMaterial.map = localBackTexture;
+      }
+
+      dirty = true;
+      wake();
     };
 
     const repaintStrap = () => {
       const s = settingsRef.current;
-      tileRatio = paintStrap(strapCanvas, images.strap, parseColor(s.strapColor, [0.07, 0.07, 0.07]));
-      weave.repeat.set(2, 2 * tileRatio);
-      strapTexture.dispose();
-      strapTexture.needsUpdate = true;
-      start();
+      const strapKey = `${s.strapImage || ''}|${s.strapColor}`;
+      if (s.strapImage) {
+        let sharedStrap = engine.strapTextures.get(strapKey);
+        if (!sharedStrap && images.strap) {
+          const c = document.createElement('canvas');
+          const ratio = paintStrap(c, images.strap, parseColor(s.strapColor, [0.07, 0.07, 0.07]));
+          const tex = makeCanvasTexture(c, anisotropy);
+          tex.wrapS = THREE.ClampToEdgeWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.needsUpdate = true;
+          sharedStrap = { texture: tex, tileRatio: ratio };
+          engine.strapTextures.set(strapKey, sharedStrap);
+        }
+        if (sharedStrap) {
+          tileRatio = sharedStrap.tileRatio;
+          bandMaterial.map = sharedStrap.texture;
+          bandMaterial.needsUpdate = true;
+          dirty = true;
+          wake();
+          return;
+        }
+      }
+      tileRatio = paintStrap(localStrapCanvas, images.strap, parseColor(s.strapColor, [0.07, 0.07, 0.07]));
+      localStrapTexture.needsUpdate = true;
+      bandMaterial.map = localStrapTexture;
+      dirty = true;
+      wake();
     };
 
     const frameView = () => {
@@ -992,9 +1175,11 @@ const Lanyard = ({
       camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
-      foilUniforms.foilKey.value.set(-2.5, 4, 6).normalize().transformDirection(camera.matrixWorldInverse);
-      foilUniforms.foilFill.value.set(3, -1, 4).normalize().transformDirection(camera.matrixWorldInverse);
-      foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
+      if (isHolo) {
+        foilUniforms.foilKey.value.set(-2.5, 4, 6).normalize().transformDirection(camera.matrixWorldInverse);
+        foilUniforms.foilFill.value.set(3, -1, 4).normalize().transformDirection(camera.matrixWorldInverse);
+        foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
+      }
       const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
       const anchorY = viewHeight / 2 + 0.2;
       const cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
@@ -1010,13 +1195,10 @@ const Lanyard = ({
       const layoutKey = `${s.orientation}|${s.cornerRadius}`;
       if (layoutKey !== applied.layoutKey) {
         layout = cardLayout(s.orientation, s.cornerRadius);
-        const geometry = buildCardGeometry(layout);
-        bodyMesh.geometry.dispose();
-        frontMesh.geometry.dispose();
-        backMesh.geometry.dispose();
+        const geometry = getSharedCardGeometry(engine, layoutKey, layout);
         bodyMesh.geometry = geometry.body;
         frontMesh.geometry = geometry.face;
-        backMesh.geometry = geometry.face.clone();
+        backMesh.geometry = geometry.face;
         frontMesh.position.z = THICKNESS / 2 + BEVEL + 0.0006;
         backMesh.rotation.y = Math.PI;
         backMesh.position.z = -(THICKNESS / 2 + BEVEL + 0.0006);
@@ -1027,20 +1209,23 @@ const Lanyard = ({
       if (framingKey !== applied.framingKey) {
         frameView();
         if (!placed) {
-          placeHanging(sim, layout, s.intro && !reducedMotion);
+          placeHanging(sim, layout, s.intro && !reducedMotion && s.interactive);
+          if (!s.interactive) sim.calm = 1;
           placed = true;
         } else if (layoutKey !== applied.layoutKey) {
           placeHanging(sim, layout, false);
+          if (!s.interactive) sim.calm = 1;
         }
+        dirty = true;
       }
 
       const imageKey = `${s.frontImage}|${s.backImage}|${s.strapImage}`;
       if (imageKey !== applied.imageKey) {
         const token = ++imageToken;
         Promise.all([
-          loadImage(imageCache, s.frontImage),
-          loadImage(imageCache, s.backImage),
-          loadImage(imageCache, s.strapImage)
+          loadImage(s.frontImage),
+          loadImage(s.backImage),
+          loadImage(s.strapImage)
         ]).then(([front, back, strap]) => {
           if (!alive || token !== imageToken) return;
           images.front = front;
@@ -1048,26 +1233,29 @@ const Lanyard = ({
           images.strap = strap;
           paintFaces();
           repaintStrap();
+          if (visible) render();
         });
       }
       const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;
       if (faceKey !== applied.faceKey) paintFaces();
       if (s.strapColor !== applied.strapColor) repaintStrap();
 
-      const finish = FINISHES[s.finish] || FINISHES.glossy;
+      const finishLook = FINISHES[s.finish] || FINISHES.glossy;
       const card = parseColor(s.cardColor, [1, 1, 1]);
       [frontMaterial, backMaterial].forEach(material => {
-        material.roughness = finish.roughness;
-        material.metalness = finish.metalness;
-        material.clearcoat = finish.clearcoat;
-        material.clearcoatRoughness = finish.clearcoatRoughness;
-        material.anisotropy = finish.anisotropy;
+        material.roughness = finishLook.roughness;
+        material.metalness = finishLook.metalness;
+        material.clearcoat = finishLook.clearcoat;
+        material.clearcoatRoughness = finishLook.clearcoatRoughness;
+        material.anisotropy = finishLook.anisotropy;
       });
-      foilUniforms.foilStrength.value = finish.foil;
-      foilUniforms.foilAspect.value = layout.height / layout.width;
+      if (isHolo) {
+        foilUniforms.foilStrength.value = finishLook.foil;
+        foilUniforms.foilAspect.value = layout.height / layout.width;
+      }
       edgeMaterial.color.setRGB(card[0] * 0.92, card[1] * 0.92, card[2] * 0.92, THREE.SRGBColorSpace);
-      edgeMaterial.roughness = Math.min(finish.roughness, 0.35);
-      edgeMaterial.metalness = finish.metalness;
+      edgeMaterial.roughness = Math.min(finishLook.roughness, 0.35);
+      edgeMaterial.metalness = finishLook.metalness;
       edgeMaterial.clearcoat = 1;
       edgeMaterial.clearcoatRoughness = 0.08;
       const metalLook = METALS[s.metal] || METALS.silver;
@@ -1075,13 +1263,13 @@ const Lanyard = ({
       metalMaterial.roughness = metalLook.roughness;
       strapScale = STRAP_WIDTH * clamp(s.strapWidth, 0.4, 2);
       if (strapScale !== applied.strapScale) {
-        clampMesh.geometry.dispose();
-        clampMesh.geometry = buildClampGeometry(strapScale);
+        clampMesh.geometry = getSharedClampGeometry(engine, strapScale);
       }
       canvas.style.touchAction = s.interactive ? 'pan-y' : 'auto';
 
       applied = { layoutKey, framingKey, imageKey, faceKey, strapColor: s.strapColor, strapScale };
-      start();
+      dirty = true;
+      wake();
     };
 
     const points = Array.from({ length: SAMPLES }, () => new THREE.Vector3());
@@ -1164,7 +1352,7 @@ const Lanyard = ({
     };
 
     const render = () => {
-      if (!alive) return;
+      if (!alive || view.pixelWidth <= 1 || view.pixelHeight <= 1) return;
       const gl = renderer.getContext();
       if (!gl || gl.isContextLost()) return;
       cardGroup.position.copy(sim.body.position);
@@ -1195,16 +1383,20 @@ const Lanyard = ({
           canvas.height
         );
       }
+      dirty = false;
     };
 
     const physics = () => {
       const s = settingsRef.current;
-      const gravity = 40 * clamp(s.gravity, 0, 3);
-      const weight = Math.max(gravity, 20);
+      const gravityVal = 40 * clamp(s.gravity, 0, 3);
+      const weight = Math.max(gravityVal, 20);
       const springy = clamp(s.elasticity, 0, 1);
       const settle = clamp(s.damping, 0, 1);
+      // Only let breeze continuously drive interactive (active) cards so side
+      // cards settle to rest and consume 0 CPU/GPU per frame.
+      const effectiveBreeze = reducedMotion || !s.interactive ? 0 : clamp(s.breeze, 0, 1);
       return {
-        gravity,
+        gravity: gravityVal,
         hold: weight * mix(2.2, 5.5, springy),
         stiffness: weight * 10 * JOINTS,
         spring: weight * mix(0.1, 0.4, springy) * JOINTS,
@@ -1220,34 +1412,54 @@ const Lanyard = ({
         twistDamping: 3,
         grip: 40,
         gripDamping: 6,
-        breeze: reducedMotion ? 0 : clamp(s.breeze, 0, 1)
+        breeze: effectiveBreeze
       };
     };
 
-    const tick = now => {
-      raf = 0;
-      if (!alive) return;
-      const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
-      last = now;
-      time += dt;
-      const current = physics();
-      stepSimulation(sim, dt, current, time);
-      const body = sim.body;
-      if (!Number.isFinite(body.position.x + body.position.y + body.position.z + body.quaternion.w)) {
-        sim.grab = null;
-        placeHanging(sim, layout, false);
+    const isResting = current =>
+      !dirty && sim.calm > 0.8 && !sim.grab && current.breeze === 0;
+
+    let lastRenderAt = 0;
+    const controller = {
+      needsTick: () => visible && alive && (!isResting(physics()) || dirty),
+      wake: () => {
+        sim.calm = 0;
+        last = performance.now();
+        lastRenderAt = 0;
+      },
+      tick: now => {
+        if (!alive || !visible) return false;
+        const current = physics();
+        if (isResting(current)) return false;
+        // When only ambient breeze is moving the card, 30fps looks smooth
+        // while cutting GPU ReadPixels readbacks and CPU physics cost in half.
+        // Dragging, flipping, and settling always run at full display rate.
+        const energy =
+          sim.body.velocity.lengthSq() + sim.body.angular.lengthSq() * 0.3;
+        const ambientOnly = !sim.grab && !dirty && energy < 0.08 && current.breeze > 0;
+        if (ambientOnly && now - lastRenderAt < 33) return true;
+        const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
+        last = now;
+        lastRenderAt = now;
+        time += dt;
+        stepSimulation(sim, dt, current, time);
+        const body = sim.body;
+        if (!Number.isFinite(body.position.x + body.position.y + body.position.z + body.quaternion.w)) {
+          sim.grab = null;
+          placeHanging(sim, layout, false);
+        }
+        render();
+        return !isResting(current);
       }
-      render();
-      const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
-      if (visible && !resting) raf = requestAnimationFrame(tick);
     };
 
-    const start = () => {
-      if (raf || !visible || !alive) return;
-      sim.calm = 0;
-      last = performance.now();
-      raf = requestAnimationFrame(tick);
+    const wake = () => {
+      if (!alive || !visible) return;
+      if (settingsRef.current.interactive) controller.wake();
+      scheduleSharedFrame();
     };
+
+    engine.instances.add(controller);
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
@@ -1299,7 +1511,7 @@ const Lanyard = ({
       canvas.setPointerCapture?.(event.pointerId);
       setCursor('grabbing');
       event.preventDefault();
-      start();
+      wake();
     };
 
     const onPointerMove = event => {
@@ -1308,7 +1520,7 @@ const Lanyard = ({
       if (sim.grab) {
         if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) press = null;
         raycaster.ray.at(sim.grab.reach, sim.grab.target);
-        start();
+        wake();
         return;
       }
       if (event.pointerType === 'touch') return;
@@ -1323,7 +1535,7 @@ const Lanyard = ({
       press = null;
       canvas.releasePointerCapture?.(event.pointerId);
       setCursor(hovering && event.pointerType !== 'touch' ? 'grab' : '');
-      start();
+      wake();
     };
 
     const onTouchStart = event => {
@@ -1340,7 +1552,8 @@ const Lanyard = ({
     canvas.addEventListener('touchstart', onTouchStart, { passive: false });
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const maxDpr = lowPower ? 1 : settingsRef.current.interactive ? 1.5 : 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
       view.pixelWidth = Math.max(1, Math.round(view.width * dpr));
@@ -1350,40 +1563,41 @@ const Lanyard = ({
         canvas.height = view.pixelHeight;
       }
       apply();
-      render();
+      if (visible) render();
     };
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) start();
-    });
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) {
+          if (dirty) render();
+          wake();
+        }
+      },
+      { rootMargin: '120px' }
+    );
     intersectionObserver.observe(container);
-    const onVisibility = () => {
-      if (!document.hidden) start();
-    };
-    document.addEventListener('visibilitychange', onVisibility);
 
     applyRef.current = apply;
     resize();
 
     return () => {
       alive = false;
-      cancelAnimationFrame(raf);
+      engine.instances.delete(controller);
       applyRef.current = null;
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      document.removeEventListener('visibilitychange', onVisibility);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('pointerup', onPointerUp);
       canvas.removeEventListener('pointercancel', onPointerUp);
       canvas.removeEventListener('lostpointercapture', onPointerUp);
       canvas.removeEventListener('touchstart', onTouchStart);
-      [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
+      bandGeometry.dispose();
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
-      [frontTexture, backTexture, strapTexture, weave].forEach(texture => texture.dispose());
+      [frontTexture, localBackTexture, localStrapTexture].forEach(texture => texture.dispose());
       releaseSharedEngine();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };

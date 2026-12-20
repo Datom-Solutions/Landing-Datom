@@ -1,6 +1,6 @@
 import { renderToString } from "react-dom/server";
 import App from "./App.jsx";
-import { PAGE_META } from "./data/pageMeta";
+import { PAGE_META, PAGE_META_AR } from "./data/pageMeta";
 
 import Home from "./pages/Home/Home.jsx";
 import Approach from "./pages/Approach/Approach.jsx";
@@ -24,11 +24,14 @@ const PAGES = {
   "/404": NotFound,
 };
 
-export function render(path) {
+export function render(path, lang = "en") {
   // Suspense is unnecessary during SSR because every page is imported eagerly.
   const html = renderToString(
-    <App initialPath={path} ssrPages={PAGES} />
+    <App initialPath={path} initialLang={lang} ssrPages={PAGES} />
   );
 
-  return { html, meta: PAGE_META[path] || {} };
+  return {
+    html,
+    meta: (lang === "ar" ? PAGE_META_AR : PAGE_META)[path] || {},
+  };
 }

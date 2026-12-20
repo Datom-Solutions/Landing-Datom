@@ -4,6 +4,7 @@ import { gsap } from "../../animations/gsapConfig";
 import { useLanguage } from "../../hooks/useLanguage";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { usePinSidebar } from "../../hooks/usePinSidebar";
 import { Link } from "../../router/Router";
 import "./Capabilities.css";
 
@@ -45,12 +46,14 @@ const CONTENT = {
 };
 
 export function Capabilities() {
-  const { lang } = useLanguage();
+  const { lang, dir } = useLanguage();
   const copy = CONTENT[lang] ?? CONTENT.en;
   const [active, setActive] = useState(0);
   const stageRef = useRef(null);
+  const detailRef = useRef(null);
   const reducedMotion = useReducedMotion();
   const current = copy.items[active];
+  usePinSidebar(detailRef, stageRef, { minWidth: 1024, start: 112 });
 
   usePageMeta({ title: `${copy.kicker} — Datom`, description: copy.lead });
 
@@ -74,7 +77,6 @@ export function Capabilities() {
   return (
     <div className="cap-page">
       <header className="eco-intro site-wrap">
-        <span className="eco-intro__kicker font-mono">{copy.kicker}</span>
         <h1 className="eco-intro__title font-display">{copy.title}</h1>
         <p className="eco-intro__lead">{copy.lead}</p>
       </header>
@@ -106,7 +108,7 @@ export function Capabilities() {
           ))}
         </ul>
 
-        <div className="eco-detail" aria-live="polite">
+        <div ref={detailRef} className="eco-detail" aria-live="polite">
           <span className="eco-detail__label font-mono">{current.label}</span>
           <h2 className="eco-detail__title font-display">{current.title}</h2>
           <p className="eco-detail__body">{current.body}</p>
@@ -118,7 +120,7 @@ export function Capabilities() {
         <h2 className="font-display">{copy.cta.title}</h2>
         <p>{copy.cta.body}</p>
         <Link to={copy.cta.href} className="eco-closing__cta">
-          {copy.cta.label} <span aria-hidden="true">→</span>
+          {copy.cta.label} <span aria-hidden="true">{dir === "rtl" ? "←" : "→"}</span>
         </Link>
       </section>
     </div>

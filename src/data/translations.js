@@ -82,7 +82,6 @@ export const translations = {
   },
 
   // Positioning Section (The Datom Thesis)
-  pos_eyebrow: { en: "THE DATOM THESIS // STRATEGIC ENGINEERING", ar: "رؤية داتوم // هندسة استراتيجية حقيقية" },
   pos_h: { en: "We build more than websites. We build the digital foundation your business grows on.", ar: "مش مجرد بنبيع مواقع؛ بنبني البنية التحتية الرقمية لنمو شركتك." },
   pos_sub: {
     en: "Datom works as your technology partner, pairing engineering discipline with business sense, modern design and reliability that lasts.",
@@ -248,8 +247,8 @@ export const translations = {
   // Contact
   con_h: { en: "Initiate Your Build", ar: "ابدأ مشروعك معانا" },
   con_p: {
-    en: "Configure your requirement below. We construct an encoded WhatsApp draft for a UI design preview instantly. You review it before sending.",
-    ar: "حدّد متطلباتك تحت، وهنجهّزلك فوراً مسودة رسالة واتساب لطلب معاينة تصميم واجهة. بتراجعها بنفسك قبل ما تبعتها.",
+    en: "Bring us the problem you want to solve. We will turn the first conversation into a clear direction for your product.",
+    ar: "هاتلنا المشكلة اللي عايز تحلها، وهنحوّل أول مكالمة لاتجاه واضح لمنتجك.",
   },
   f_name: { en: "Your Business or Company Name", ar: "اسم شركتك أو مشروعك" },
   f_need: { en: "System Scope Required", ar: "نوع المشروع المطلوب" },
@@ -308,8 +307,6 @@ export const translations = {
   nav_menu_title: { en: "Explore Datom", ar: "تصفح داتوم" },
 
   // ── v2 redesign copy ──
-  pos_v2_eyebrow: { en: "01 / THE DATOM THESIS", ar: "٠١ / رؤية داتوم" },
-  cap_eyebrow: { en: "02 / CAPABILITIES", ar: "٠٢ / قدراتنا" },
   cap_h: {
     en: "One team for the whole stack.",
     ar: "هندسة لكل أجزاء شغلك.",
@@ -349,7 +346,6 @@ export const translations = {
     ar: "متابعة مستمرة، وتحديثات أمان، وتعديلات بسيطة في الميزات تحت اتفاق مكتوب وواضح؛ أما الميزات الكبيرة فبيتم تسعيرها بشكل منفصل.",
   },
 
-  sol_eyebrow: { en: "03 / SOLUTIONS", ar: "٠٣ / حلولنا" },
   sol_h: { en: "Less friction. More flow.", ar: "من التعقيد إلى التدفق." },
   sol_before: { en: "Before", ar: "الوضع التقليدي" },
   sol_after: { en: "With Datom", ar: "مع داتوم" },
@@ -360,20 +356,16 @@ export const translations = {
   sol_p4_from: { en: "Scattered Data & Manual Reporting", ar: "بيانات مشتتة وتقارير يدوية" },
   sol_p4_to: { en: "Live Dashboards & One Source of Truth", ar: "لوحات حية ومصدر بيانات واحد" },
 
-  work_eyebrow: { en: "05 / SELECTED WORK", ar: "٠٥ / أعمال مختارة" },
   work_h2: { en: "Systems we've shipped.", ar: "أعمال نفّذناها." },
   work_sub2: {
     en: "Real products we built, shared with permission from the people who own them.",
     ar: "أنظمة حقيقية بنيناها، معروضة بإذن أصحابها.",
   },
 
-  proc_eyebrow: { en: "04 / PROCESS", ar: "٠٤ / المنهجية" },
   proc_h2: { en: "From first preview to production.", ar: "طريق واضح من المعاينة للإنتاج." },
 
-  why_eyebrow: { en: "05 / WHY DATOM", ar: "٠٥ / ليه داتوم" },
   why_h: { en: "A technology partner, not a vendor.", ar: "شريك تقني، مش مجرد مورّد." },
 
-  eng_eyebrow: { en: "06 / ENGAGEMENT", ar: "٠٦ / التعاقد" },
   eng_h: { en: "Two ways to work together.", ar: "طريقتين للعمل مع بعض." },
   eng_sub: {
     en: "Take full handover when we're done, or keep us as your engineering team.",
@@ -386,7 +378,6 @@ export const translations = {
   },
   team_lanyard_hint: { en: "DRAG · CLICK TO FLIP", ar: "اسحب · اضغط للقلب" },
 
-  con_eyebrow: { en: "07 / START", ar: "٠٧ / ابدأ" },
   con_h2: { en: "Let's design your preview.", ar: "خلّينا نصمّم معاينتك." },
 
   visual_preview: { en: "PREVIEW ENVIRONMENT", ar: "بيئة المعاينة" },

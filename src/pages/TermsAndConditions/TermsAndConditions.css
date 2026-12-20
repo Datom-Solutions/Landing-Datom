@@ -17,12 +17,6 @@
   margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
 }
 
-.terms-header__kicker {
-  font-size: 0.7rem;
-  letter-spacing: 0.02em;
-  color: #1d66eb;
-}
-
 .terms-header__title {
   font-size: clamp(2.2rem, 5vw, 4rem);
   font-weight: 600;
@@ -47,7 +41,7 @@
   margin-bottom: clamp(2rem, 5vh, 3.5rem);
   padding: 0.9rem 1rem;
   border: 1px solid #d6dfeb;
-  border-inline-start: 3px solid #1d66eb;
+  border-inline-start: 1px solid #d6dfeb;
   border-radius: 8px;
   background: #eef4fc;
   font-size: 0.86rem;

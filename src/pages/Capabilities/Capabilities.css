@@ -16,12 +16,6 @@
   padding-block: clamp(7rem, 16vh, 11rem) clamp(2.5rem, 6vh, 4rem);
 }
 
-.eco-intro__kicker {
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
-  color: #6ea9fb;
-}
-
 .eco-intro__title {
   max-width: 15ch;
   font-size: clamp(2.6rem, 7vw, 6rem);
@@ -67,8 +61,6 @@
 
   .eco-detail {
     grid-area: detail;
-    position: sticky;
-    top: 7rem;
   }
 }
 

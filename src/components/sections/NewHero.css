@@ -35,15 +35,16 @@
   pointer-events: none;
   background:
     radial-gradient(
-      58% 46% at 50% 44%,
-      rgba(0, 0, 0, 0.6) 0%,
-      rgba(0, 0, 0, 0) 72%
+      68% 54% at 50% 48%,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.24) 68%,
+      rgba(0, 0, 0, 0) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(0, 0, 0, 0.34) 0%,
-      rgba(0, 0, 0, 0) 32%,
-      rgba(0, 0, 0, 0.52) 100%
+      rgba(0, 0, 0, 0.42) 0%,
+      rgba(0, 0, 0, 0.14) 36%,
+      rgba(0, 0, 0, 0.72) 100%
     );
 }
 
@@ -65,35 +66,33 @@
   }
 }
 
+/* Above-the-fold text stays painted from the first frame: only transform
+   moves, so LCP is not delayed by opacity or blur. */
 .new-hero__copy > * {
   animation: hero-copy-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .new-hero__copy > *:nth-child(1) {
-  animation-delay: 0.8s;
+  animation-delay: 0.15s;
 }
 
 .new-hero__copy > *:nth-child(2) {
-  animation-delay: 1s;
+  animation-delay: 0.25s;
 }
 
 .new-hero__copy > *:nth-child(3) {
-  animation-delay: 1.2s;
+  animation-delay: 0.35s;
 }
 
 .new-hero__copy > *:nth-child(4) {
-  animation-delay: 1.4s;
+  animation-delay: 0.45s;
 }
 
 @keyframes hero-copy-in {
   from {
-    opacity: 0;
-    filter: blur(18px);
     transform: translateY(22px);
   }
   to {
-    opacity: 1;
-    filter: blur(0);
     transform: translateY(0);
   }
 }
@@ -132,36 +131,6 @@
   min-width: 0;
   margin-inline: auto;
   text-align: center;
-}
-
-/* ── Mono Telemetry Eyebrow ── */
-
-.new-hero__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: clamp(0.75rem, 1.5vh, 1.15rem);
-  padding: 0.28rem 0.65rem;
-  border-radius: var(--radius-xs, 2px);
-  background: rgba(59, 134, 247, 0.1);
-  border: 1px solid rgba(168, 201, 255, 0.2);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--blue-300, #a8c9ff);
-}
-
-.new-hero__eyebrow-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  background: var(--blue-500, #3b86f7);
-  flex-shrink: 0;
-}
-
-[dir="rtl"] .new-hero__eyebrow {
-  letter-spacing: 0;
 }
 
 /* ── Tech Display Title (Zero Shadows) ── */
@@ -208,7 +177,7 @@
 .new-hero__line--second {
   min-height: 1.1em;
   margin-top: 0.08em;
-  font-family: "Space Grotesk", var(--font-display);
+  font-family: var(--font-display);
   font-size: 0.78em;
   font-weight: 500;
   letter-spacing: 0.015em;
@@ -238,7 +207,7 @@
   font-size: clamp(0.95rem, 1.15vw, 1.08rem);
   font-weight: 400;
   line-height: 1.7;
-  color: #b9c9de;
+  color: #dbe4f0;
   letter-spacing: 0;
 }
 
@@ -276,7 +245,7 @@
   font-size: 0.58rem;
   font-weight: 400;
   letter-spacing: 0.02em;
-  color: #7f93ad;
+  color: #b9c9de;
   line-height: 1.35;
 }
 
@@ -545,8 +514,8 @@
   }
 
   .new-hero .hero__content {
-    padding-top: clamp(5rem, 16vh, 7rem);
-    padding-bottom: clamp(1.5rem, 5vh, 2.5rem);
+    padding-top: clamp(4.75rem, 11vh, 6.25rem);
+    padding-bottom: clamp(4.5rem, 12vh, 7rem);
     padding-inline: 1.25rem;
   }
 
@@ -565,8 +534,10 @@
   }
 
   .new-hero__proof {
-    margin-top: 0.9rem;
-    padding: 0.6rem 0.8rem;
+    margin-top: 1rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.48);
   }
 
   .new-hero__proof-value {

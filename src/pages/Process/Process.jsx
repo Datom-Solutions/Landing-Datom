@@ -52,7 +52,7 @@ const CONTENT = {
 };
 
 export function Process() {
-  const { lang } = useLanguage();
+  const { lang, dir } = useLanguage();
   const copy = CONTENT[lang] ?? CONTENT.en;
   const [active, setActive] = useState(0);
   const rootRef = useRef(null);
@@ -117,7 +117,6 @@ export function Process() {
   return (
     <div ref={rootRef} className="journey">
       <header className="journey__intro site-wrap">
-        <span className="journey__kicker font-mono">{copy.kicker}</span>
         <h1 className="journey__title font-display">{copy.title}</h1>
         <p className="journey__lead">{copy.lead}</p>
       </header>
@@ -157,7 +156,7 @@ export function Process() {
         <h2 className="font-display">{copy.closing.title}</h2>
         <p>{copy.closing.body}</p>
         <Link to={copy.closing.href} className="journey__cta">
-          {copy.closing.cta} <span aria-hidden="true">→</span>
+          {copy.closing.cta} <span aria-hidden="true">{dir === "rtl" ? "←" : "→"}</span>
         </Link>
       </section>
     </div>

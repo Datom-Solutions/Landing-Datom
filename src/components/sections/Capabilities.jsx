@@ -1,517 +1,311 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import { gsap, ANIMATION_TOKENS } from "../../animations/gsapConfig";
+import { gsap, ScrollTrigger, ANIMATION_TOKENS } from "../../animations/gsapConfig";
 import { useLanguage } from "../../hooks/useLanguage";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { BlurInText } from "../ui/BlurInText";
 import "./Capabilities.css";
 
-/* ─────────────────────────────────────────────────────────────
-   Besposke HTML/CSS Interface Mockup Sub-Components
-   Pure CSS/HTML, high performance, zero external image latency,
-   fully accessible with aria-hidden="true".
-   ───────────────────────────────────────────────────────────── */
-
-function ErpCrmMockup() {
-  const { lang } = useLanguage();
-  const isAr = lang === "ar";
-  return (
-    <div className="cap-mockup cap-mockup--erp" aria-hidden="true">
-      {/* Top Bar */}
-      <div className="cap-mockup__bar">
-        <div className="cap-mockup__dots">
-          <span className="dot dot--red" />
-          <span className="dot dot--yellow" />
-          <span className="dot dot--green" />
-        </div>
-        <div className="cap-mockup__title-bar font-mono">
-          <span>erp.datom.network/dispatch</span>
-        </div>
-        <div className="cap-mockup__badge font-mono">
-          <span className="pulse-dot" />
-          <span>{isAr ? "نظام تشغيل حي" : "LIVE OPS"}</span>
-        </div>
-      </div>
-
-      {/* Metric Cards Row */}
-      <div className="cap-erp__metrics">
-        <div className="cap-erp__metric">
-          <span className="cap-erp__metric-label font-mono">{isAr ? "الطلبات النشطة" : "ACTIVE ORDERS"}</span>
-          <span className="cap-erp__metric-val font-display">1,482</span>
-          <span className="cap-erp__metric-trend font-mono">↑ +14.2%</span>
-        </div>
-        <div className="cap-erp__metric">
-          <span className="cap-erp__metric-label font-mono">{isAr ? "وقت الاستجابة" : "DISPATCH LATENCY"}</span>
-          <span className="cap-erp__metric-val font-display">1.8s</span>
-          <span className="cap-erp__metric-trend font-mono">99.9%</span>
-        </div>
-        <div className="cap-erp__metric cap-erp__metric--hide-mobile">
-          <span className="cap-erp__metric-label font-mono">{isAr ? "حالة الأسطول" : "FLEET STATUS"}</span>
-          <span className="cap-erp__metric-val font-display">98.4%</span>
-          <span className="cap-erp__metric-tag font-mono">{isAr ? "يعمل بكفاءة" : "OPTIMAL"}</span>
-        </div>
-      </div>
-
-      {/* Operational Table */}
-      <div className="cap-erp__table-wrap">
-        <div className="cap-erp__table-header font-mono">
-          <span>{isAr ? "المعرّف" : "REF ID"}</span>
-          <span>{isAr ? "العميل / الوجهة" : "CLIENT / ROUTE"}</span>
-          <span>{isAr ? "الحالة" : "STATUS"}</span>
-          <span>{isAr ? "التوقيت" : "TIME"}</span>
-        </div>
-        <div className="cap-erp__table-rows">
-          <div className="cap-erp__table-row font-mono">
-            <span className="cap-erp__ref">#DX-802</span>
-            <span className="cap-erp__dest">{isAr ? "الإسكندرية — شاحنة 04" : "Alex Fleet · Unit 04"}</span>
-            <span className="cap-erp__status cap-erp__status--success">
-              {isAr ? "مكتمل" : "DISPATCHED"}
-            </span>
-            <span className="cap-erp__time">14:02:11</span>
-          </div>
-          <div className="cap-erp__table-row font-mono">
-            <span className="cap-erp__ref">#DX-803</span>
-            <span className="cap-erp__dest">{isAr ? "القاهرة — مركز لوجستي" : "Cairo Hub · Routing"}</span>
-            <span className="cap-erp__status cap-erp__status--active">
-              {isAr ? "جاري التجهيز" : "PROCESSING"}
-            </span>
-            <span className="cap-erp__time">14:02:45</span>
-          </div>
-          <div className="cap-erp__table-row font-mono">
-            <span className="cap-erp__ref">#DX-804</span>
-            <span className="cap-erp__dest">{isAr ? "الساحل — حجز سريع" : "Coastline · Express"}</span>
-            <span className="cap-erp__status cap-erp__status--queued">
-              {isAr ? "في الانتظار" : "QUEUED"}
-            </span>
-            <span className="cap-erp__time">14:03:02</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function WebMobileMockup() {
-  const { lang } = useLanguage();
-  const isAr = lang === "ar";
-  return (
-    <div className="cap-mockup cap-mockup--dual" aria-hidden="true">
-      {/* Desktop Browser Mockup */}
-      <div className="cap-dual__desktop">
-        <div className="cap-mockup__bar">
-          <div className="cap-mockup__dots">
-            <span className="dot dot--red" />
-            <span className="dot dot--yellow" />
-            <span className="dot dot--green" />
-          </div>
-          <div className="cap-mockup__title-bar font-mono">
-            <span>app.standard.eg</span>
-          </div>
-        </div>
-        <div className="cap-dual__desktop-body">
-          <div className="cap-dual__nav">
-            <div className="cap-dual__logo-mock" />
-            <div className="cap-dual__nav-links">
-              <span />
-              <span />
-              <span />
-            </div>
-          </div>
-          <div className="cap-dual__hero-mock">
-            <div className="cap-dual__heading-line" />
-            <div className="cap-dual__sub-line" />
-            <div className="cap-dual__cta-mock">
-              <span>{isAr ? "طلب فوري" : "Configure Quote"}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Overlapping Mobile Phone Mockup */}
-      <div className="cap-dual__mobile">
-        <div className="cap-mobile__notch">
-          <span className="cap-mobile__speaker" />
-          <span className="cap-mobile__lens" />
-        </div>
-        <div className="cap-mobile__screen">
-          <div className="cap-mobile__header">
-            <span className="cap-mobile__time font-mono">09:41</span>
-            <span className="cap-mobile__battery font-mono">100%</span>
-          </div>
-          <div className="cap-mobile__card">
-            <span className="cap-mobile__badge font-mono">{isAr ? "تطبيق مخصص" : "BESPOKE APP"}</span>
-            <h5 className="font-display">{isAr ? "تجربة مستخدم فورية" : "Sub-second UX"}</h5>
-            <div className="cap-mobile__bar-fill">
-              <span style={{ width: "88%" }} />
-            </div>
-          </div>
-          <div className="cap-mobile__tabbar">
-            <span className="active" />
-            <span />
-            <span />
-            <span />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function EcommerceMockup() {
-  const { lang } = useLanguage();
-  const isAr = lang === "ar";
-  return (
-    <div className="cap-mockup cap-mockup--ecom" aria-hidden="true">
-      <div className="cap-mockup__bar">
-        <div className="cap-mockup__dots">
-          <span className="dot dot--red" />
-          <span className="dot dot--yellow" />
-          <span className="dot dot--green" />
-        </div>
-        <span className="cap-mockup__title-bar font-mono">store.varna.com/cart</span>
-        <span className="cap-ecom__badge font-mono">0.32s SPEED</span>
-      </div>
-
-      <div className="cap-ecom__content">
-        <div className="cap-ecom__product-card">
-          <div className="cap-ecom__product-img">
-            <div className="cap-ecom__shoe-silhouette" />
-            <span className="cap-ecom__tag font-mono">{isAr ? "جديد" : "FLAGSHIP"}</span>
-          </div>
-          <div className="cap-ecom__product-info">
-            <span className="cap-ecom__cat font-mono">{isAr ? "أحذية حصرية" : "PREMIUM FOOTWEAR"}</span>
-            <h5 className="font-display">{isAr ? "فارنا كوتور — أسود إيطالي" : "Varna Noir Edition"}</h5>
-            <div className="cap-ecom__pricing font-mono">
-              <span className="cap-ecom__price">EGP 2,450</span>
-              <span className="cap-ecom__stock">● {isAr ? "متوفر للشحن" : "In Stock"}</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="cap-ecom__checkout-panel font-mono">
-          <div className="cap-ecom__summary-line">
-            <span>{isAr ? "بوابة الدفع" : "GATEWAY"}</span>
-            <span className="cap-ecom__highlight">INSTAPAY / CARD</span>
-          </div>
-          <div className="cap-ecom__summary-line">
-            <span>{isAr ? "معدل التحويل" : "CONVERSION RATE"}</span>
-            <span className="cap-ecom__highlight">4.8% (HIGH)</span>
-          </div>
-          <button type="button" tabIndex={-1} className="cap-ecom__btn">
-            {isAr ? "إتمام الشراء السريع ↗" : "Instant Checkout ↗"}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function AiAutomationMockup() {
-  const { lang } = useLanguage();
-  const isAr = lang === "ar";
-  return (
-    <div className="cap-mockup cap-mockup--ai" aria-hidden="true">
-      <div className="cap-mockup__bar">
-        <div className="cap-mockup__dots">
-          <span className="dot dot--red" />
-          <span className="dot dot--yellow" />
-          <span className="dot dot--green" />
-        </div>
-        <span className="cap-mockup__title-bar font-mono">agent.datom.ai/pipeline</span>
-        <span className="cap-ai__status font-mono">
-          <span className="pulse-dot pulse-dot--sky" />
-          {isAr ? "المحرك نشط" : "PIPELINE RUNNING"}
-        </span>
-      </div>
-
-      <div className="cap-ai__chat">
-        {/* User prompt */}
-        <div className="cap-ai__bubble cap-ai__bubble--user">
-          <span className="cap-ai__bubble-author font-mono">{isAr ? "العميل" : "CLIENT"}</span>
-          <p>{isAr ? "عايز أحجز ميعاد استشارة يوم التلات الساعة ٤ العصر." : "Book an alignment meeting for Tuesday at 4:00 PM."}</p>
-        </div>
-
-        {/* AI Action */}
-        <div className="cap-ai__bubble cap-ai__bubble--agent">
-          <div className="cap-ai__bubble-head">
-            <span className="cap-ai__bubble-author font-mono">{isAr ? "وكيل داتوم الذكي" : "DATOM AI AGENT"}</span>
-            <span className="cap-ai__latency font-mono">140ms</span>
-          </div>
-          <p>
-            {isAr
-              ? "تم التحقق من المواعيد المتاحة وتأكيد الحجز. تم إرسال رسالة واتساب للعميل وتحديث جدول المهام في الـ CRM تلقائياً."
-              : "Slot confirmed. Calendar synchronized, WhatsApp confirmation dispatched, and CRM record updated."}
-          </p>
-        </div>
-
-        {/* Automation Event Chain */}
-        <div className="cap-ai__event-chain font-mono">
-          <div className="cap-ai__event">
-            <span className="cap-ai__event-icon">✓</span>
-            <span>{isAr ? "ربط الـ Webhook مع قاعدة البيانات" : "Webhook Trigger -> Postgres Sync"}</span>
-          </div>
-          <div className="cap-ai__event">
-            <span className="cap-ai__event-icon">✓</span>
-            <span>{isAr ? "إرسال إشعار WhatsApp عبر API" : "WhatsApp Cloud API Notification (Delivered)"}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function CloudApiMockup() {
-  return (
-    <div className="cap-mockup cap-mockup--cloud" aria-hidden="true">
-      <div className="cap-mockup__bar">
-        <div className="cap-mockup__dots">
-          <span className="dot dot--red" />
-          <span className="dot dot--yellow" />
-          <span className="dot dot--green" />
-        </div>
-        <span className="cap-mockup__title-bar font-mono">edge.infrastructure.log</span>
-        <span className="cap-cloud__latency-pill font-mono">18ms AVG</span>
-      </div>
-
-      <div className="cap-cloud__body font-mono">
-        <div className="cap-cloud__json">
-          <span className="cap-cloud__key">"region_edge"</span>: <span className="cap-cloud__val">"EG-ALEX-01"</span>,<br />
-          <span className="cap-cloud__key">"cdn_delivery"</span>: <span className="cap-cloud__val">"Cloudflare Workers"</span>,<br />
-          <span className="cap-cloud__key">"ssl_transport"</span>: <span className="cap-cloud__val">"TLS 1.3 / ChaCha20"</span>,<br />
-          <span className="cap-cloud__key">"cache_hit_ratio"</span>: <span className="cap-cloud__num">0.968</span>,<br />
-          <span className="cap-cloud__key">"sovereignty"</span>: <span className="cap-cloud__bool">true</span>
-        </div>
-
-        <div className="cap-cloud__nodes">
-          <div className="cap-cloud__node">
-            <span className="pulse-dot pulse-dot--green" />
-            <span>ALEXANDRIA</span>
-            <span className="cap-cloud__ms">12ms</span>
-          </div>
-          <div className="cap-cloud__node">
-            <span className="pulse-dot pulse-dot--green" />
-            <span>CAIRO</span>
-            <span className="cap-cloud__ms">18ms</span>
-          </div>
-          <div className="cap-cloud__node">
-            <span className="pulse-dot pulse-dot--green" />
-            <span>FRANKFURT</span>
-            <span className="cap-cloud__ms">46ms</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContinuousEngineeringMockup() {
-  const { lang } = useLanguage();
-  const isAr = lang === "ar";
-  return (
-    <div className="cap-mockup cap-mockup--sla" aria-hidden="true">
-      <div className="cap-mockup__bar">
-        <div className="cap-mockup__dots">
-          <span className="dot dot--red" />
-          <span className="dot dot--yellow" />
-          <span className="dot dot--green" />
-        </div>
-        <span className="cap-mockup__title-bar font-mono">sla.monitoring.datom</span>
-        <span className="cap-sla__uptime-badge font-mono">99.98% SLA</span>
-      </div>
-
-      <div className="cap-sla__body">
-        <div className="cap-sla__uptime-row">
-          <div className="cap-sla__uptime-header font-mono">
-            <span>{isAr ? "استقرار النظام خلال ٩٠ يوماً" : "90-Day Continuous Health"}</span>
-            <span className="cap-sla__uptime-num">100% OPERATIONAL</span>
-          </div>
-          {/* Uptime bars grid */}
-          <div className="cap-sla__bars" aria-hidden="true">
-            {Array.from({ length: 32 }).map((_, i) => (
-              <span key={i} className="cap-sla__bar" />
-            ))}
-          </div>
-        </div>
-
-        <div className="cap-sla__cards">
-          <div className="cap-sla__card">
-            <span className="cap-sla__card-label font-mono">{isAr ? "فريق الهندسة المباشر" : "DIRECT ACCESS"}</span>
-            <p className="font-display">{isAr ? "مهندسون بدون وسطاء" : "Engineers on Call"}</p>
-            <span className="cap-sla__card-sub font-mono">{isAr ? "قناة تواصل خاصة" : "Priority Slack / WhatsApp"}</span>
-          </div>
-          <div className="cap-sla__card">
-            <span className="cap-sla__card-label font-mono">{isAr ? "تحديثات الأمان" : "PATCH FREQUENCY"}</span>
-            <p className="font-display">{isAr ? "ترقيات استباقية" : "Continuous"} <span className="cap-sla__check">✓</span></p>
-            <span className="cap-sla__card-sub font-mono">{isAr ? "حماية مستمرة" : "Zero-Day Hardened"}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────
-   Main Capabilities Section Component
-   ───────────────────────────────────────────────────────────── */
+const CAPABILITY_ITEMS = [
+  { num: "01", tag: "ERP · CRM · DISPATCH", titleKey: "cap4_t", descKey: "cap4_p", image: "/stack/business-systems.webp" },
+  { num: "02", tag: "WEB · MOBILE · APIS", titleKey: "cap1_t", descKey: "cap1_p", image: "/stack/software-engineering.webp" },
+  { num: "03", tag: "SAAS · COMMERCE · UX", titleKey: "cap2_t", descKey: "cap2_p", image: "/stack/digital-products.webp" },
+  { num: "04", tag: "AI · AUTOMATION · WORKFLOWS", titleKey: "cap3_t", descKey: "cap3_p", image: "/stack/continuous-engineering.webp" },
+  { num: "05", tag: "CLOUD · APIS · INFRASTRUCTURE", titleKey: "cap5_t", descKey: "cap5_p", image: "/stack/cloud-integrations.webp" },
+  { num: "06", tag: "MONITORING · SECURITY · SUPPORT", titleKey: "cap6_t", descKey: "cap6_p", image: "/stack/continuous-engineering.webp" },
+];
 
 export function Capabilities() {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   const sectionRef = useRef(null);
-  const gridRef = useRef(null);
+  const storyRef = useRef(null);
+  const mediaRef = useRef(null);
+  const listRef = useRef(null);
+  const progressFillRef = useRef(null);
+  const counterRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
   useGSAP(
     () => {
-      if (reducedMotion || !sectionRef.current) return;
+      if (reducedMotion || !sectionRef.current || !storyRef.current) return;
 
-      // ── Section Header Reveal ──
-      gsap.fromTo(
-        ".capabilities .section-intro",
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          ease: ANIMATION_TOKENS.easings.smooth,
-          scrollTrigger: {
-            trigger: ".capabilities .section-head",
-            start: "top 85%",
-            once: true,
-          },
-        }
-      );
+      const rows = gsap.utils.toArray(".cap-row");
+      const slides = gsap.utils.toArray(".capability-slide");
+      const progressFill = progressFillRef.current;
+      const counterEl = counterRef.current;
+      const mm = gsap.matchMedia();
 
-      // ── Asymmetric Showcase Cards Staggered Entrance ──
-      const cards = gsap.utils.toArray(".cap-feature");
-      gsap.fromTo(
-        cards,
-        { opacity: 0, y: 45, scale: 0.97 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: ANIMATION_TOKENS.easings.precision,
-          scrollTrigger: {
-            trigger: gridRef.current,
-            start: "top 82%",
-            once: true,
+      mm.add("(min-width: 900px)", () => {
+        if (!rows.length || !slides.length || !mediaRef.current) return undefined;
+
+        let activeIdx = 0;
+
+        // Pin the center visual card vertically in the middle of the viewport
+        // across the staggered 3-column scroll track (ScrollSmoother-safe).
+        ScrollTrigger.create({
+          trigger: mediaRef.current,
+          start: "center center",
+          endTrigger: storyRef.current,
+          end: () => {
+            const mediaHeight = mediaRef.current ? mediaRef.current.offsetHeight : 360;
+            return `bottom ${Math.round(window.innerHeight / 2 + mediaHeight / 2)}`;
           },
-        }
-      );
+          pin: mediaRef.current,
+          pinSpacing: false,
+          pinType: "transform",
+          invalidateOnRefresh: true,
+        });
+
+        // Staggered text reveal on entry + crisp plateau + smooth exit fade
+        rows.forEach((row) => {
+          const revealEls = row.querySelectorAll(
+            ".cap-row__num, .cap-row__tag, .cap-row__title, .cap-row__desc"
+          );
+
+          gsap.set(revealEls, {
+            opacity: 0,
+            y: 36,
+            clipPath: "inset(0% 0% 100% 0%)",
+          });
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: row,
+              start: "top 80%",
+              end: "bottom 10%",
+              scrub: 0.25,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          tl.to(revealEls, {
+            opacity: 1,
+            y: 0,
+            clipPath: "inset(-10% 0% -18% 0%)",
+            duration: 0.36,
+            stagger: 0.06,
+            ease: "power2.out",
+          })
+            .to(row, { opacity: 1, y: 0, duration: 0.34, ease: "none" })
+            .to(row, { opacity: 0.04, y: -28, duration: 0.3, ease: "power1.in" });
+        });
+
+        const activateSlide = (nextIdx, immediate = false) => {
+          if (nextIdx === activeIdx && !immediate) return;
+          const prevIdx = activeIdx;
+          activeIdx = nextIdx;
+
+          rows.forEach((row, idx) => {
+            row.classList.toggle("is-active", idx === nextIdx);
+          });
+
+          slides.forEach((slide, idx) => {
+            if (idx === nextIdx) {
+              gsap.set(slide, { zIndex: 2 });
+              gsap.to(slide, {
+                autoAlpha: 1,
+                scale: 1,
+                duration: immediate ? 0 : 0.4,
+                ease: "power2.out",
+                overwrite: "auto",
+              });
+            } else if (idx === prevIdx && !immediate) {
+              gsap.set(slide, { zIndex: 1 });
+              gsap.to(slide, {
+                autoAlpha: 0,
+                scale: 1.02,
+                duration: 0.32,
+                ease: "power2.out",
+                overwrite: "auto",
+              });
+            } else {
+              gsap.set(slide, {
+                autoAlpha: 0,
+                scale: 1.03,
+                zIndex: 0,
+              });
+            }
+          });
+
+          if (progressFill) {
+            gsap.to(progressFill, {
+              scaleY: (nextIdx + 1) / slides.length,
+              duration: immediate ? 0 : 0.35,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+          }
+
+          if (counterEl) {
+            counterEl.textContent = `${CAPABILITY_ITEMS[nextIdx].num} / 0${slides.length}`;
+          }
+        };
+
+        const syncActiveSlide = (immediate = false) => {
+          const focusY = window.innerHeight * 0.52;
+          let closestIdx = 0;
+          let minDist = Infinity;
+
+          rows.forEach((row, idx) => {
+            const rect = row.getBoundingClientRect();
+            const centerY = rect.top + rect.height / 2;
+            const dist = Math.abs(centerY - focusY);
+            if (dist < minDist) {
+              minDist = dist;
+              closestIdx = idx;
+            }
+          });
+
+          activateSlide(closestIdx, immediate);
+        };
+
+        activateSlide(0, true);
+        syncActiveSlide(true);
+
+        ScrollTrigger.create({
+          trigger: storyRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          onEnter: () => syncActiveSlide(false),
+          onEnterBack: () => syncActiveSlide(false),
+          onUpdate: () => syncActiveSlide(false),
+        });
+
+        return undefined;
+      });
+
+      mm.add("(max-width: 899px)", () => {
+        rows.forEach((row) => {
+          row.classList.add("is-active");
+          const imageWrap = row.querySelector(".cap-row__image-wrap");
+          const revealEls = row.querySelectorAll(
+            ".cap-row__num, .cap-row__tag, .cap-row__title, .cap-row__desc"
+          );
+
+          if (imageWrap) {
+            gsap.set(imageWrap, { opacity: 0, y: 24, scale: 0.97 });
+          }
+          gsap.set(revealEls, {
+            opacity: 0,
+            y: 28,
+            clipPath: "inset(0% 0% 100% 0%)",
+          });
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: row,
+              start: "top 82%",
+              once: true,
+            },
+          });
+
+          if (imageWrap) {
+            tl.to(imageWrap, {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.65,
+              ease: ANIMATION_TOKENS.easings.precision,
+            });
+          }
+
+          tl.to(
+            revealEls,
+            {
+              opacity: 1,
+              y: 0,
+              clipPath: "inset(-10% 0% -18% 0%)",
+              duration: 0.62,
+              stagger: 0.08,
+              ease: ANIMATION_TOKENS.easings.precision,
+              onComplete: () => {
+                gsap.set(revealEls, { clearProps: "clipPath" });
+              },
+            },
+            imageWrap ? "-=0.38" : 0
+          );
+        });
+
+        return undefined;
+      });
+
+      return () => mm.revert();
     },
-    { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true }
+    { scope: sectionRef, dependencies: [reducedMotion, dir], revertOnUpdate: true }
   );
 
   return (
     <section
       ref={sectionRef}
       id="capabilities"
-      className="section section--dark capabilities"
+      className={`section section--dark capabilities ${reducedMotion ? "capabilities--reduced" : ""}`}
       aria-labelledby="capabilities-title"
     >
       <div className="site-wrap">
-        <div className="section-head">
+        <div className="section-head capabilities__head">
           <div>
             <h2 id="capabilities-title" className="section-title">
               <BlurInText text={t("cap_h")} by="words" duration={0.65} stagger={0.045} />
             </h2>
           </div>
-          <p className="section-intro">{t("cap_sub")}</p>
         </div>
 
-        {/* ── EventBeds-Inspired Asymmetric Bento Feature Showcase ── */}
-        <div ref={gridRef} className="capabilities__showcase">
-          {/* Card 1: Enterprise Business Systems (Heroic Wide Card) */}
-          <article className="cap-feature cap-feature--wide cap-feature--erp">
-            <div className="cap-feature__meta">
-              <div className="cap-feature__tag-row">
-                <span className="cap-feature__num font-mono">01</span>
-                <span className="cap-feature__pill font-mono">ERP · CRM · DISPATCH</span>
-              </div>
-              <h3 className="cap-feature__title font-display">{t("cap4_t")}</h3>
-              <p className="cap-feature__desc">{t("cap4_p")}</p>
+        <div ref={storyRef} className="capabilities__story">
+          <div ref={mediaRef} className="capabilities__media" aria-hidden="true">
+            <div className="capabilities__media-frame">
+              {CAPABILITY_ITEMS.map((item, index) => (
+                <div
+                  key={item.num}
+                  className={`capability-slide ${index === 0 ? "is-active" : ""}`}
+                >
+                  <img
+                    src={item.image}
+                    alt=""
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : "low"}
+                    decoding="async"
+                  />
+                </div>
+              ))}
+              <span ref={counterRef} className="capabilities__counter font-mono">
+                01 / 0{CAPABILITY_ITEMS.length}
+              </span>
             </div>
-            <div className="cap-feature__canvas">
-              <ErpCrmMockup />
+            <div className="capabilities__progress">
+              <span ref={progressFillRef} />
             </div>
-          </article>
+          </div>
 
-          {/* Card 2: Custom Web & Mobile Platforms */}
-          <article className="cap-feature cap-feature--half cap-feature--software">
-            <div className="cap-feature__meta">
-              <div className="cap-feature__tag-row">
-                <span className="cap-feature__num font-mono">02</span>
-                <span className="cap-feature__pill font-mono">WEB · MOBILE · APIS</span>
-              </div>
-              <h3 className="cap-feature__title font-display">{t("cap1_t")}</h3>
-              <p className="cap-feature__desc">{t("cap1_p")}</p>
-            </div>
-            <div className="cap-feature__canvas">
-              <WebMobileMockup />
-            </div>
-          </article>
-
-          {/* Card 3: Digital Products & E-Commerce */}
-          <article className="cap-feature cap-feature--half cap-feature--products">
-            <div className="cap-feature__meta">
-              <div className="cap-feature__tag-row">
-                <span className="cap-feature__num font-mono">03</span>
-                <span className="cap-feature__pill font-mono">SAAS · COMMERCE · UX</span>
-              </div>
-              <h3 className="cap-feature__title font-display">{t("cap2_t")}</h3>
-              <p className="cap-feature__desc">{t("cap2_p")}</p>
-            </div>
-            <div className="cap-feature__canvas">
-              <EcommerceMockup />
-            </div>
-          </article>
-
-          {/* Card 4: AI Solutions & Automation */}
-          <article className="cap-feature cap-feature--half cap-feature--ai">
-            <div className="cap-feature__meta">
-              <div className="cap-feature__tag-row">
-                <span className="cap-feature__num font-mono">04</span>
-                <span className="cap-feature__pill font-mono">AI · AGENTS · WORKFLOWS</span>
-              </div>
-              <h3 className="cap-feature__title font-display">{t("cap3_t")}</h3>
-              <p className="cap-feature__desc">{t("cap3_p")}</p>
-            </div>
-            <div className="cap-feature__canvas">
-              <AiAutomationMockup />
-            </div>
-          </article>
-
-          {/* Card 5: Cloud Architecture & High-Scale Infrastructure */}
-          <article className="cap-feature cap-feature--half cap-feature--cloud">
-            <div className="cap-feature__meta">
-              <div className="cap-feature__tag-row">
-                <span className="cap-feature__num font-mono">05</span>
-                <span className="cap-feature__pill font-mono">CLOUD · EDGE · SOVEREIGNTY</span>
-              </div>
-              <h3 className="cap-feature__title font-display">{t("cap5_t")}</h3>
-              <p className="cap-feature__desc">{t("cap5_p")}</p>
-            </div>
-            <div className="cap-feature__canvas">
-              <CloudApiMockup />
-            </div>
-          </article>
-
-          {/* Card 6: Continuous Engineering & Dedicated SLAs (Full Width Anchoring) */}
-          <article className="cap-feature cap-feature--wide cap-feature--sla">
-            <div className="cap-feature__meta">
-              <div className="cap-feature__tag-row">
-                <span className="cap-feature__num font-mono">06</span>
-                <span className="cap-feature__pill font-mono">MONITORING · SECURITY · PARTNERSHIP</span>
-              </div>
-              <h3 className="cap-feature__title font-display">{t("cap6_t")}</h3>
-              <p className="cap-feature__desc">{t("cap6_p")}</p>
-            </div>
-            <div className="cap-feature__canvas">
-              <ContinuousEngineeringMockup />
-            </div>
-          </article>
+          <ol ref={listRef} className="capabilities__ledger">
+            {CAPABILITY_ITEMS.map((item, index) => (
+              <li
+                key={item.num}
+                className={`cap-row ${item.num === "01" ? "cap-row--lead" : ""} ${
+                  index === 0 ? "is-active" : ""
+                }`}
+              >
+                <div className="cap-row__image-wrap" aria-hidden="true">
+                  <img
+                    className="cap-row__image"
+                    src={item.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="cap-row__content">
+                  <div className="cap-row__main">
+                    <span className="cap-row__num font-mono" aria-hidden="true">
+                      {item.num}
+                    </span>
+                    <span className="cap-row__tag font-mono">{item.tag}</span>
+                    <h3 className="cap-row__title font-display">{t(item.titleKey)}</h3>
+                  </div>
+                  <p className="cap-row__desc">{t(item.descKey)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

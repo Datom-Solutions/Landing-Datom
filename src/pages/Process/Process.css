@@ -14,12 +14,6 @@
   padding-block: clamp(7rem, 16vh, 11rem) clamp(2.5rem, 6vh, 4rem);
 }
 
-.journey__kicker {
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
-  color: #6ea9fb;
-}
-
 .journey__title {
   max-width: 14ch;
   font-size: clamp(2.6rem, 7vw, 6rem);

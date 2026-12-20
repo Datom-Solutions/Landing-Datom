@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
-import { gsap, ScrollTrigger } from "../../animations/gsapConfig";
+import { gsap, ScrollTrigger, getScrollY } from "../../animations/gsapConfig";
 import { useLanguage } from "../../hooks/useLanguage";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { LanguageToggle } from "../ui/LanguageToggle";
@@ -25,10 +25,10 @@ export function Navbar() {
   useEffect(() => {
     if (path === "/") return undefined;
 
-    let lastY = window.scrollY;
+    let lastY = getScrollY();
     const onScroll = () => {
       if (document.querySelector(".staggered-menu-wrapper[data-open]")) return;
-      const y = window.scrollY;
+      const y = getScrollY();
       if (y > lastY && y > 80) setHiddenPath(path);
       else if (y < lastY || y < 80) setHiddenPath(null);
       lastY = y;
@@ -57,17 +57,17 @@ export function Navbar() {
     () => {
       if (reducedMotion || !navRef.current) return;
 
-      const tl = gsap.timeline({ delay: 0.2 });
+      const tl = gsap.timeline();
 
       tl.fromTo(
         [".navbar__brand", ".navbar__capsule"],
-        { opacity: 0, y: -90 },
-        { opacity: 1, y: 0, duration: 1.15, stagger: 0.16, ease: "power3.out" }
+        { y: -14 },
+        { y: 0, duration: 0.55, stagger: 0.06, ease: "power3.out" }
       ).fromTo(
         ".navbar__logo-glyph",
-        { opacity: 0, rotate: -25, scale: 0.8 },
-        { opacity: 1, rotate: 0, scale: 1, duration: 1.25, ease: "power3.out" },
-        "-=0.75"
+        { rotate: -14, scale: 0.92 },
+        { rotate: 0, scale: 1, duration: 0.6, ease: "power3.out" },
+        "<"
       );
     },
     { scope: navRef, dependencies: [reducedMotion], revertOnUpdate: true }

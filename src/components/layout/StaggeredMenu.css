@@ -227,12 +227,6 @@
   min-height: 100%;
 }
 
-.sm-panel-kicker {
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
-  color: var(--white-55);
-}
-
 .sm-panel-list {
   display: flex;
   flex-direction: column;

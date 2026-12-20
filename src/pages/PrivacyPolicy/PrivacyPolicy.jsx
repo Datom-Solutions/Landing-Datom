@@ -3,6 +3,7 @@ import { useLanguage } from "../../hooks/useLanguage";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { usePinSidebar } from "../../hooks/usePinSidebar";
+import { scrollToTarget } from "../../animations/gsapConfig";
 import { EMAIL_ADDRESS, WHATSAPP_NUMBER } from "../../data/translations";
 import { Link } from "../../router/Router";
 import "./PrivacyPolicy.css";
@@ -228,13 +229,11 @@ export function PrivacyPolicy() {
   const reducedMotion = useReducedMotion();
   const layoutRef = useRef(null);
   const tocRef = useRef(null);
-  usePinSidebar(tocRef, layoutRef);
+  usePinSidebar(tocRef, layoutRef, { minWidth: 960 });
 
   const jumpTo = (event, id) => {
     event.preventDefault();
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    scrollToTarget(`#${id}`, { smooth: !reducedMotion, offset: 96 });
   };
 
   usePageMeta({
@@ -245,7 +244,6 @@ export function PrivacyPolicy() {
   return (
     <div className="privacy-page">
       <header className="privacy-header site-wrap">
-        <span className="privacy-header__kicker font-mono">{copy.kicker}</span>
         <h1 className="privacy-header__title font-display">{copy.title}</h1>
         <p className="privacy-header__lead">{copy.lead}</p>
         <span className="privacy-header__date font-mono">{copy.effective}</span>

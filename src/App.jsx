@@ -11,8 +11,14 @@ import { useRouter } from "./router/useRouter";
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
 import { ScrollIndicator } from "./components/ui/ScrollIndicator";
-import { ScrollSmoother, ScrollTrigger } from "./animations/gsapConfig";
+import {
+  ScrollSmoother,
+  ScrollTrigger,
+  getScrollY,
+  scrollToTarget,
+} from "./animations/gsapConfig";
 import { useReducedMotion } from "./hooks/useReducedMotion";
+import { useLowPowerDevice } from "./hooks/useLowPowerDevice";
 import { useIsomorphicLayoutEffect } from "./hooks/useIsomorphicLayoutEffect";
 import { Home } from "./pages/Home/Home";
 import { StructuredData } from "./components/seo/StructuredData";
@@ -63,60 +69,124 @@ function AppContent({ ssrPages }) {
   const [contactName, setContactName] = useState("");
   const wrapperRef = useRef(null);
   const contentRef = useRef(null);
-  const smootherRef = useRef(null);
+  const prevPathRef = useRef(null);
   const reducedMotion = useReducedMotion();
-  const { path } = useRouter();
+  const lowPower = useLowPowerDevice();
+  const { path, navType, saveScroll, getSavedScroll } = useRouter();
 
-  // Initialize GSAP ScrollSmoother before child effects wire up ScrollTriggers
+  // Initialize GSAP ScrollSmoother before child effects wire up ScrollTriggers.
+  // Keep native scrolling for reduced-motion users and low-power devices.
   useIsomorphicLayoutEffect(() => {
-    if (reducedMotion || typeof window === "undefined") return undefined;
+    if (reducedMotion || lowPower || typeof window === "undefined") {
+      ScrollTrigger.defaults({ pinType: "transform" });
+      return undefined;
+    }
     if (!wrapperRef.current || !contentRef.current) return undefined;
 
-    // Ensure any pinned elements inside #smooth-content default to transform pinning
+    // Prevent duplicate instances during StrictMode double-mount or hot reload.
+    ScrollSmoother.get()?.kill();
     ScrollTrigger.defaults({ pinType: "transform" });
 
+    // Responsive, restrained smoothing on desktop; native touch momentum on
+    // touch devices (smoothTouch: 0) avoids scroll lag or hijacking.
     const smoother = ScrollSmoother.create({
       wrapper: wrapperRef.current,
       content: contentRef.current,
-      smooth: 1.2,
+      smooth: 0.85,
       effects: false,
-      smoothTouch: 0.1,
+      smoothTouch: 0,
       normalizeScroll: false,
+      ignoreMobileResize: true,
     });
-    smootherRef.current = smoother;
 
-    // Anchor click handler for smooth scrolling to sections
+    // Anchor click handler for smooth scrolling to in-page sections.
     const handleAnchorClick = (e) => {
-      if (e.defaultPrevented) return;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
       const target = e.target.closest("a[href^='#']");
       if (!target) return;
       const hash = target.getAttribute("href");
-      if (hash && hash !== "#" && hash !== "#main-content") {
-        const el = document.querySelector(hash);
-        if (el) {
-          e.preventDefault();
-          smoother.scrollTo(el, true, "top 75px");
+      if (!hash || hash === "#") return;
+      if (hash === "#main-content") {
+        e.preventDefault();
+        const main = document.getElementById("main-content");
+        if (main) {
+          scrollToTarget(main, { smooth: false, offset: 0 });
+          main.focus({ preventScroll: true });
         }
+        return;
+      }
+      const el = document.querySelector(hash);
+      if (el) {
+        e.preventDefault();
+        window.history.pushState({}, "", hash);
+        scrollToTarget(el, { smooth: true, offset: 84 });
       }
     };
 
     document.addEventListener("click", handleAnchorClick);
     ScrollTrigger.refresh();
 
+    let lastContentHeight = contentRef.current.offsetHeight;
+    let resizeRaf = 0;
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            if (!contentRef.current || ScrollTrigger.isRefreshing) return;
+            const nextHeight = contentRef.current.offsetHeight;
+            if (Math.abs(nextHeight - lastContentHeight) <= 2) return;
+            lastContentHeight = nextHeight;
+            cancelAnimationFrame(resizeRaf);
+            resizeRaf = requestAnimationFrame(() => {
+              ScrollTrigger.refresh();
+            });
+          })
+        : null;
+    resizeObserver?.observe(contentRef.current);
+
     return () => {
+      cancelAnimationFrame(resizeRaf);
+      resizeObserver?.disconnect();
       document.removeEventListener("click", handleAnchorClick);
-      smootherRef.current = null;
       smoother.kill();
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, lowPower]);
 
-  // Reset scroll and recalculate triggers whenever the route changes.
+  // Save scroll position on route exit, restore on back/forward, honor hashes,
+  // and refresh ScrollTriggers cleanly once route content settles.
   useEffect(() => {
-    const smoother = ScrollSmoother.get();
-    if (smoother) smoother.scrollTo(0, false);
-    else window.scrollTo(0, 0);
-    ScrollTrigger.refresh();
-  }, [path]);
+    const prevPath = prevPathRef.current;
+    if (prevPath !== null && prevPath !== path) {
+      saveScroll(prevPath, getScrollY());
+    }
+    prevPathRef.current = path;
+
+    const hash = typeof window !== "undefined" ? window.location.hash : "";
+    let rafId = 0;
+
+    if (hash && hash !== "#") {
+      rafId = requestAnimationFrame(() => {
+        scrollToTarget(hash, { smooth: !reducedMotion, offset: 84 });
+        ScrollTrigger.refresh();
+      });
+    } else if (navType === "pop") {
+      const targetY = getSavedScroll(path);
+      rafId = requestAnimationFrame(() => {
+        scrollToTarget(targetY, { smooth: false });
+        ScrollTrigger.refresh();
+      });
+    } else if (navType === "push") {
+      scrollToTarget(0, { smooth: false });
+      rafId = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    } else {
+      rafId = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    }
+
+    return () => cancelAnimationFrame(rafId);
+  }, [path, navType, reducedMotion, saveScroll, getSavedScroll]);
 
   return (
     <div className="app-container">
@@ -150,10 +220,10 @@ function AppContent({ ssrPages }) {
   );
 }
 
-export default function App({ initialPath, ssrPages }) {
+export default function App({ initialPath, initialLang, ssrPages }) {
   return (
-    <RouterProvider initialPath={initialPath}>
-      <LanguageProvider>
+    <RouterProvider initialPath={initialPath} initialLang={initialLang}>
+      <LanguageProvider initialLang={initialLang}>
         <AppContent ssrPages={ssrPages} />
       </LanguageProvider>
     </RouterProvider>

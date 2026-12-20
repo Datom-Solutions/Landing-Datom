@@ -4,7 +4,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { gsap, ScrollSmoother } from "../../animations/gsapConfig";
+import { gsap, ScrollSmoother, scrollToTarget } from "../../animations/gsapConfig";
 import { useLanguage } from "../../hooks/useLanguage";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { useIsomorphicLayoutEffect } from "../../hooks/useIsomorphicLayoutEffect";
@@ -35,7 +35,7 @@ export function StaggeredMenu({
   className = "",
 }) {
   const { t, dir, lang } = useLanguage();
-  const { navigate } = useRouter();
+  const { navigate, prefix } = useRouter();
   const reducedMotion = useReducedMotion();
   const resolvedPosition = dir === "rtl" ? "left" : position;
   const menuLabel = lang === "ar" ? "القائمة" : "MENU";
@@ -449,13 +449,7 @@ export function StaggeredMenu({
     window.requestAnimationFrame(() => {
       const target = document.getElementById(link.replace("#", ""));
       if (target) {
-        const smoother = ScrollSmoother.get();
-        if (smoother) {
-          smoother.paused(false);
-          smoother.scrollTo(target, !reducedMotion, "top 75px");
-        } else {
-          target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-        }
+        scrollToTarget(target, { smooth: !reducedMotion, offset: 75 });
         target.focus({ preventScroll: true });
       }
     });
@@ -488,7 +482,7 @@ export function StaggeredMenu({
 
       <header className="staggered-menu-header">
         <a
-          href="/"
+          href={`${prefix}/`}
           className="sm-logo"
           dir="ltr"
           onClick={(event) => handleNavigate(event, "/")}
@@ -535,7 +529,6 @@ export function StaggeredMenu({
         dir={dir}
       >
         <div className="sm-panel-inner">
-          <span className="sm-panel-kicker font-mono">{t("nav_menu_title")}</span>
 
           <ul
             className="sm-panel-list"
@@ -544,13 +537,15 @@ export function StaggeredMenu({
           >
             {items.map((item, index) => {
               const isActive = activeLink === item.link;
+              const isInternal = item.link.startsWith("/") && !item.link.startsWith("//");
+              const href = isInternal ? `${prefix}${item.link === "/" ? "/" : item.link}` : item.link;
               return (
                 <li className="sm-panel-itemWrap" key={item.link}>
                   <a
                     className={`sm-panel-item ${
                       isActive ? "sm-panel-item--active" : ""
                     } ${item.variant ? `sm-panel-item--${item.variant}` : ""}`}
-                    href={item.link}
+                    href={href}
                     aria-label={item.label}
                     aria-current={isActive ? "location" : undefined}
                     data-index={index + 1}

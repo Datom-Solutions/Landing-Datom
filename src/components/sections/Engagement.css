@@ -5,8 +5,10 @@
 
 .engagement {
   position: relative;
-  background: var(--navy-900);
-  overflow: hidden;
+  background: #05080e;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 /* ── Engagement Models Layout ── */
@@ -123,14 +125,6 @@
   background: #0c1524;
 }
 
-.engagement-card--accent::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: #1d66eb;
-}
-
 .engagement-card--accent:hover {
   border-color: #3a76c9;
   background: #0e1a2c;
@@ -244,6 +238,8 @@
 .engagement__team {
   margin-top: clamp(3.5rem, 7vw, 6rem);
   padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(3rem, 6vw, 6rem);
+  scroll-margin-top: 90px;
 
   border-top: 1px solid var(--line-dark);
 }
@@ -293,7 +289,7 @@
 
 @media (max-width: 767px) {
   .team-stack {
-    height: 420px;
+    height: 380px;
     --team-spread: 42vw;
   }
 }
@@ -302,7 +298,7 @@
   /* The Lanyard clamps `size` at 0.9 and clips beyond it, so the card is
      enlarged through the stage height instead. */
   .team-stack {
-    height: clamp(560px, 48vw, 720px);
+    height: clamp(540px, 44vw, 680px);
   }
 }
 
@@ -313,9 +309,8 @@
   overflow: visible;
   transition:
     transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity, filter;
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
   touch-action: pan-y;
 }
 
@@ -326,10 +321,33 @@
   height: 100%;
 }
 
-@media (max-width: 767px) {
-  .team-stack {
-    height: 380px;
-  }
+.team-carousel__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  margin-top: 0.85rem;
+}
+
+.team-carousel__caption strong {
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+
+.team-carousel__caption span {
+  font-size: 0.72rem;
+  color: var(--sky);
+  letter-spacing: 0.04em;
+}
+
+.team-carousel__caption .team-carousel__hint {
+  margin-top: 0.2rem;
+  font-size: 0.62rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.08em;
 }
 
 /* ── Carousel controls ── */
@@ -339,15 +357,15 @@
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
 }
 
 .team-carousel__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--line-dark-strong);
   background: transparent;
@@ -369,14 +387,21 @@
 }
 
 .team-carousel__dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.28);
   cursor: pointer;
+  position: relative;
   transition: background-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.team-carousel__dot::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
 }
 
 .team-carousel__dot--active {
@@ -476,71 +501,14 @@
 }
 
 @media (max-width: 879px) {
-  /* Tighter gap gives each card more width in the row. */
+  /* Keep two readable cards on desktop and stack cleanly on narrow screens so
+     mobile never shows cramped thin columns or clipped text. */
   .engagement__models {
-    gap: 0.6rem;
+    gap: 1rem;
   }
 
-  .engagement__models > .engagement-card,
-  .engagement__models > .reflective-card {
-    min-height: 360px;
-  }
-
-  /* Compact card content so two side-by-side cards keep a reasonable
-     width-to-height ratio instead of becoming tall thin columns. */
-  .engagement__models .engagement-card {
-    padding: 0.9rem;
-  }
-
-  .engagement__models > .reflective-card {
-    --rc-pad: 0.9rem !important;
-  }
-
-  .engagement__models .engagement-card__top {
-    margin-bottom: 0.35rem;
-  }
-
-  .engagement__models .engagement-card__badge {
-    font-size: 0.5rem;
-    letter-spacing: 0.06em;
-    padding: 0.2rem 0.45rem;
-  }
-
-  .engagement__models .engagement-card__number {
-    font-size: 0.6rem;
-  }
-
-  .engagement__models .engagement-card h3 {
-    font-size: 0.98rem;
-    line-height: 1.2;
-  }
-
-  .engagement__models .engagement-card > p {
-    font-size: 0.7rem;
-    line-height: 1.5;
-  }
-
-  .engagement__models .engagement-card ul {
-    gap: 0.5rem;
-    margin-top: 0.75rem;
-    padding-top: 0.75rem;
-  }
-
-  .engagement__models .engagement-card li {
-    font-size: 0.66rem;
-    line-height: 1.4;
-    gap: 0.4rem;
-  }
-
-  .engagement__models .engagement-card__chk {
-    font-size: 0.7rem;
-  }
-
-  .engagement__models .engagement-card__tags {
-    gap: 0.3rem;
-  }
-
-  .engagement__models .engagement-card__tag {
-    display: none;
+  .engagement__models > .engagement-card {
+    min-height: 0;
+    padding: 1.35rem;
   }
 }

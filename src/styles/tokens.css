@@ -127,7 +127,7 @@
   --container-max: var(--wrap);
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --container-pad: var(--gutter);
-  --section-py: clamp(4.75rem, 8vw, 8rem);
+  --section-py: clamp(5.5rem, 9vw, 9.5rem);
 
   /* ── Shape / motion ── */
   --radius-xs: 2px;

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
-import { gsap, ScrollTrigger } from "../../animations/gsapConfig";
+import { gsap, ScrollTrigger, scrollToTarget } from "../../animations/gsapConfig";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { usePinSidebar } from "../../hooks/usePinSidebar";
 import { Link } from "../../router/Router";
@@ -24,7 +24,7 @@ export function CinematicStory({
   const chaptersRef = useRef(null);
   const [active, setActive] = useState(0);
   const reducedMotion = useReducedMotion();
-  usePinSidebar(railRef, chaptersRef);
+  usePinSidebar(railRef, chaptersRef, { minWidth: 1024 });
 
   useGSAP(
     () => {
@@ -43,9 +43,9 @@ export function CinematicStory({
       );
 
       gsap.fromTo(
-        ".cine-intro__lead, .cine-intro__kicker",
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 0.9, delay: 0.5, stagger: 0.1, ease: "power3.out" }
+        ".cine-intro__lead",
+        { y: 18 },
+        { y: 0, duration: 0.65, stagger: 0.08, ease: "power3.out" }
       );
 
       gsap.to(".cine-intro__inner", {
@@ -104,15 +104,16 @@ export function CinematicStory({
   );
 
   const jumpTo = (index) => {
-    const target = document.getElementById(`cine-chapter-${index + 1}`);
-    target?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    scrollToTarget(`#cine-chapter-${index + 1}`, {
+      smooth: !reducedMotion,
+      offset: 88,
+    });
   };
 
   return (
     <div ref={rootRef} className="cine">
       <section className="cine-intro">
         <div className="cine-intro__inner site-wrap">
-          <span className="cine-intro__kicker font-mono">{kicker}</span>
           <h1 className="cine-intro__title font-display">
             {titleLines.map((line, index) => (
               <span className="cine-intro__line" key={line}>
@@ -190,7 +191,7 @@ export function CinematicStory({
           <p>{closing.body}</p>
           <Link to={closing.href} className="cine-closing__cta">
             <span>{closing.cta}</span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true" className="dir-arrow">→</span>
           </Link>
         </div>
       </section>

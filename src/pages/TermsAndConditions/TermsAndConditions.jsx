@@ -3,6 +3,7 @@ import { useLanguage } from "../../hooks/useLanguage";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { usePinSidebar } from "../../hooks/usePinSidebar";
+import { scrollToTarget } from "../../animations/gsapConfig";
 import { Link } from "../../router/Router";
 import { EMAIL_ADDRESS, WHATSAPP_NUMBER } from "../../data/translations";
 import "./TermsAndConditions.css";
@@ -276,21 +277,18 @@ export function TermsAndConditions() {
   const reducedMotion = useReducedMotion();
   const layoutRef = useRef(null);
   const tocRef = useRef(null);
-  usePinSidebar(tocRef, layoutRef);
+  usePinSidebar(tocRef, layoutRef, { minWidth: 960 });
 
   usePageMeta({ title: `${copy.kicker} — Datom`, description: copy.lead });
 
   const jumpTo = (event, id) => {
     event.preventDefault();
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    scrollToTarget(`#${id}`, { smooth: !reducedMotion, offset: 96 });
   };
 
   return (
     <div className="terms-page">
       <header className="terms-header site-wrap">
-        <span className="terms-header__kicker font-mono">{copy.kicker}</span>
         <h1 className="terms-header__title font-display">{copy.title}</h1>
         <p className="terms-header__lead">{copy.lead}</p>
         <span className="terms-header__date font-mono">{copy.effective}</span>

@@ -37,7 +37,7 @@ export function Engagement() {
   const modelsRef = useRef(null);
   const teamRef = useRef(null);
   const reducedMotion = useReducedMotion();
-  const [showLanyards, setShowLanyards] = useState(false);
+  const [mountedCount, setMountedCount] = useState(0);
   const [activeMember, setActiveMember] = useState(0);
   const swipeStart = useRef(null);
   const teamTotal = TEAM_MEMBERS.length;
@@ -58,25 +58,48 @@ export function Engagement() {
     shiftMember(dx < 0 ? 1 : -1);
   };
 
-  // Mount the WebGL lanyards only when the team grid nears the viewport.
+  // Mount the WebGL lanyards only when the team grid nears the viewport,
+  // staggering creation across frames so all four mount without freezing.
   useEffect(() => {
     const node = teamRef.current;
+    let rafId = 0;
+    let cancelled = false;
+    const startStaggeredMount = () => {
+      let count = 0;
+      const step = () => {
+        if (cancelled) return;
+        count += 1;
+        setMountedCount(count);
+        if (count < teamTotal) {
+          rafId = requestAnimationFrame(step);
+        }
+      };
+      step();
+    };
+
     if (!node || !("IntersectionObserver" in window)) {
-      setShowLanyards(true);
-      return undefined;
+      startStaggeredMount();
+      return () => {
+        cancelled = true;
+        cancelAnimationFrame(rafId);
+      };
     }
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setShowLanyards(true);
           observer.disconnect();
+          startStaggeredMount();
         }
       },
-      { rootMargin: "200px" }
+      { rootMargin: "250px" }
     );
     observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
+  }, [teamTotal]);
 
   useGSAP(
     () => {
@@ -100,10 +123,11 @@ export function Engagement() {
       );
 
       // ── Engagement Models Entrance ──
+      const isMobile = window.innerWidth < 768;
       const models = gsap.utils.toArray(".engagement-card");
       gsap.fromTo(
         models,
-        { opacity: 0, y: 40, scale: 0.96 },
+        { opacity: 0, y: isMobile ? 20 : 36, scale: isMobile ? 0.98 : 0.96 },
         {
           opacity: 1,
           y: 0,
@@ -119,21 +143,18 @@ export function Engagement() {
         },
       );
 
-      // ── Engineering Team Grid Entrance ──
-      const teamCards = gsap.utils.toArray(".team-lanyard");
+      // Animate the carousel container rather than individual .team-lanyard
+      // nodes, so GSAP never overrides React's inline carousel transform/opacity.
       gsap.fromTo(
-        teamCards,
-        { opacity: 0, y: 30, scale: 0.94 },
+        ".team-stack",
+        { y: isMobile ? 18 : 28 },
         {
-          opacity: 1,
           y: 0,
-          scale: 1,
-          duration: 0.7,
-          stagger: 0.08,
+          duration: 0.75,
           ease: ANIMATION_TOKENS.easings.precision,
           scrollTrigger: {
             trigger: teamRef.current,
-            start: "top 80%",
+            start: "top 90%",
             once: true,
           },
         },
@@ -220,20 +241,21 @@ export function Engagement() {
                 if (offset > teamTotal / 2) offset -= teamTotal;
                 if (offset < -teamTotal / 2) offset += teamTotal;
                 const depth = Math.abs(offset);
+                const isActive = offset === 0;
+                const shouldMount = index < mountedCount;
 
                 return (
                   <div
                     key={member.id}
-                    className="team-lanyard"
+                    className={`team-lanyard ${isActive ? "team-lanyard--active" : ""}`}
                     style={{
                       zIndex: 10 - depth,
-                      opacity: 1 - depth * 0.18,
-                      filter: depth === 0 ? "none" : `blur(${depth * 2.5}px)`,
-                      transform: `translateX(calc(${offset} * var(--team-spread))) scale(${1 - depth * 0.06})`,
+                      opacity: isActive ? 1 : Math.max(0.32, 0.72 - (depth - 1) * 0.25),
+                      transform: `translateX(calc(${offset} * var(--team-spread))) scale(${1 - depth * 0.08})`,
                     }}
-                    aria-hidden={offset !== 0}
+                    aria-hidden={!isActive}
                   >
-                    {showLanyards && (
+                    {shouldMount && (
                       <Suspense fallback={null}>
                         <Lanyard
                           frontImage={member.photo}
@@ -253,8 +275,8 @@ export function Engagement() {
                           gravity={1}
                           damping={0.55}
                           elasticity={0.45}
-                          breeze={0.4}
-                          interactive={offset === 0}
+                          breeze={isActive ? 0.35 : 0}
+                          interactive={isActive}
                           intro={!reducedMotion}
                           className="team-lanyard__canvas"
                         />
@@ -263,6 +285,12 @@ export function Engagement() {
                   </div>
                 );
               })}
+            </div>
+
+            <div className="team-carousel__caption" aria-live="polite">
+              <strong className="font-display">{t(TEAM_MEMBERS[activeMember].nameKey)}</strong>
+              <span className="font-mono">{t(TEAM_MEMBERS[activeMember].roleKey)}</span>
+              <span className="team-carousel__hint font-mono">{t("team_lanyard_hint")}</span>
             </div>
 
             <div className="team-carousel__controls">

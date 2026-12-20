@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "../../animations/gsapConfig";
 import { useLanguage } from "../../hooks/useLanguage";
@@ -13,218 +13,98 @@ const CONTENT = {
     kicker: "Selected work",
     title: "From ideas to reality.",
     lead: "Real systems we built, shared with permission from the people who own them.",
-    visit: "Visit live site",
-    closing: {
-      title: "Your project could be next.",
-      body: "Bring the problem. We will bring the team that builds it.",
-      cta: "Start a project",
-      href: "/start-project",
-    },
+    open: "Open live site",
+    featured: "Featured project",
+    next: "Next project",
+    closing: { title: "Your project could be next.", body: "Bring the problem. We will bring the team that builds it.", cta: "Start a project", href: "/start-project" },
   },
   ar: {
     kicker: "أعمال مختارة",
     title: "من الأفكار للواقع.",
     lead: "أنظمة حقيقية بنيناها، معروضة بإذن أصحابها.",
-    visit: "زيارة الموقع",
-    closing: {
-      title: "مشروعك ممكن يكون اللي بعده.",
-      body: "هات المشكلة، واحنا نجيب الفريق اللي هيبنيها.",
-      cta: "ابدأ مشروعك",
-      href: "/start-project",
-    },
+    open: "شاهد الموقع",
+    featured: "مشروع مميز",
+    next: "المشروع التالي",
+    closing: { title: "مشروعك ممكن يكون اللي بعده.", body: "هات المشكلة، واحنا نجيب الفريق اللي هيبنيها.", cta: "ابدأ مشروعك", href: "/start-project" },
   },
 };
 
+function ProjectImage({ project, index, label, t }) {
+  return (
+    <a className="work-project__media" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} — ${label}`}>
+      <picture>
+        <source srcSet={`${project.image.replace(".jpg", ".webp")} 900w, ${project.image.replace(".jpg", "-600.webp")} 600w`} sizes="(min-width: 900px) 64vw, 100vw" type="image/webp" />
+        <img src={project.image} srcSet={`${project.image.replace(".jpg", "-600.jpg")} 600w, ${project.image} 900w`} sizes="(min-width: 900px) 64vw, 100vw" alt={t(project.altKey)} width="900" height="1200" loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding={index === 0 ? "sync" : "async"} />
+      </picture>
+      <span className="work-project__media-action font-mono">{label} <span aria-hidden="true">↗</span></span>
+    </a>
+  );
+}
+
+function ProjectCopy({ project, index, copy, t, featured = false }) {
+  return (
+    <div className="work-project__copy">
+      <div className="work-project__meta font-mono">
+        <span>{featured ? copy.featured : `${copy.next} ${String(index + 1).padStart(2, "0")}`}</span>
+        <span>{t(project.tagKey)}</span>
+      </div>
+      <h2 className="work-project__title font-display">{project.title}</h2>
+      <p className="work-project__body">{t(project.descKey)}</p>
+      <p className="work-project__domain font-mono">{project.domain}</p>
+      <a className="work-project__link" href={project.url} target="_blank" rel="noopener noreferrer">
+        {copy.open} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  );
+}
+
 export function Work() {
-  const { lang, t } = useLanguage();
+  const { lang, dir, t } = useLanguage();
   const copy = CONTENT[lang] ?? CONTENT.en;
   const rootRef = useRef(null);
-  const viewportRef = useRef(null);
-  const trackRef = useRef(null);
-  const [active, setActive] = useState(0);
   const reducedMotion = useReducedMotion();
 
   usePageMeta({ title: `${copy.kicker} — Datom`, description: copy.lead });
 
-  useGSAP(
-    () => {
-      if (reducedMotion) return;
+  useGSAP(() => {
+    if (reducedMotion) return;
+    gsap.utils.toArray(".work-project").forEach((project, index) => {
+      gsap.fromTo(project, { opacity: 0, y: index === 0 ? 36 : 24 }, { opacity: 1, y: 0, duration: index === 0 ? 0.9 : 0.7, ease: "power3.out", scrollTrigger: { trigger: project, start: "top 88%", toggleActions: "play none none none" } });
+    });
+  }, { scope: rootRef, dependencies: [reducedMotion, dir], revertOnUpdate: true });
 
-      const mm = gsap.matchMedia();
-
-      // Pin the viewport and translate the track horizontally on every screen.
-      mm.add("all", () => {
-        const viewport = viewportRef.current;
-        const track = trackRef.current;
-        if (!viewport || !track) return;
-
-        const distance = () => track.scrollWidth - viewport.offsetWidth;
-        const lastIndex = PORTFOLIO.length - 1;
-        let current = -1;
-
-        const tween = gsap.to(track, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: viewport,
-            start: "top top",
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 1,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            snap: {
-              snapTo: lastIndex ? 1 / lastIndex : 0,
-              duration: { min: 0.2, max: 0.6 },
-              delay: 0.05,
-              ease: "power2.inOut",
-            },
-            onUpdate: (self) => {
-              const next = Math.min(lastIndex, Math.round(self.progress * lastIndex));
-              if (next === current) return;
-              current = next;
-              setActive(next);
-            },
-          },
-        });
-
-        gsap.utils.toArray(".work-scene").forEach((scene, index) => {
-          const image = scene.querySelector(".work-scene__media img");
-          const copyEl = scene.querySelector(".work-scene__copy");
-          const fromRight = index % 2 === 0;
-
-          if (image) {
-            gsap.fromTo(
-              image,
-              { xPercent: fromRight ? 5 : -5, scale: 1.14 },
-              {
-                xPercent: fromRight ? -5 : 5,
-                scale: 1,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: scene,
-                  containerAnimation: tween,
-                  start: "left right",
-                  end: "right left",
-                  scrub: true,
-                },
-              }
-            );
-          }
-
-          if (copyEl) {
-            gsap.fromTo(
-              copyEl.children,
-              { opacity: 0, y: 42 },
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.85,
-                stagger: 0.09,
-                ease: "power3.out",
-                scrollTrigger: {
-                  trigger: scene,
-                  containerAnimation: tween,
-                  start: "left 65%",
-                  once: true,
-                },
-              }
-            );
-          }
-        });
-      });
-
-      gsap.fromTo(
-        ".work-cine__intro > *",
-        { opacity: 0, y: 26 },
-        { opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: "power3.out" }
-      );
-
-      return () => mm.revert();
-    },
-    { scope: rootRef, dependencies: [reducedMotion], revertOnUpdate: true }
-  );
+  const [featured, ...projects] = PORTFOLIO;
 
   return (
-    <div ref={rootRef} className="work-cine">
-      <header className="work-cine__intro site-wrap">
-        <span className="work-cine__kicker font-mono">{copy.kicker}</span>
-        <h1 className="work-cine__title font-display">{copy.title}</h1>
-        <p className="work-cine__lead">{copy.lead}</p>
+    <main ref={rootRef} className="work-page" dir={dir}>
+      <header className="work-page__intro site-wrap">
+        <h1 className="work-page__title font-display">{copy.title}</h1>
+        <p className="work-page__lead">{copy.lead}</p>
       </header>
 
-      <div className="work-cine__viewport" ref={viewportRef}>
-        <div className="work-cine__track" ref={trackRef}>
-        {PORTFOLIO.map((project, index) => (
-          <article
-            className={`work-scene ${index % 2 === 1 ? "work-scene--flip" : ""}`}
-            key={project.id}
-          >
-            <div className="work-scene__media">
-              <picture>
-                <source
-                  srcSet={`${project.image.replace(".jpg", ".webp")} 900w, ${project.image.replace(".jpg", "-600.webp")} 600w`}
-                  sizes="100vw"
-                  type="image/webp"
-                />
-                <img
-                  src={project.image}
-                  srcSet={`${project.image.replace(".jpg", "-600.jpg")} 600w, ${project.image} 900w`}
-                  sizes="100vw"
-                  alt={t(project.altKey)}
-                  width={900}
-                  height={1200}
-                  loading={index < 2 ? "eager" : "lazy"}
-                  fetchPriority={index === 0 ? "high" : "auto"}
-                  decoding="async"
-                />
-              </picture>
-            </div>
-            <div className="work-scene__veil" aria-hidden="true" />
+      <section className="work-page__projects site-wrap" aria-label={copy.kicker}>
+        <article className="work-project work-project--featured">
+          <ProjectImage project={featured} index={0} label={copy.open} t={t} />
+          <ProjectCopy project={featured} index={0} copy={copy} t={t} featured />
+        </article>
 
-            <div className="work-scene__copy">
-              <div className="work-scene__meta font-mono">
-                <span>
-                  {String(index + 1).padStart(2, "0")} /{" "}
-                  {String(PORTFOLIO.length).padStart(2, "0")}
-                </span>
-                <span>{t(project.tagKey)}</span>
-              </div>
-              <h2 className="work-scene__title font-display">{project.title}</h2>
-              <p className="work-scene__body">{t(project.descKey)}</p>
-              <a
-                className="work-scene__link"
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {copy.visit} <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-        ))}
+        <div className="work-page__list">
+          {projects.map((project, index) => (
+            <article className="work-project work-project--compact" key={project.id}>
+              <ProjectImage project={project} index={index + 1} label={copy.open} t={t} />
+              <ProjectCopy project={project} index={index + 1} copy={copy} t={t} />
+            </article>
+          ))}
         </div>
-
-        <div className="work-cine__hud font-mono" aria-hidden="true">
-          <span>{String(active + 1).padStart(2, "0")}</span>
-          <span className="work-cine__hud-track">
-            <span
-              className="work-cine__hud-fill"
-              style={{ transform: `scaleX(${(active + 1) / PORTFOLIO.length})` }}
-            />
-          </span>
-          <span>{String(PORTFOLIO.length).padStart(2, "0")}</span>
-        </div>
-      </div>
-
-      <section className="work-cine__closing site-wrap">
-        <h2 className="font-display">{copy.closing.title}</h2>
-        <p>{copy.closing.body}</p>
-        <Link to={copy.closing.href} className="work-cine__cta">
-          {copy.closing.cta} <span aria-hidden="true">→</span>
-        </Link>
       </section>
-    </div>
+
+      <section className="work-page__closing site-wrap" aria-labelledby="work-next-title">
+        <span className="work-page__closing-rule" aria-hidden="true" />
+        <h2 id="work-next-title" className="font-display">{copy.closing.title}</h2>
+        <p>{copy.closing.body}</p>
+        <Link to={copy.closing.href} className="work-page__cta">{copy.closing.cta} <span aria-hidden="true">{dir === "rtl" ? "←" : "→"}</span></Link>
+      </section>
+    </main>
   );
 }
 

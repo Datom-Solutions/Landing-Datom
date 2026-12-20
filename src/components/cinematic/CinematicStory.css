@@ -31,12 +31,6 @@
   gap: 1.5rem;
 }
 
-.cine-intro__kicker {
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
-  color: #6ea9fb;
-}
-
 .cine-intro__title {
   margin: 0;
   font-size: clamp(3rem, 9.5vw, 9rem);
@@ -186,8 +180,7 @@
 
 @media (min-width: 900px) {
   .cine-chapter__visual {
-    position: sticky;
-    top: 12vh;
+    position: relative;
   }
 }
 
@@ -302,6 +295,11 @@
 .cine-closing__cta:hover {
   background: #0d55d9;
   transform: translateY(-1px);
+}
+
+[dir="rtl"] .dir-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
 }
 
 /* ── Reduced motion ── */

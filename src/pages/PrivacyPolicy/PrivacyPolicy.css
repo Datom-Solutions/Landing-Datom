@@ -17,12 +17,6 @@
   margin-bottom: clamp(2.5rem, 6vh, 4.5rem);
 }
 
-.privacy-header__kicker {
-  font-size: 0.7rem;
-  letter-spacing: 0.02em;
-  color: #1d66eb;
-}
-
 .privacy-header__title {
   font-size: clamp(2.2rem, 5vw, 4rem);
   font-weight: 600;
