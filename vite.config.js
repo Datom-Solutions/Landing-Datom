@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 // Content-Security-Policy is enforced via public/_headers response headers,
 // which are authoritative on Cloudflare Pages. No build-time CSP meta tag
 // is injected, to avoid policy conflicts that invalidate 'unsafe-inline'
-// when vite-plugin-csp adds computed hashes to style-src.
+// when a CSP plugin adds computed hashes to style-src.
 
 // https://vite.dev/config/
 export default defineConfig({

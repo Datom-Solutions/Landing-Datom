@@ -53,21 +53,32 @@ test('public/_headers enforces a strict, same-origin content security policy', (
   );
 });
 
-test('the built-in CSP meta policy never allows unsafe script execution', () => {
+test('no build-time CSP meta tag is injected (CSP lives in public/_headers)', () => {
   const viteConfig = read('vite.config.js');
 
-  const scriptSrc = viteConfig.match(/'script-src': \[([^\]]+)\]/)?.[1] ?? '';
-  assert.match(scriptSrc, /"'self'"/, 'same-origin scripts must remain allowed');
-  assert.doesNotMatch(scriptSrc, /unsafe-inline|unsafe-eval/);
-  assert.doesNotMatch(scriptSrc, /https?:/, 'no third-party script hosts are allowed');
+  // The CSP plugin must be removed; response headers in public/_headers are
+  // authoritative on Cloudflare Pages. A build-time CSP meta tag would
+  // conflict with the nonce-based policy in _headers.
+  assert.doesNotMatch(viteConfig, /vite-plugin-csp/i, 'vite-plugin-csp must be removed');
+  assert.doesNotMatch(viteConfig, /import csp/i, 'csp import must be removed');
+  assert.doesNotMatch(viteConfig, /csp\(/i, 'csp() plugin call must be removed');
+
+  // The CSP meta tag must not appear in any Vite-generated HTML output
+  // (verified at build time by the first test checking _headers).
+  const indexHtml = read('index.html');
+  assert.doesNotMatch(
+    indexHtml,
+    /<meta[^>]+content-security-policy/i,
+    'no CSP meta tag in index template',
+  );
 
   const headers = read('public/_headers');
-  const headerScriptSrc = headers.match(/script-src ([^;]+);/)?.[1] ?? '';
-  assert.match(headerScriptSrc, /'sha256-[^']+'/, 'JSON-LD sha256 hash must be present');
-  assert.match(headerScriptSrc, /'sha384-[^']+'/, 'JSON-LD sha384 hash must be present');
-  assert.doesNotMatch(viteConfig, /frame-src/i, 'no frame-src needed without third-party embeds');
-  assert.match(viteConfig, /'object-src': \["'none'"\]/);
-  assert.match(viteConfig, /onDev: 'skip'/, 'the CSP plugin must not break dev HMR');
+  assert.match(headers, /script-src [^;]*'self'/, 'script-src must be self-only');
+  assert.match(headers, /'sha256-[^']+'/, 'JSON-LD sha256 hash must be present');
+  assert.match(headers, /'sha384-[^']+'/, 'JSON-LD sha384 hash must be present');
+  assert.doesNotMatch(headers, /unsafe-inline|unsafe-eval/);
+  assert.match(headers, /frame-ancestors 'none'/, 'clickjacking protection is required');
+  assert.match(headers, /object-src 'none'/, 'plugins must be blocked');
 });
 
 test('third-party frames, videos and broken font integrity are not shipped', () => {
