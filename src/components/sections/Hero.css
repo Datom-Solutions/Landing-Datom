@@ -238,7 +238,7 @@
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(168, 201, 255, 0.5);
+  color: rgba(168, 201, 255, 0.72);
   white-space: normal;
   line-height: 1.4;
 }
@@ -599,7 +599,7 @@
   stroke-linejoin: round;
   stroke-dasharray: 140;
   stroke-dashoffset: 0;
-  animation: preview-draw 1.8s var(--ease-out) 1 both;
+  animation: preview-draw-opacity 1.8s var(--ease-out) 1 both;
 }
 
 .preview-metric:nth-child(2) polyline {
@@ -612,13 +612,11 @@
   animation-delay: 0.4s;
 }
 
-@keyframes preview-draw {
+@keyframes preview-draw-opacity {
   0% {
-    stroke-dashoffset: 140;
     opacity: 0.35;
   }
   100% {
-    stroke-dashoffset: 0;
     opacity: 1;
   }
 }

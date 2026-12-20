@@ -345,6 +345,8 @@ export function Work() {
                         <div className="work-card__browser-viewport">
                           <img
                             src={project.image}
+                            srcSet={`${project.image.replace(/\.webp$/, '-800.webp')} 800w, ${project.image} 1200w`}
+                            sizes="(max-width: 767px) 92vw, 46vw"
                             alt={t(project.altKey)}
                             className="work-card__site-frame work-card__site-shot"
                             width={project.imageWidth ?? 1200}
