@@ -51,6 +51,16 @@
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
+    <!-- Critical above-the-fold CSS, inlined by scripts/generate-config.mjs. -->
+    <style data-critical nonce="__CRITICAL_NONCE__">__CRITICAL_CSS__</style>
+
+    <!-- CSS boot: flips the deferred stylesheet to media="all" immediately
+         (no animation-frame delay). Hash goes into _headers CSP. -->
+    <script data-css-boot>
+      var link = document.querySelector('link[data-defer-css]');
+      if (link) link.media = 'all';
+    </script>
+
     <!-- Static, crawlable snapshot. JS replaces #root; this fallback stays
          readable to non-JS crawlers and is the only H1 in the raw HTML. -->
     <script type="application/ld+json">

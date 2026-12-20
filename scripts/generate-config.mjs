@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
   SITE_NAME,
@@ -14,11 +14,20 @@ const write = (path, value) => writeFileSync(new URL(path, root), value);
 const replaceAll = (value, pairs) =>
   pairs.reduce((result, [from, to]) => result.split(from).join(to), value);
 
+const criticalCss = read('src/config/critical.css');
+
+// Cryptographic nonce for the inline critical <style> block, so CSP can
+// allow it without 'unsafe-inline' (which vite-plugin-csp invalidates by
+// adding a hash to style-src). Same nonce goes into _headers.
+const criticalNonce = randomBytes(16).toString('base64');
+
 let html = read('src/config/index.template.html');
 html = replaceAll(html, [
   ['__SITE_URL__', SITE_URL],
   ['__ROBOTS_META__', ROBOTS_META],
   ['__CONTACT_EMAIL__', CONTACT_EMAIL],
+  ['__CRITICAL_CSS__', criticalCss],
+  ['__CRITICAL_NONCE__', criticalNonce],
 ]);
 
 if (/noindex/i.test(ROBOTS_META)) {
@@ -41,6 +50,12 @@ const sha384 = createHash('sha384').update(jsonLd).digest('base64');
 const revealBoot = html.match(/<script data-reveal-boot>([\s\S]*?)<\/script>/)?.[1];
 if (!revealBoot) throw new Error('Reveal boot script is missing from index template');
 const revealSha256 = createHash('sha256').update(revealBoot).digest('base64');
+
+// CSS boot script (flips deferred stylesheet to media="all"); hash goes into
+// _headers CSP so the inline script is allowed.
+const cssBoot = html.match(/<script data-css-boot>([\s\S]*?)<\/script>/)?.[1];
+if (!cssBoot) throw new Error('CSS boot script is missing from index template');
+const cssBootSha256 = createHash('sha256').update(cssBoot).digest('base64');
 
 JSON.parse(jsonLd);
 
@@ -78,6 +93,8 @@ write(
     ['__JSONLD_SHA256__', sha256],
     ['__JSONLD_SHA384__', sha384],
     ['__REVEAL_SHA256__', revealSha256],
+    ['__CSS_BOOT_SHA256__', cssBootSha256],
+    ['__CRITICAL_NONCE__', criticalNonce],
   ]),
 );
 
