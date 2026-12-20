@@ -65,8 +65,8 @@ export function StaggeredMenu({
       preLayerElsRef.current = preLayers;
 
       const offscreen = resolvedPosition === 'left' ? -100 : 100;
-      gsap.set([panel, ...preLayers], { xPercent: offscreen, opacity: 1 });
-      if (preContainer) gsap.set(preContainer, { xPercent: 0, opacity: 1 });
+      gsap.set([panel, ...preLayers], { xPercent: offscreen, opacity: 0 });
+      if (preContainer) gsap.set(preContainer, { xPercent: 0, opacity: 0 });
       // Icon morph handled by CSS — no GSAP init needed for plusH/plusV/icon
       gsap.set(textInner, { yPercent: 0 });
       if (toggleBtnRef.current) gsap.set(toggleBtnRef.current, { color: menuButtonColor });
@@ -110,8 +110,8 @@ export function StaggeredMenu({
     layers.forEach((layer, index) => {
       tl.fromTo(
         layer,
-        { xPercent: offscreen },
-        { xPercent: 0, duration: 0.5, ease: 'power4.out' },
+        { xPercent: offscreen, opacity: 0 },
+        { xPercent: 0, opacity: 1, duration: 0.5, ease: 'power4.out' },
         index * 0.07,
       );
     });
@@ -122,8 +122,8 @@ export function StaggeredMenu({
 
     tl.fromTo(
       panel,
-      { xPercent: offscreen },
-      { xPercent: 0, duration: panelDuration, ease: 'power4.out' },
+      { xPercent: offscreen, opacity: 0 },
+      { xPercent: 0, opacity: 1, duration: panelDuration, ease: 'power4.out' },
       panelInsert,
     );
 
@@ -214,6 +214,7 @@ export function StaggeredMenu({
 
     closeTweenRef.current = gsap.to([...layers, panel], {
       xPercent: offscreen,
+      opacity: 0,
       duration: 0.34,
       ease: 'power3.in',
       overwrite: 'auto',
