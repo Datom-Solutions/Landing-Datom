@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
   SITE_NAME,
@@ -16,18 +16,12 @@ const replaceAll = (value, pairs) =>
 
 const criticalCss = read('src/config/critical.css');
 
-// Cryptographic nonce for the inline critical <style> block, so CSP can
-// allow it without 'unsafe-inline' (which vite-plugin-csp invalidates by
-// adding a hash to style-src). Same nonce goes into _headers.
-const criticalNonce = randomBytes(16).toString('base64');
-
 let html = read('src/config/index.template.html');
 html = replaceAll(html, [
   ['__SITE_URL__', SITE_URL],
   ['__ROBOTS_META__', ROBOTS_META],
   ['__CONTACT_EMAIL__', CONTACT_EMAIL],
   ['__CRITICAL_CSS__', criticalCss],
-  ['__CRITICAL_NONCE__', criticalNonce],
 ]);
 
 if (/noindex/i.test(ROBOTS_META)) {
@@ -94,7 +88,6 @@ write(
     ['__JSONLD_SHA384__', sha384],
     ['__REVEAL_SHA256__', revealSha256],
     ['__CSS_BOOT_SHA256__', cssBootSha256],
-    ['__CRITICAL_NONCE__', criticalNonce],
   ]),
 );
 

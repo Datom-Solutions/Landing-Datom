@@ -1,4 +1,4 @@
 Contact: mailto:datom.solutions@gmail.com
-Expires: 2027-12-20T14:11:13.857Z
+Expires: 2027-12-20T18:43:29.183Z
 Preferred-Languages: en, ar
 Canonical: https://datom-solutions.pages.dev/.well-known/security.txt

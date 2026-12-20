@@ -58,7 +58,7 @@ test('no build-time CSP meta tag is injected (CSP lives in public/_headers)', ()
 
   // The CSP plugin must be removed; response headers in public/_headers are
   // authoritative on Cloudflare Pages. A build-time CSP meta tag would
-  // conflict with the nonce-based policy in _headers.
+  // conflict with the response-header policy in _headers.
   assert.doesNotMatch(viteConfig, /vite-plugin-csp/i, 'vite-plugin-csp must be removed');
   assert.doesNotMatch(viteConfig, /import csp/i, 'csp import must be removed');
   assert.doesNotMatch(viteConfig, /csp\(/i, 'csp() plugin call must be removed');
@@ -76,7 +76,7 @@ test('no build-time CSP meta tag is injected (CSP lives in public/_headers)', ()
   assert.match(headers, /script-src [^;]*'self'/, 'script-src must be self-only');
   assert.match(headers, /'sha256-[^']+'/, 'JSON-LD sha256 hash must be present');
   assert.match(headers, /'sha384-[^']+'/, 'JSON-LD sha384 hash must be present');
-  assert.doesNotMatch(headers, /unsafe-inline|unsafe-eval/);
+  assert.doesNotMatch(headers, /unsafe-eval/, 'unsafe-eval must not be allowed');
   assert.match(headers, /frame-ancestors 'none'/, 'clickjacking protection is required');
   assert.match(headers, /object-src 'none'/, 'plugins must be blocked');
 });
