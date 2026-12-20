@@ -14,11 +14,14 @@ const write = (path, value) => writeFileSync(new URL(path, root), value);
 const replaceAll = (value, pairs) =>
   pairs.reduce((result, [from, to]) => result.split(from).join(to), value);
 
+const criticalCss = read('src/config/critical.css');
+
 let html = read('src/config/index.template.html');
 html = replaceAll(html, [
   ['__SITE_URL__', SITE_URL],
   ['__ROBOTS_META__', ROBOTS_META],
   ['__CONTACT_EMAIL__', CONTACT_EMAIL],
+  ['__CRITICAL_CSS__', criticalCss],
 ]);
 
 if (/noindex/i.test(ROBOTS_META)) {
@@ -41,6 +44,10 @@ const sha384 = createHash('sha384').update(jsonLd).digest('base64');
 const revealBoot = html.match(/<script data-reveal-boot>([\s\S]*?)<\/script>/)?.[1];
 if (!revealBoot) throw new Error('Reveal boot script is missing from index template');
 const revealSha256 = createHash('sha256').update(revealBoot).digest('base64');
+
+const cssBoot = html.match(/<script data-css-boot>([\s\S]*?)<\/script>/)?.[1];
+if (!cssBoot) throw new Error('CSS boot script is missing from index template');
+const cssBootSha256 = createHash('sha256').update(cssBoot).digest('base64');
 
 JSON.parse(jsonLd);
 
@@ -78,6 +85,7 @@ write(
     ['__JSONLD_SHA256__', sha256],
     ['__JSONLD_SHA384__', sha384],
     ['__REVEAL_SHA256__', revealSha256],
+    ['__CSS_BOOT_SHA256__', cssBootSha256],
   ]),
 );
 
