@@ -8,7 +8,7 @@ export const SITE_HOST = new URL(SITE_URL).host;
 
 export const SITE_NAME = 'Datom Solutions';
 export const SITE_SHORT_NAME = 'Datom';
-export const ROBOTS_META = 'noindex, nofollow';
+export const ROBOTS_META = 'index, follow, max-image-preview:large, max-snippet:-1';
 
 const runtimeEnv = globalThis.process?.env ?? {};
 export const CONTACT_EMAIL =

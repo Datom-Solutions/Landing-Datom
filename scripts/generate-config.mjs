@@ -46,6 +46,20 @@ JSON.parse(jsonLd);
 
 write('index.html', html);
 
+// Keep static legal pages aligned with site config (canonical + robots).
+for (const name of ['public/privacy.html', 'public/terms.html']) {
+  let page = read(name);
+  page = page.replace(
+    /<link rel="canonical" href="[^"]+" \/>/,
+    `<link rel="canonical" href="${SITE_URL}/${name.replace('public/', '')}" />`,
+  );
+  page = page.replace(
+    /<meta name="robots" content="[^"]+" \/>/,
+    `<meta name="robots" content="${ROBOTS_META}" />`,
+  );
+  write(name, page);
+}
+
 // Preview deployments must not be indexed. Auto-detect Cloudflare Pages previews
 // (CF_PAGES=1 and branch != production branch) so no dashboard var is needed.
 // Production (main) never gets X-Robots-Tag from this rule.
