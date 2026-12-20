@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap } from '../../animations/gsapConfig';
 import { useLanguage } from '../../hooks/useLanguage';
@@ -6,8 +6,9 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { TextType } from '../reactbits/TextType.jsx';
 import { AtomLogo } from '../ui/AtomLogo';
 import { GlowBorder } from '../ui/GlowBorder';
-import GradientASCII from '../reactbits/HeroBG.jsx';
 import './Hero.css';
+
+const GradientASCII = lazy(() => import('../reactbits/HeroBG.jsx'));
 
 export function Hero() {
   const { t, dir } = useLanguage();
@@ -30,6 +31,18 @@ export function Hero() {
     return () => window.clearTimeout(timeoutId);
   }, [reducedMotion]);
 
+  // Pause decorative animations when hero is off-screen.
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => el.classList.toggle('is-offscreen', !entry.isIntersecting),
+      { threshold: 0 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // Mouse tilt interaction on desktop
   useEffect(() => {
     const hero = heroRef.current;
@@ -42,21 +55,30 @@ export function Hero() {
       return undefined;
     }
 
+    let rafId = 0;
+    let lastEvent = null;
     const onMove = (event) => {
-      const rect = hero.getBoundingClientRect();
-      const xRatio = (event.clientX - rect.left) / rect.width - 0.5;
-      const yRatio = (event.clientY - rect.top) / rect.height - 0.5;
+      lastEvent = event;
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const e = lastEvent;
+        if (!e) return;
+        const rect = hero.getBoundingClientRect();
+        const xRatio = (e.clientX - rect.left) / rect.width - 0.5;
+        const yRatio = (e.clientY - rect.top) / rect.height - 0.5;
 
-      hero.style.setProperty('--pointer-x', `${event.clientX - rect.left}px`);
-      hero.style.setProperty('--pointer-y', `${event.clientY - rect.top}px`);
+        hero.style.setProperty('--pointer-x', `${e.clientX - rect.left}px`);
+        hero.style.setProperty('--pointer-y', `${e.clientY - rect.top}px`);
 
-      // Gentle interactive 3D perspective shift on the dashboard shell
-      gsap.to('.preview-shell', {
-        rotateY: -3 + xRatio * 8,
-        rotateX: 2 - yRatio * 8,
-        duration: 0.8,
-        ease: 'power2.out',
-        overwrite: 'auto',
+        // Gentle interactive 3D perspective shift on the dashboard shell
+        gsap.to('.preview-shell', {
+          rotateY: -3 + xRatio * 8,
+          rotateX: 2 - yRatio * 8,
+          duration: 0.8,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
       });
     };
 
@@ -75,6 +97,7 @@ export function Hero() {
     hero.addEventListener('pointermove', onMove, { passive: true });
     hero.addEventListener('pointerleave', onLeave);
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       hero.removeEventListener('pointermove', onMove);
       hero.removeEventListener('pointerleave', onLeave);
     };
@@ -142,30 +165,32 @@ export function Hero() {
           the fixed .data-horizon layer shows through if WebGL is absent. */}
       <div className="hero__atmosphere" aria-hidden="true">
         {showAscii ? (
-          <GradientASCII
-            colors={['#1d4ed8', '#2563eb', '#38bdf8', '#bfdbfe']}
-            shape="horizon"
-            characters="010101#"
-            cellSize={14}
-            density={0.42}
-            glyphOpacity={0.4}
-            glow={0.1}
-            depthOfField={0}
-            flicker={0.05}
-            softness={0.6}
-            scale={1.05}
-            flow={0.2}
-            speed={0.28}
-            gradientOpacity={0.55}
-            grain={0.04}
-            variation={0}
-            mouseInteraction
-            scrambleRadius={0.08}
-            clickEffect="none"
-            intro
-            dpr={asciiDpr}
-            lightMode={false}
-          />
+          <Suspense fallback={null}>
+            <GradientASCII
+              colors={['#1d4ed8', '#2563eb', '#38bdf8', '#bfdbfe']}
+              shape="horizon"
+              characters="010101#"
+              cellSize={14}
+              density={0.42}
+              glyphOpacity={0.4}
+              glow={0.1}
+              depthOfField={0}
+              flicker={0.05}
+              softness={0.6}
+              scale={1.05}
+              flow={0.2}
+              speed={0.28}
+              gradientOpacity={0.55}
+              grain={0.04}
+              variation={0}
+              mouseInteraction
+              scrambleRadius={0.08}
+              clickEffect="none"
+              intro
+              dpr={asciiDpr}
+              lightMode={false}
+            />
+          </Suspense>
         ) : null}
       </div>
 
