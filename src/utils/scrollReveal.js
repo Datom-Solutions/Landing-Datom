@@ -53,16 +53,11 @@ export function initScrollReveal() {
 
   document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
 
-  // Synchronous pass for whatever is already in the viewport (the hero
-  // on first load): don't wait for the observer's async callback, or
-  // the first paint of the React tree sits blank until it fires.
-  document.querySelectorAll('[data-reveal]').forEach((el) => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      observer.unobserve(el);
-      el.classList.add('is-revealed');
-      settle(el);
-    }
+  // Reveal hero/above-fold elements immediately without layout reads.
+  document.querySelectorAll('.hero [data-reveal]').forEach((el) => {
+    observer.unobserve(el);
+    el.classList.add('is-revealed');
+    settle(el);
   });
 
   // Safety net: if anything in (or near) the viewport is still hidden

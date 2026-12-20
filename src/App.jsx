@@ -80,20 +80,31 @@ function AppContent() {
 
   useEffect(() => {
     let cancelled = false;
+    let idleId = 0;
+    let timerId = 0;
     const refresh = () => {
-      if (!cancelled) ScrollTrigger.refresh();
+      if (cancelled) return;
+      if ('requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(
+          () => {
+            if (!cancelled) ScrollTrigger.refresh();
+          },
+          { timeout: 1500 },
+        );
+      } else {
+        timerId = window.setTimeout(() => {
+          if (!cancelled) ScrollTrigger.refresh();
+        }, 300);
+      }
     };
-    const frame = window.requestAnimationFrame(refresh);
-    const fonts = document.fonts?.ready;
-    fonts?.then(refresh).catch(refresh);
-    window.addEventListener('load', refresh);
-    const timer = window.setTimeout(refresh, 1200);
+    // Single refresh after fonts/layout settle.
+    if (document.fonts?.ready) document.fonts.ready.then(refresh).catch(refresh);
+    else refresh();
 
     return () => {
       cancelled = true;
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener('load', refresh);
-      window.clearTimeout(timer);
+      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+      window.clearTimeout(timerId);
     };
   }, []);
 
