@@ -710,7 +710,15 @@ const GradientASCII = ({
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
       const isCompact = view.width < 768;
-      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, isCompact ? 1 : 1.35);
+      // Cap DPR/canvas for real perf (desktop PageSpeed 4x CPU slowdown).
+      const dprCap = isCompact ? 0.75 : 1;
+      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, dprCap);
+      const maxDim = isCompact ? 900 : 1600;
+      const scale = Math.min(
+        1,
+        maxDim / Math.max(view.width * view.ratio, view.height * view.ratio, 1),
+      );
+      view.ratio *= scale;
       canvas.width = Math.max(1, Math.round(view.width * view.ratio));
       canvas.height = Math.max(1, Math.round(view.height * view.ratio));
       sizeTarget(
@@ -793,9 +801,14 @@ const GradientASCII = ({
       }
       updateInput(dt);
       draw();
-      const busy = !reduce || introClock < 1 || clicks.length > 0 || trail.length > 0;
+      const busy = introClock < 1 || clicks.length > 0 || trail.length > 0;
       if (busy) raf = requestAnimationFrame(frame);
-      else last = 0;
+      else {
+        // Draw one settled frame, then stop. Keeps the look, avoids a
+        // permanent ~50fps WebGL loop on desktop (major TBT source).
+        draw();
+        last = 0;
+      }
     };
 
     function wake() {

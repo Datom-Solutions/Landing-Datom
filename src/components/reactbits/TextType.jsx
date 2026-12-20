@@ -9,7 +9,7 @@
  * in both LTR and Arabic layouts.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import './TextType.css';
 
@@ -22,74 +22,184 @@ export function TextType({
   className = '',
   cursor = true,
   cursorChar = '|',
+  maxCycles = 2,
+  startDelay = 900,
 }) {
   const prefersReducedMotion = useReducedMotion();
-  const [displayed, setDisplayed] = useState(prefersReducedMotion ? (texts[0] ?? '') : '');
+  const textRef = useRef(null);
+  const rootRef = useRef(null);
 
   // Key the animation on the text *content*, not array identity: callers
   // pass inline arrays (new identity on every render), and restarting on
-  // identity change reset typing mid-word — visible as the partial text
-  // deleting itself and retyping from the start.
-  const textsKey = texts.join('');
+  // identity change reset typing mid-word.
+  const textsKey = texts.join('\u0001');
   const textsRef = useRef(texts);
 
-  // Sync ref in an effect (declared first so it runs before the
-  // animation effect below whenever the texts content changes).
+  // Stable initial/final text so prerendered HTML shows a complete headline.
+  const initialText = texts[0] ?? '';
+
   useEffect(() => {
     textsRef.current = texts;
   });
 
   useEffect(() => {
-    if (!textsRef.current.length || prefersReducedMotion) return undefined;
+    const node = textRef.current;
+    const root = rootRef.current;
+    const list = textsRef.current;
+    if (!node || !root || !list.length || prefersReducedMotion) return undefined;
 
-    setDisplayed('');
+    // Start from the complete first phrase (already rendered) then animate.
+    node.textContent = initialText;
+
     let textIndex = 0;
-    let charCount = 0;
-    let phase = 'typing'; // "typing" | "deleting"
-    let timer;
+    let charCount = initialText.length;
+    let phase = 'pausing'; // "typing" | "deleting" | "pausing"
+    let timer = 0;
+    let started = false;
+    let visible = true;
+    let pageVisible = typeof document === 'undefined' ? true : !document.hidden;
+    let cyclesDone = 0;
+    let idleId = 0;
+
+    const clear = () => {
+      window.clearTimeout(timer);
+      timer = 0;
+    };
+
+    const canRun = () => started && visible && pageVisible;
+
+    const schedule = (fn, ms) => {
+      clear();
+      timer = window.setTimeout(fn, ms);
+    };
+
+    const settle = () => {
+      clear();
+      node.textContent = list[list.length - 1] ?? initialText;
+    };
 
     const tick = () => {
-      const list = textsRef.current;
+      if (!canRun()) return;
       const currentText = list[textIndex % list.length] ?? '';
+
+      if (phase === 'pausing') {
+        phase = 'deleting';
+        schedule(tick, deletingSpeed);
+        return;
+      }
 
       if (phase === 'typing') {
         if (charCount < currentText.length) {
           charCount += 1;
-          setDisplayed(currentText.slice(0, charCount));
-          timer = setTimeout(tick, typingSpeed);
+          node.textContent = currentText.slice(0, charCount);
+          schedule(tick, typingSpeed);
         } else {
-          // Pause before deleting
-          timer = setTimeout(() => {
-            phase = 'deleting';
-            tick();
-          }, pauseDuration);
+          // Finished typing a phrase. After configured cycles, settle on last.
+          const isLast = textIndex % list.length === list.length - 1;
+          if (isLast) cyclesDone += 1;
+          const max = typeof maxCycles === 'number' ? maxCycles : Infinity;
+          if (!loop || cyclesDone >= max) {
+            settle();
+            return;
+          }
+          phase = 'pausing';
+          schedule(tick, pauseDuration);
         }
       } else {
         // deleting
         if (charCount > 0) {
           charCount -= 1;
-          setDisplayed(currentText.slice(0, charCount));
-          timer = setTimeout(tick, deletingSpeed);
+          node.textContent = currentText.slice(0, charCount);
+          schedule(tick, deletingSpeed);
         } else {
-          // Move to next text
           const nextIndex = (textIndex + 1) % list.length;
-          if (!loop && nextIndex === 0) return;
           textIndex = nextIndex;
           phase = 'typing';
-          timer = setTimeout(tick, typingSpeed);
+          schedule(tick, typingSpeed);
         }
       }
     };
 
-    timer = setTimeout(tick, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [textsKey, typingSpeed, deletingSpeed, pauseDuration, loop, prefersReducedMotion]);
+    const resume = () => {
+      if (!canRun() || timer) return;
+      // Resume gently: if we were settled/paused mid-way, continue.
+      schedule(tick, phase === 'typing' ? typingSpeed : deletingSpeed);
+    };
+
+    const start = () => {
+      if (started) return;
+      started = true;
+      // Hold the complete first phrase briefly, then begin the cycle.
+      phase = 'pausing';
+      schedule(tick, pauseDuration);
+    };
+
+    const onVisibility = () => {
+      pageVisible = !document.hidden;
+      if (!pageVisible) clear();
+      else resume();
+    };
+
+    document.addEventListener('visibilitychange', onVisibility);
+
+    let io;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver((entries) => {
+        visible = entries.some((e) => e.isIntersecting);
+        if (!visible) clear();
+        else resume();
+      });
+      io.observe(root);
+    }
+
+    const startAfterLoad = () => {
+      const run = () => {
+        if ('requestIdleCallback' in window) {
+          idleId = window.requestIdleCallback(() => start(), { timeout: 1200 });
+        } else {
+          timer = window.setTimeout(start, 0);
+        }
+      };
+      if (document.readyState === 'complete') {
+        schedule(run, startDelay);
+      } else {
+        window.addEventListener(
+          'load',
+          () => {
+            schedule(run, startDelay);
+          },
+          { once: true },
+        );
+      }
+    };
+
+    startAfterLoad();
+
+    return () => {
+      clear();
+      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+      document.removeEventListener('visibilitychange', onVisibility);
+      io?.disconnect();
+    };
+  }, [
+    textsKey,
+    typingSpeed,
+    deletingSpeed,
+    pauseDuration,
+    loop,
+    prefersReducedMotion,
+    initialText,
+    maxCycles,
+    startDelay,
+  ]);
 
   const showCursor = cursor && !prefersReducedMotion;
 
   return (
-    <span className={`text-type${className ? ` ${className}` : ''}`}>
-      <span className="text-type__text">{displayed}</span>
+    <span ref={rootRef} className={`text-type${className ? ` ${className}` : ''}`}>
+      <span ref={textRef} className="text-type__text">
+        {initialText}
+      </span>
       {showCursor && (
         <span className="text-type__cursor" aria-hidden="true">
           {cursorChar}
