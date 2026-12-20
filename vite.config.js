@@ -1,4 +1,3 @@
-import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 // Content-Security-Policy is enforced via public/_headers response headers,
