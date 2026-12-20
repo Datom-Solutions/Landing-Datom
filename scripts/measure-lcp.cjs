@@ -69,14 +69,16 @@ async function measureLCP(rtt = 150) {
         window.onLcpEntry({
           startTime: entry.startTime,
           size: entry.size,
-          element: el ? {
-            tagName: el.tagName,
-            className: el.className || '',
-            id: el.id || '',
-            textContent: el.textContent ? el.textContent.trim().slice(0, 80) : '',
-            width: el.clientWidth,
-            height: el.clientHeight,
-          } : null,
+          element: el
+            ? {
+                tagName: el.tagName,
+                className: el.className || '',
+                id: el.id || '',
+                textContent: el.textContent ? el.textContent.trim().slice(0, 80) : '',
+                width: el.clientWidth,
+                height: el.clientHeight,
+              }
+            : null,
         });
       }
     });
